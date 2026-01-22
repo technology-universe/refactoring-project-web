@@ -1,0 +1,113 @@
+<ng-template #filterLogModal let-modal>
+  <div class="modal-header bg-white">
+    <h5 class="modal-title">
+      {{ 'log_system-filter_title' | translate }}
+    </h5>
+    <button
+      type="button"
+      class="close"
+      data-dismiss="modal"
+      aria-label="Close"
+      (click)="close()"
+    >
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body bg-white">
+    <div class="row">
+      <div class="col-4">
+        <input
+          type="radio"
+          id="week_period"
+          class="form-check-input"
+          [checked]="checkMode('week')"
+          (change)="onChangeMode('week')"
+          name="periodRadio"
+        />
+        <label for="week_period">
+          <span> {{ 'log_system-filter_week' | translate }}</span>
+        </label>
+      </div>
+      <div class="col-4">
+        <input
+          type="radio"
+          id="month_period"
+          class="form-check-input"
+          [checked]="checkMode('month')"
+          (change)="onChangeMode('month')"
+          name="periodRadio"
+        />
+        <label for="month_period">
+          <span> {{ 'log_system-filter_month' | translate }}</span>
+        </label>
+      </div>
+      <div class="col-4">
+        <input
+          type="radio"
+          id="date_to_date"
+          class="form-check-input"
+          [checked]="checkMode('date2date')"
+          (change)="onChangeMode('date2date')"
+          name="periodRadio"
+        />
+        <label for="date_to_date">
+          <span> {{ 'log_system-filter_date2date' | translate }}</span>
+        </label>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-3">
+        <label class="date-label">
+          {{ 'statistic-range_by_time-d2d_from' | translate }}
+        </label>
+      </div>
+      <div class="col-9">
+        <input
+          type="date"
+          (keydown)="($event.keyCode === 9)"
+          [disabled]="
+            currentFilterMode === 'week' || currentFilterMode === 'month'
+          "
+          class="form-control p-1 pl-3"
+          [ngModel]="fromDate | date: 'yyyy-MM-dd'"
+          (ngModelChange)="fromDate = $event"
+          placeholder="{{ 'statistic-range_by_time-d2d_from' | translate }}"
+        />
+      </div>
+      <div class="col-3">
+        <label class="date-label">
+          {{ 'statistic-range_by_time-d2d_to' | translate }}
+        </label>
+      </div>
+      <div class="col-9">
+        <input
+          type="date"
+          (keydown)="($event.keyCode === 9)"
+          [disabled]="
+            currentFilterMode === 'week' || currentFilterMode === 'month'
+          "
+          class="form-control p-1 pl-3"
+          [ngModel]="toDate | date: 'yyyy-MM-dd'"
+          (ngModelChange)="toDate = $event"
+          placeholder="{{ 'statistic-range_by_time-d2d_to' | translate }}"
+        />
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer bg-white">
+    <button
+      type="button"
+      class="btn btn-success mr-2 p-2"
+      (click)="clickLink()"
+    >
+      {{ 'global_submit' | translate }}
+    </button>
+    <button
+      type="button"
+      class="btn btn-danger p-2"
+      (click)="handleClearFilter()"
+    >
+      Hủy lọc
+    </button>
+  </div>
+</ng-template>

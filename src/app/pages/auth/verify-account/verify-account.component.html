@@ -1,0 +1,108 @@
+<div style="color: white">
+  <h3 class="text-center text-primary">{{ 'auth_otp-title' | translate }}</h3>
+  <p class="text-center">{{ 'auth_otp-content' | translate }}</p>
+
+  <div class="p-2 mt-2 mb-2">
+    <form>
+      <div class="row pb-0">
+        <div class="col-2 p-2 pb-0">
+          <div class="mb-3">
+            <label for="digit1-input" class="visually-hidden">Digit 1</label>
+            <input
+              type="text"
+              class="form-control p-0 text-center"
+              (paste)="onPaste($event)"
+              (keyup)="moveToNext($event.target, 2)"
+              maxlength="1"
+              id="digit1-input"
+            />
+          </div>
+        </div>
+
+        <div class="col-2 p-2 pb-0">
+          <div class="mb-3">
+            <label for="digit2-input" class="visually-hidden">Digit 2</label>
+            <input
+              type="text"
+              class="form-control p-0 text-center"
+              (paste)="onPaste($event)"
+              (keyup)="moveToNext($event.target, 3)"
+              maxlength="1"
+              id="digit2-input"
+            />
+          </div>
+        </div>
+
+        <div class="col-2 p-2 pb-0">
+          <div class="mb-3">
+            <label for="digit3-input" class="visually-hidden">Digit 3</label>
+            <input
+              type="text"
+              class="form-control p-0 text-center"
+              (paste)="onPaste($event)"
+              (keyup)="moveToNext($event.target, 4)"
+              maxlength="1"
+              id="digit3-input"
+            />
+          </div>
+        </div>
+
+        <div class="col-2 p-2 pb-0">
+          <div class="mb-3">
+            <label for="digit4-input" class="visually-hidden">Digit 4</label>
+            <input
+              type="text"
+              class="form-control p-0 text-center"
+              (paste)="onPaste($event)"
+              (keyup)="moveToNext($event.target, 5)"
+              maxlength="1"
+              id="digit4-input"
+            />
+          </div>
+        </div>
+
+        <div class="col-2 p-2 pb-0">
+          <div class="mb-3">
+            <label for="digit5-input" class="visually-hidden">Digit 5</label>
+            <input
+              type="text"
+              class="form-control p-0 text-center"
+              (paste)="onPaste($event)"
+              (keyup)="moveToNext($event.target, 6)"
+              maxlength="1"
+              id="digit5-input"
+            />
+          </div>
+        </div>
+
+        <div class="col-2 p-2 pb-0">
+          <div class="mb-3">
+            <label for="digit6-input" class="visually-hidden">Digit 6</label>
+            <input
+              type="text"
+              class="form-control p-0 text-center"
+              (paste)="onPaste($event)"
+              (keyup)="lastInput($event.target)"
+              maxlength="1"
+              id="digit6-input"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="text-center">
+        <a class="text-primary cursor-pointer" (click)="refreshOTP()">
+          <em class="mdi mdi-refresh"></em>{{ 'auth_otp-reset' | translate }}
+        </a>
+      </div>
+    </form>
+
+    <div class="text-center mt-4">
+      <p>
+        {{ 'auth_otp-not-receive' | translate }}
+        <a (click)="resendOTP()" class="text-primary cursor-pointer">
+          {{ 'auth_otp-resend' | translate }}
+        </a>
+      </p>
+    </div>
+  </div>
+</div>

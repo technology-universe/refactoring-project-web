@@ -78,7 +78,11 @@ export class BackupDataComponent implements OnInit {
     public translate: TranslateService,
     private backupService: BackupDataService,
     private mainService: MainService
-  ) {}
+  ) {
+    // this.loadData();
+    this.loadBackupFolders();
+    // this.loadBackupFiles();
+  }
 
   ngOnInit() {
     this.actionFormGroup = new FormGroup({
@@ -87,9 +91,6 @@ export class BackupDataComponent implements OnInit {
       syncJob: new FormControl(''),
       syncStatus: new FormControl(''),
     });
-    this.loadData();
-    this.loadBackupFolders();
-    this.loadBackupFiles();
   }
 
   get name() {
@@ -125,7 +126,7 @@ export class BackupDataComponent implements OnInit {
       name: form.name,
       description: form.description,
       repeatType: this.data.period,
-      backupFolder: this.selectedBackupFolder
+      backupFolder: this.selectedBackupFolder,
     } as SyncTaskModel;
 
     // Tạo mới
@@ -223,15 +224,15 @@ export class BackupDataComponent implements OnInit {
       .getListObjTypesByObjClass('BackupFolder', '')
       .subscribe((rs: any) => {
         this.backupFolders = rs?.data ?? [];
-        this.selectedBackupFolder = this.backupFolders?.[0];
+        this.loadData();
       });
   }
 
-  loadBackupFiles() {
-    this.mainService.loadBackupFiles().subscribe((rs: any) => {
-      this.backupFiles = rs?.data ?? [];
-    });
-  }
+  // loadBackupFiles() {
+  //   this.mainService.loadBackupFiles().subscribe((rs: any) => {
+  //     this.backupFiles = rs?.data ?? [];
+  //   });
+  // }
 
   downloadBackupFile(fileName: string) {
     if (!fileName) this.toast.error('Tên tập tin không hợp lệ');
@@ -252,7 +253,9 @@ export class BackupDataComponent implements OnInit {
           if (!this.taskDetail) return;
 
           this.taskId = this.taskDetail.id;
-          this.selectedBackupFolder = this.taskDetail.backupFolder;
+          this.selectedBackupFolder = this.backupFolders.find(
+            (bf) => bf.id === this.taskDetail.backupFolder?.id
+          );
           // Lâp lại
           this.data.period = this.taskDetail.repeatType;
           if (this.taskDetail.repeatType == 'MONTHLY') {
@@ -356,31 +359,33 @@ export class BackupDataComponent implements OnInit {
   }
 
   quickBackup($event) {
-    this.backupService.quickBackupV2(environment.BACKUP_NAME, this.selectedBackupFolder.code).subscribe(
-      (rs) => {
-        const result = rs as ApiReturnModel;
-        this.backupModal.close();
-        if (result.code == 0) {
-          const msg = this.translate.instant(
-            'backup_data-quick_backup-success-async'
-          );
-          this.toast.success(msg);
-        } else {
-          if (!this.authService.checkInvalidResponse(result)) {
-            const failedMsg = this.translate.instant(
-              'backup_data-quick_backup-failed'
+    this.backupService
+      .quickBackupV2(environment.BACKUP_NAME, this.selectedBackupFolder.code)
+      .subscribe(
+        (rs) => {
+          const result = rs as ApiReturnModel;
+          this.backupModal.close();
+          if (result.code == 0) {
+            const msg = this.translate.instant(
+              'backup_data-quick_backup-success-async'
             );
-            this.toast.error(failedMsg);
+            this.toast.success(msg);
+          } else {
+            if (!this.authService.checkInvalidResponse(result)) {
+              const failedMsg = this.translate.instant(
+                'backup_data-quick_backup-failed'
+              );
+              this.toast.error(failedMsg);
+            }
           }
+        },
+        (error) => {
+          this.backupModal.close();
+          this.toast.error(error.message);
+        },
+        () => {
+          this.backupModal.close();
         }
-      },
-      (error) => {
-        this.backupModal.close();
-        this.toast.error(error.message);
-      },
-      () => {
-        this.backupModal.close();
-      }
-    );
+      );
   }
 }

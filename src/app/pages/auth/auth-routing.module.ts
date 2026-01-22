@@ -6,6 +6,7 @@ import { RegisterComponent } from './register/register.component';
 import { ForgetPasswordComponent } from './forget-password/forget-password.component';
 import { ResetPasswordComponent } from './reset-password/reset-password.component';
 import { AuthComponent } from './auth.component';
+import { VerifyAccountComponent } from './verify-account/verify-account.component';
 
 const routes: Routes = [
   {
@@ -17,6 +18,7 @@ const routes: Routes = [
       { path: 'register', component: RegisterComponent },
       { path: 'forget-password', component: ForgetPasswordComponent },
       { path: 'reset-password/:email/:id', component: ResetPasswordComponent },
+      { path: 'verify-account', component: VerifyAccountComponent },
     ],
   },
 ];

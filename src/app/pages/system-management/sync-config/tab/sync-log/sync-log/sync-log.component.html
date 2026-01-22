@@ -3,7 +3,8 @@
         <div class="row">
             <div class="col-12 pt-0 pb-0">
                 <div class="group-right-items row">
-                    <searchbox [id]='"searchSyncLogId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>     
+                    <searchbox [id]='"searchSyncLogId"' [value]="searchKey" (onSearch)="search($event)"></searchbox>
+                    <button class="btn btn-info" (click)="openFilterAdv()"><em class="mdi mdi-filter-outline"></em> {{"global_filter" | translate}}</button>
                 </div>
             </div>
         </div><br>
@@ -54,3 +55,4 @@
             (pageChange)="changePage($event)"></ngb-pagination>
     </div>
 </div>
+<log-filter-modal (onFilter)="submitFilter($event)"></log-filter-modal>

@@ -40,6 +40,8 @@ import { NgxCaptureModule } from 'ngx-capture';
 import { LayerListGroupComponent } from './widgets/layer-list-group/layer-list-group.component';
 import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 import { TargetResultComponent } from './widgets/target-result/target-result.component';
+import { SplitButtonModule } from 'primeng/splitbutton';
+
 @NgModule({
   declarations: [
     MainComponent,
@@ -70,7 +72,7 @@ import { TargetResultComponent } from './widgets/target-result/target-result.com
     LayerFormDetailCreateComponent,
     LayerFormDetailDetailComponent,
     DetailLayerFormComponent,
-    TargetResultComponent
+    TargetResultComponent,
   ],
   imports: [
     CommonModule,
@@ -83,6 +85,7 @@ import { TargetResultComponent } from './widgets/target-result/target-result.com
     MultiSelectModule,
     NgxCaptureModule,
     AutoFormModule,
+    SplitButtonModule,
   ],
   exports: [SelectboxWSearchComponent],
 })
