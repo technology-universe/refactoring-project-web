@@ -33,6 +33,7 @@ export class SyncLogComponent implements OnInit {
   filterMode: string = 'week';
   fromDate: string = DateLib.beforeToDate(7, 'YYYYMMDD');
   toDate: string = DateLib.afterToDate(1, 'YYYYMMDD');
+  isFilter = false;
 
   allPages: number;
   @ViewChild(ConfirmModalComponent) deleteModal;
@@ -59,32 +60,20 @@ export class SyncLogComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.getList(
-      this.pageIndex,
-      this.pageSize,
-      this.sortBy,
-      this.sortOrder,
-      this.searchKey,
-      { fromDate: this.fromDate, toDate: this.toDate }
-    );
+    this.getList();
   }
 
-  getList(
-    pageIndex: number,
-    pageSize: number,
-    sortBy: string,
-    sortOrder: string,
-    searchKey: string,
-    queryParams?: any
-  ) {
+  getList() {
     this.service
       .getListPaging(
-        pageIndex,
-        pageSize,
-        sortBy,
-        sortOrder,
-        searchKey,
-        queryParams
+        this.pageIndex,
+        this.pageSize,
+        this.sortBy,
+        this.sortOrder,
+        this.searchKey,
+        this.isFilter
+          ? { fromDate: this.fromDate, toDate: this.toDate }
+          : undefined
       )
       .subscribe((data) => {
         let result = data as ApiReturnModel;
@@ -103,26 +92,12 @@ export class SyncLogComponent implements OnInit {
     this.pageIndex = 1;
     this.searchKey = $event['search_string'];
 
-    this.getList(
-      this.pageIndex,
-      this.pageSize,
-      this.sortBy,
-      this.sortOrder,
-      this.searchKey,
-      { fromDate: this.fromDate, toDate: this.toDate }
-    );
+    this.getList();
   }
 
   changePage($event) {
     this.pageIndex = $event as number;
-    this.getList(
-      this.pageIndex,
-      this.pageSize,
-      this.sortBy,
-      this.sortOrder,
-      this.searchKey,
-      { fromDate: this.fromDate, toDate: this.toDate }
-    );
+    this.getList();
   }
 
   openFilterAdv() {
@@ -130,18 +105,12 @@ export class SyncLogComponent implements OnInit {
   }
 
   submitFilter($event) {
+    this.isFilter = $event.isFilter;
     this.filterMode = $event.mode;
     this.fromDate = $event.fromDate;
     this.toDate = $event.toDate;
     this._filterModal.close();
     this.pageIndex = 1;
-    this.getList(
-      this.pageIndex,
-      this.pageSize,
-      this.sortBy,
-      this.sortOrder,
-      this.searchKey,
-      { fromDate: this.fromDate, toDate: this.toDate }
-    );
+    this.getList();
   }
 }

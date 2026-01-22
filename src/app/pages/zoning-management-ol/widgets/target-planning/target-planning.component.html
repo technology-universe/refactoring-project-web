@@ -16,7 +16,15 @@
             <div class="row">
                 <div class="col-12">
                     <div class="group-right-items row">
-                        <button class="btn btn-primary btnHeader" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
+                        <a href="assets/file/ExcelImport_PBDocument_Sample/ExcelTemplate_TargetPlanning.xlsx" class="btn btn-info"><em class="mdi mdi-download"></em> {{"global_export_excel_template" | translate}}</a>
+                        <button class="btn btn-success" (click)="handleImportExcel()"><em class="mdi mdi-file-upload"></em> {{"global_import_excel" | translate}}</button>
+                        <button class="btn btn-primary" (click)="create()"><em class="mdi mdi-plus"></em> {{"global_create" | translate}}</button>
+                        <!-- <p-splitButton
+                            icon="pi pi-plus"
+                            [label]="'global_create' | translate"
+                            (onClick)="create()" 
+                            [model]="items">
+                        </p-splitButton> -->
                     </div>
                 </div>
             </div>
@@ -27,7 +35,7 @@
                         <ng-template pTemplate="header">
                             <tr>
                                 <th style="width: 10% !important;">{{'global_action' | translate}}</th>
-                                <th>{{'zoning-management-target-code' | translate}}</th>
+                                <!-- <th>{{'zoning-management-target-code' | translate}}</th> -->
                                 <th>{{'busi-proc-criteria-name' | translate}}</th>
                                 <th>{{'zoning-management-target-description' | translate}}</th>
                                 <th>{{'zoning-management-target-result' | translate}}</th>
@@ -45,26 +53,27 @@
                                         (click)="delete(rowData.id)"><span class="mdi mdi-delete text-danger"></span></button>
 
                                     <!-- THÊM MỚI - Nút Kết quả -->
-                                    <button class="btn btn-action" 
+                                    <!-- <button class="btn btn-action" 
                                         [title]="hasResult(rowData.id) ? 'Cập nhật kết quả' : 'Tạo kết quả'"
                                         (click)="openResult(rowData.id)">
                                         <span class="mdi mdi-clipboard-check" 
                                             [ngClass]="hasResult(rowData.id) ? 'text-success' : 'text-warning'"></span>
-                                    </button>
+                                    </button> -->
 
                                     <!-- THÊM MỚI - Nút Xóa kết quả (chỉ hiện khi có kết quả) -->
-                                    <button class="btn btn-action" 
+                                    <!-- <button class="btn btn-action" 
                                         title="Xóa kết quả"
                                         *ngIf="hasResult(rowData.id)"
                                         (click)="deleteResult(rowData.id)">
                                         <span class="mdi mdi-close-circle text-danger"></span>
-                                    </button>
+                                    </button> -->
                                 </td>
                                 <td>
                                     <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
-                                    {{rowData.code}}
+                                    <!-- {{rowData.code}} -->
+                                    {{rowData.name}}
                                 </td>
-                                <td>{{rowData.name}}</td>
+                                <!-- <td>{{rowData.name}}</td> -->
                                 <td>{{rowData.description}}</td>
                                 <td>
                                     <!-- Hiển thị thông tin chi tiết về kết quả -->
@@ -103,3 +112,14 @@
 <confirm-modal #confirmTargetDeleteModal (onClick)="submit($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
 <!-- THÊM MỚI - Modal xác nhận xóa kết quả -->
 <confirm-modal #confirmResultDeleteModal (onClick)="submitDeleteResult($event)" [title]="title" [content]="subTitle" [type]="modalType"></confirm-modal>
+
+<file-upload-modal
+  [fileTypeCode]="fileTypeCode"
+  [files]="fileUpload"
+  [fileData]="fileUploaded"
+  (submit)="handleSubmitUploadFile($event)"
+  [isShowButton] = "false"
+  [multiple]="false"
+></file-upload-modal>
+
+<import-result-modal></import-result-modal>

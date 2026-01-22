@@ -71,6 +71,14 @@ export class TargetPlanningService {
     
         return this.http.get(url, {headers: headers})
     }
+    
+    importExcelTargetPlanning(objClassCode: string, planningId: string, formData: FormData) {
+        const url = this.itpApiUrl.concat(Constant.ITP_TARGET_PLANNING_IMPORT)
+                                .replace("{objClassCode}", objClassCode)                                               
+                                .replace("{planningId}", planningId);
+    
+        return this.http.post(url, formData);
+    }
 
     create(data: any) {
         const headers = new HttpHeaders({

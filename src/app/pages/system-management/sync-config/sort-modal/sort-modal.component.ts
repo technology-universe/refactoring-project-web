@@ -53,12 +53,24 @@ export class SortModalComponent implements OnInit {
       );
     } else {
       const returnData = {
+        isFilter: true,
         mode: this.currentFilterMode,
         fromDate: this.fromDate,
         toDate: this.toDate,
       };
       this.onFilter.emit(returnData);
     }
+  }
+
+  handleClearFilter() {
+    this.close();
+    const returnData = {
+      isFilter: false,
+      mode: 'week',
+      fromDate: DateLib.beforeToDate(7, 'YYYYMMDD'),
+      toDate: DateLib.afterToDate(1, 'YYYYMMDD'),
+    };
+    this.onFilter.emit(returnData);
   }
 
   open(currentMode: string, fromDate: string, toDate: string) {
