@@ -1,17 +1,20 @@
 <div class="esri-view">
   <div class="map-view" #map>
+    
     <zoning-popup-data
       [position]="'top-right'"
       (onClose)="closePopupData()"
       (onDeleteFeature)="deleteFeature($event)"
       (onUpdateFeature)="openPopupUpdateFeature($event)"
     ></zoning-popup-data>
+
     <zoning-popup-editor
       [position]="'top-right'"
       (onSubmit)="onSubmitPopupCreate($event)"
       (onClose)="closePopupEditor($event)"
       (onSave)="onSavePopupUpdate($event)"
     ></zoning-popup-editor>
+
     <add-on-widget
       [isCapturing]="isCapturing"
       (onCapture)="handleCapture($event)"
@@ -20,18 +23,21 @@
       (onGoToHome)="handleGoToHome($event)"
       (onTrackPosition)="handleTrackPosition($event)"
     ></add-on-widget>
+
     <layer-list
       #layerList
       *ngIf="!isBNH"
       (onChecked)="handleToggleLayer($event)"
       (onClose)="closeLayerlist()"
     ></layer-list>
+
     <layer-list-group
       #layerList
       *ngIf="isBNH"
       (onChecked)="handleToggleLayer($event)"
       (onClose)="closeLayerlist()"
     ></layer-list-group>
+
     <search-widget
       [inputListLayers]="listLayers"
       [inputSelectedLayerFields]="selectedLayerFieldsSearch"
@@ -48,11 +54,13 @@
       "
       (onClose)="handleCloseSearchWidget()"
     ></search-widget>
+
     <editor-widget
       (onSelectLayer)="onSelectLayerEditor($event)"
       (onAction)="onActionEditor($event)"
       (onClose)="closeEditorWidget()"
     ></editor-widget>
+
     <popup-data-ward
       (onClose)="closePopupWard()"
       (onSelectLocation)="onSelectLocation()"
@@ -104,7 +112,9 @@
         <em class="mdi mdi-pencil mdi-18px"></em>
       </button>
     </div>
+
   </div>
+
   <ng-container>
     <div
       class="wrapper"
@@ -121,6 +131,7 @@
       ></ngx-capture>
     </div>
   </ng-container>
+
 </div>
 
 <div class="ol-scale-line ol-unselectable" #scaleLine></div>
