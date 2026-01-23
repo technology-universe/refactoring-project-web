@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve --port 4567",
-	"startp": "node --max_old_space_size=6144 ./node_modules/@angular/cli/bin/ng serve --port 4567 --configuration=proxy",
+    "startp": "node --max_old_space_size=6144 ./node_modules/@angular/cli/bin/ng serve --port 4567 --configuration=proxy",
     "serve": "node --max_old_space_size=6144 ./node_modules/@angular/cli/bin/ng serve --port 4567",
     "build": "node --max_old_space_size=6144 ./node_modules/@angular/cli/bin/ng build --prod --aot=false --build-optimizer=false",
     "build:dev": "node --max_old_space_size=6144 ./node_modules/@angular/cli/bin/ng build --configuration=development --aot=false --build-optimizer=false",
