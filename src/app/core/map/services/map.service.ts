@@ -126,6 +126,9 @@ export class MapService {
   get bbox() {
     return getUserArea()?.bbox;
   }
+  get mapType() {
+    return getUserArea()?.mapType;
+  }
   get minZoom() {
     return !isNaN(getUserArea()?.minZoom)
       ? Number(getUserArea()?.minZoom)
@@ -187,15 +190,13 @@ export class MapService {
         type: BasemapType.Map,
         layer: new Tile({
           source:
-            this.basicService.isActiveForVTU() ||
-            this.basicService.isActiveForGLI() ||
-            this.basicService.isActiveForLDG()
-              ? new XYZ({
+            this.mapType === 'openstreetmap'
+              ? new OSM({
+                  cacheSize: 320,
+                })
+              : new XYZ({
                   url: `https://mts3.google.com/vt/lyrs=${BasemapType.Map}&x={x}&y={y}&z={z}`,
                   crossOrigin: 'anonymous',
-                })
-              : new OSM({
-                  cacheSize: 320,
                 }),
           visible: true,
         }),
@@ -1494,9 +1495,6 @@ export class MapService {
     );
     return this.http.post(url, data, { responseType: 'blob' });
   }
-
-
-  
 
   public exportAttributeSearchDataToExcel(
     layerCode: string,
