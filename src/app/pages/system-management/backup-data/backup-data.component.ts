@@ -106,7 +106,7 @@ export class BackupDataComponent implements OnInit {
     return this.actionFormGroup.get('syncStatus');
   }
 
-  submit() {
+  submit(callback?: Function) {
     if (this.data.period != 'PERIODIC') {
       if (
         !this.data.time ||
@@ -158,6 +158,10 @@ export class BackupDataComponent implements OnInit {
         (rs) => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
+            if (callback instanceof Function) {
+              callback();
+              return;
+            }
             this.toast.success(this.translate.instant('create-success'));
           }
         },
@@ -206,6 +210,10 @@ export class BackupDataComponent implements OnInit {
         (rs) => {
           let result = rs as ApiReturnModel;
           if (result.code == 0) {
+            if (callback instanceof Function) {
+              callback();
+              return;
+            }
             this.toast.success(this.translate.instant('update-success'));
           } else {
             if (!this.authService.checkInvalidResponse(result))
@@ -358,7 +366,7 @@ export class BackupDataComponent implements OnInit {
     this.backupModal.open(this.data);
   }
 
-  quickBackup($event) {
+  quickBackup() {
     this.backupService
       .quickBackupV2(environment.BACKUP_NAME, this.selectedBackupFolder.code)
       .subscribe(

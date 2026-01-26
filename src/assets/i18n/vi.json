@@ -1465,7 +1465,7 @@
     "backup_data-warning_status": "Vui lòng điền đủ thông tin trước khi lưu cấu hình sao lưu",
     "backup_data-success_status": "Lưu cấu hình sao lưu thành công",
     "backup_data-quick_backup_title": "Chắc chắn sao lưu cơ sở dữ liệu?",
-    "backup_data-quick_backup_subtitle": "Tiến hành sao lưu ngay cơ sở dữ liệu hiện tại.",
+    "backup_data-quick_backup_subtitle": "Hệ thống sẽ thực hiện lưu lại cấu hình sao lưu mới nhất và tiến hành sao lưu ngay cơ sở dữ liệu hiện tại.",
     "backup_data-quick_backup-success-async": "Đã thực hiện sao lưu, hệ thống sẽ tiến hành gửi email thông báo khi quá trình sao lưu hoàn tất.",
     "backup_data-quick_backup-failed": "Sao lưu thất bại",
 
