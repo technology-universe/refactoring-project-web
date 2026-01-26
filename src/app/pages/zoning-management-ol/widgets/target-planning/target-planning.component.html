@@ -79,7 +79,7 @@
                                     <!-- Hiển thị thông tin chi tiết về kết quả -->
                                     <div *ngIf="getResult(rowData.id); let result" class="result-info">
                                         <div class="result-status">
-                                            <strong>{{'legal_management-target_management-selectbox_element_status-title' | translate}}:</strong> 
+                                            <!-- <strong>{{'legal_management-target_management-selectbox_element_status-title' | translate}}:</strong>  -->
                                             <span [ngStyle]="getResultBadgeStyle(result.resultStatus?.styleUI)" class="result-status-badge">
                                                 {{result.resultStatus?.name}}
                                             </span>
