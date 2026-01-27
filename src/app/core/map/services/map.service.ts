@@ -190,13 +190,13 @@ export class MapService {
         type: BasemapType.Map,
         layer: new Tile({
           source:
-            this.mapType === 'openstreetmap'
-              ? new OSM({
-                  cacheSize: 320,
-                })
-              : new XYZ({
-                  url: `https://mts3.google.com/vt/lyrs=${BasemapType.Map}&x={x}&y={y}&z={z}`,
+            this.mapType === 'google'
+              ? new XYZ({
+                  url: `https://mt1.google.com/vt/lyrs=${BasemapType.Map}&x={x}&y={y}&z={z}`,
                   crossOrigin: 'anonymous',
+                })
+              : new OSM({
+                  cacheSize: 320,
                 }),
           visible: true,
         }),
@@ -205,7 +205,7 @@ export class MapService {
         type: BasemapType.Satellite,
         layer: new Tile({
           source: new XYZ({
-            url: `https://mts3.google.com/vt/lyrs=${BasemapType.Satellite}&x={x}&y={y}&z={z}`,
+            url: `https://mt1.google.com/vt/lyrs=${BasemapType.Satellite}&x={x}&y={y}&z={z}`,
             crossOrigin: 'anonymous',
           }),
           visible: false,
