@@ -259,6 +259,7 @@ export class MapService {
       constrainResolution: true,
       zoomFactor: 4,
       minZoom: this.minZoom,
+      extent: this.bbox?.split(', ')?.map(Number) ?? null,
     });
 
     return view;
