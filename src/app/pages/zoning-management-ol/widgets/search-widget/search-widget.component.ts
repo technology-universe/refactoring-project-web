@@ -131,6 +131,7 @@ export class SearchWidgetComponent implements OnInit {
       data: data
     };
     this.onClickSearchRow.emit(obj);
+    
   }
 
   handleChangePage($event) {
@@ -220,6 +221,7 @@ export class SearchWidgetComponent implements OnInit {
             this.showingResults.push(obj);
           }
         }
+        //console.log("this.showingResults >>>>>>>>>>>>>>>>>>>>>>>>> " , this.showingResults);
       } else {
         if (!this.authService.checkInvalidResponse(result)) this.toast.error(result.message);
       }
