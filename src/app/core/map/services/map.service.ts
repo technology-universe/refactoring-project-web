@@ -81,15 +81,15 @@ export class MapService {
           .splice(0, 2)
           .map(Number)
       : [106.7, 11.15];
-  private readonly DEFAULT_ZOOM = !isNaN(Number(environment.DEFAULT_ZOOM))
+  private readonly _DEFAULT_ZOOM = !isNaN(Number(environment.DEFAULT_ZOOM))
     ? Number(environment.DEFAULT_ZOOM)
     : 10;
-  private readonly MIN_ZOOM = !isNaN(Number(environment.MIN_ZOOM))
+  private readonly _MIN_ZOOM = !isNaN(Number(environment.MIN_ZOOM))
     ? Number(environment.MIN_ZOOM)
     : 10;
-  // private readonly MAX_ZOOM = !isNaN(Number(environment.MAX_ZOOM))
-  //   ? Number(environment.MAX_ZOOM)
-  //   : 19;
+  private readonly _MAX_ZOOM = !isNaN(Number(environment.MAX_ZOOM))
+    ? Number(environment.MAX_ZOOM)
+    : 19;
   // private readonly MIN_RESOLUTION = !isNaN(Number(environment.MIN_RESOLUTION))
   //   ? Number(environment.MIN_RESOLUTION)
   //   : 25;
@@ -126,6 +126,24 @@ export class MapService {
   get bbox() {
     return getUserArea()?.bbox;
   }
+  get mapType() {
+    return getUserArea()?.mapType;
+  }
+  get minZoom() {
+    return !isNaN(getUserArea()?.minZoom)
+      ? Number(getUserArea()?.minZoom)
+      : this._MIN_ZOOM;
+  }
+  get maxZoom() {
+    return !isNaN(getUserArea()?.maxZoom)
+      ? Number(getUserArea()?.maxZoom)
+      : this._MAX_ZOOM;
+  }
+  get defaultZoom() {
+    return !isNaN(getUserArea()?.defaultZoom)
+      ? Number(getUserArea()?.defaultZoom)
+      : this._DEFAULT_ZOOM;
+  }
   get wkt() {
     return decodeURIComponent(getUserArea()?.wkt ?? environment.WKT);
   }
@@ -142,7 +160,10 @@ export class MapService {
 
   //#region Constructor
 
-  constructor(private http: HttpClient, private basicService: BasicService) {
+  constructor(
+    private http: HttpClient,
+    private basicService: BasicService
+  ) {
     this.configMap();
   }
 
@@ -169,11 +190,9 @@ export class MapService {
         type: BasemapType.Map,
         layer: new Tile({
           source:
-            this.basicService.isActiveForVTU() ||
-            this.basicService.isActiveForGLI() ||
-            this.basicService.isActiveForLDG()
+            this.mapType === 'google'
               ? new XYZ({
-                  url: `https://mts3.google.com/vt/lyrs=${BasemapType.Map}&x={x}&y={y}&z={z}`,
+                  url: `https://mt1.google.com/vt/lyrs=${BasemapType.Map}&x={x}&y={y}&z={z}`,
                   crossOrigin: 'anonymous',
                 })
               : new OSM({
@@ -186,7 +205,7 @@ export class MapService {
         type: BasemapType.Satellite,
         layer: new Tile({
           source: new XYZ({
-            url: `https://mts3.google.com/vt/lyrs=${BasemapType.Satellite}&x={x}&y={y}&z={z}`,
+            url: `https://mt1.google.com/vt/lyrs=${BasemapType.Satellite}&x={x}&y={y}&z={z}`,
             crossOrigin: 'anonymous',
           }),
           visible: false,
@@ -234,12 +253,13 @@ export class MapService {
     const view = new View({
       projection: this.PROJCS_NAME,
       center: fromLonLat(this.center, this.PROJCS_NAME),
-      zoom: this.DEFAULT_ZOOM,
+      // zoom: this.defaultZoom,
       // minZoom: this.MIN_ZOOM,
       // maxZoom: this.MAX_ZOOM,
       constrainResolution: true,
-      zoomFactor: 4,
-      minZoom: this.MIN_ZOOM,
+      // zoomFactor: 4,
+      // minZoom: this.minZoom,
+      extent: this.bbox?.split(', ')?.map(Number) ?? null,
     });
 
     return view;
@@ -277,7 +297,7 @@ export class MapService {
 
     view.animate({
       center: coordinatesReprojection,
-      zoom: zoom || this.DEFAULT_ZOOM,
+      zoom: zoom || this.defaultZoom,
       duration: this.DEFAULT_DURATION,
     });
   }
@@ -832,8 +852,8 @@ export class MapService {
       this.ARCGIS_WMTS_CAPABILITIES?.length > 0
         ? this.ARCGIS_WMTS_CAPABILITIES
         : this.GEOSERVER_WMTS_CAPABILITIES?.length > 0
-        ? this.GEOSERVER_WMTS_CAPABILITIES
-        : this.MAPPROXY_WMTS_CAPABILITIES;
+          ? this.GEOSERVER_WMTS_CAPABILITIES
+          : this.MAPPROXY_WMTS_CAPABILITIES;
     return this.http.get(url, { responseType: 'text' });
   }
 
@@ -1476,9 +1496,6 @@ export class MapService {
     );
     return this.http.post(url, data, { responseType: 'blob' });
   }
-
-
-  
 
   public exportAttributeSearchDataToExcel(
     layerCode: string,

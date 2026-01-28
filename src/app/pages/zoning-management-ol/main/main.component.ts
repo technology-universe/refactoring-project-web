@@ -818,6 +818,7 @@ export class MainComponent implements AfterViewInit {
     const maxResolution = this.DEFAULT_ZOOM_RESOLUTION;
     const zoom = this._view.getZoomForResolution(maxResolution);
     this._mapService.goTo(this._view, coordinates, Math.ceil(zoom));
+    console.log(" Track obj 99999999999999999999 ", $event);
   }
 
   handleZoom($event) {
@@ -1688,6 +1689,7 @@ export class MainComponent implements AfterViewInit {
   }
 
   deleteFeature($event) {
+
     // const featureLayer = this.clickLayer.layer;
     // const query = featureLayer.createQuery();
     // query.objectIds = [this._objectId];
@@ -1702,12 +1704,17 @@ export class MainComponent implements AfterViewInit {
     //     });
 
     //   });
+    
     const layerCode = $event.layer.code;
     const layerSubCode = $event.layer.subCode;
     const data = $event.data;
     this._mapService.deleteZoningFeatureFromLayer(layerCode, layerSubCode, data.id).subscribe(rs => {
       let result = rs as ApiReturnModel;
+
       if (result.code == 0) {
+        
+        this._searchWidgetComponent.handleSubmitSearchAttributes();
+
         this.toast.success(this.translate.instant("popup-info-modal-delete_success"));
 
         const layer = this.sortedListLayers.find(element => element.code === layerCode && element.subCode === layerSubCode);

@@ -24,7 +24,13 @@
                 <div class="pr-5 pl-5">
                     <perfect-scrollbar class="scrollView" style="height: calc(100vh - 14rem);" [config]="scrollbarConfig">
                         <div *ngIf="objFields" class="popup-content">
-                            <auto-form [data]="_returnData" [isCreatePage]="isCreatePage" (onFormChange)="onFormChange($event)"></auto-form>
+
+                            <auto-form 
+                            [data]="_returnData" 
+                            [isCreatePage]="isCreatePage" 
+                            (onFormChange)="onFormChange($event)">
+                            </auto-form>
+                            
                             <div class="row popup-row align-items-center" style="border-style: ridge;">
                                 <div class="col-5 p-1">
                                     <span class="popup-content-title font-weight-bold">{{'business-report-create_enterprise' | translate}}:</span>
