@@ -253,12 +253,12 @@ export class MapService {
     const view = new View({
       projection: this.PROJCS_NAME,
       center: fromLonLat(this.center, this.PROJCS_NAME),
-      zoom: this.defaultZoom,
+      // zoom: this.defaultZoom,
       // minZoom: this.MIN_ZOOM,
       // maxZoom: this.MAX_ZOOM,
       constrainResolution: true,
-      zoomFactor: 4,
-      minZoom: this.minZoom,
+      // zoomFactor: 4,
+      // minZoom: this.minZoom,
       extent: this.bbox?.split(', ')?.map(Number) ?? null,
     });
 
