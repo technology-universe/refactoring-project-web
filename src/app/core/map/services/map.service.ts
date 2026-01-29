@@ -261,6 +261,11 @@ export class MapService {
       // minZoom: this.minZoom,
       extent: this.bbox?.split(', ')?.map(Number) ?? null,
     });
+    const resolution = view.getResolutionForExtent(
+      this.bbox?.split(', ')?.map(Number)
+    );
+    const zoom = view.getZoomForResolution(resolution);
+    view.setZoom(zoom);
 
     return view;
   }
