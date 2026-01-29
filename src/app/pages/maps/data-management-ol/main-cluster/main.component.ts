@@ -2370,7 +2370,6 @@ export class MainClusterComponent implements AfterViewInit {
     this._registryBaseLayer();
     this._registryFunctionLayer();
     this._registryFunctionLayerEvent();
-    this._mapService.goTo(this._view);
     // this._paramService
     //   .getByCondition({
     //     code: 'THAMSO_RANHGIOI',
