@@ -265,6 +265,7 @@ export class CreateComponent implements OnInit {
     }
     submitData(){
         let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+        data["Description"] = (data["Description"] != null) ? data["Description"] : "";
         data["excelTemplateURL"] = (this.fileExcelUploaded.length > 0) ? this.fileExcelUploaded[0].fileURL : "";
         data["wordTemplateURL"] = (this.fileWordUploaded.length > 0) ? this.fileWordUploaded[0].fileURL : "";
         data['Status'] =  {
