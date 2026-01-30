@@ -9,7 +9,7 @@ import { CacheAll } from '@core/lib/cache';
 import { TTL, CacheConst } from '@app/core/constant/AnyConstant';
 import { Base64 } from '@core/lib/encode';
 import { SystemRoutingEnum } from '@shared/enums/routing.enum';
-
+import { Location } from '@angular/common';
 @Component({
   selector: 'app-verify-account',
   templateUrl: './verify-account.component.html',
@@ -24,13 +24,16 @@ export class VerifyAccountComponent implements OnInit {
   digitFive: string;
   digitSix: string;
   otp: string;
-
+  isResendDisabled: boolean = false;
+  countdown: number = 90; // 90 giây
+  private countdownInterval: any;
   redirectUrl: string = '';
 
   constructor(
     public authService: AuthService,
     public toast: ToastrService,
     public routerService: Router,
+    private location: Location,
     public translate: TranslateService,
     public activatedRoute: ActivatedRoute
   ) {
@@ -44,8 +47,15 @@ export class VerifyAccountComponent implements OnInit {
 
   ngOnInit(): void {
     if (!this.redirectUrl) this.redirectUrl = SystemRoutingEnum.HOME;
+    // Bắt đầu countdown khi vào trang (vì đã gửi OTP lần đầu)
+    this.startCountdown();
   }
-
+  ngOnDestroy(): void {
+    // Clear interval khi component bị destroy
+    if (this.countdownInterval) {
+      clearInterval(this.countdownInterval);
+    }
+  }
   moveToNext(current, id) {
     let nextFieldID = 'digit' + id + '-input';
     if (current.value) {
@@ -161,12 +171,17 @@ export class VerifyAccountComponent implements OnInit {
   }
 
   resendOTP() {
+    if (this.isResendDisabled) {
+      return; // Ngăn không cho gọi nếu đang trong thời gian chờ
+    }
     this.loginData.otpCode = null;
     this.authService.login(this.loginData).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code === 0) {
           this.toast.success(this.translate.instant('auth_otp-resend-success'));
+          // Bắt đầu countdown sau khi resend thành công
+          this.startCountdown();
         } else {
           this.toast.error(this.translate.instant('auth_otp-resend-fail'));
           this.routerService.navigate([SystemRoutingEnum.AUTH]);
@@ -231,6 +246,26 @@ export class VerifyAccountComponent implements OnInit {
       this.digitFive = value.charAt(4);
       this.digitSix = value.charAt(5);
       this.checkOTP();
+    }, 1000);
+  }
+  goBack(): void {
+    this.location.back();
+  }
+  private startCountdown(): void {
+    this.isResendDisabled = true;
+
+    // Clear interval cũ nếu có
+    if (this.countdownInterval) {
+      clearInterval(this.countdownInterval);
+    }
+
+    this.countdownInterval = setInterval(() => {
+      this.countdown--;
+      
+      if (this.countdown <= 0) {
+        this.isResendDisabled = false;
+        clearInterval(this.countdownInterval);
+      }
     }, 1000);
   }
 }
