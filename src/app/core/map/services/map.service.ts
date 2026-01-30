@@ -250,6 +250,7 @@ export class MapService {
   //#region View
 
   public initDefaultView(): View {
+    const extent = this.bbox?.split(',')?.map(Number) ?? null;
     const view = new View({
       projection: this.PROJCS_NAME,
       center: fromLonLat(this.center, this.PROJCS_NAME),
@@ -259,11 +260,9 @@ export class MapService {
       constrainResolution: true,
       // zoomFactor: 4,
       // minZoom: this.minZoom,
-      extent: this.bbox?.split(', ')?.map(Number) ?? null,
+      extent: extent,
     });
-    const resolution = view.getResolutionForExtent(
-      this.bbox?.split(', ')?.map(Number)
-    );
+    const resolution = view.getResolutionForExtent(extent);
     const zoom = view.getZoomForResolution(resolution);
     view.setZoom(zoom);
 
