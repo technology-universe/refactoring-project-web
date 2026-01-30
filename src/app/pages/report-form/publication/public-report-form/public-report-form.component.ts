@@ -368,6 +368,7 @@ export class PublicReportFormComponent implements OnInit {
 
   submit(status) {
     let data = AutoFormProcess.ProcessingDataToObject(this._returnData);
+    data["Description"] = (data["Description"] != null) ? data["Description"] : "";
     if (status === 'public') data["status"] = { code: "1" };
 
     this.reportManagementService

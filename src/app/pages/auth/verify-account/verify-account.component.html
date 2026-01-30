@@ -97,10 +97,28 @@
     </form>
 
     <div class="text-center mt-4">
-      <p>
+      <!-- <p>
         {{ 'auth_otp-not-receive' | translate }}
         <a (click)="resendOTP()" class="text-primary cursor-pointer">
           {{ 'auth_otp-resend' | translate }}
+        </a>
+      </p> -->
+      <p>
+        {{ 'auth_otp-not-receive' | translate }}
+        <a 
+          (click)="resendOTP()" 
+          class="cursor-pointer"
+          [class.text-primary]="!isResendDisabled"
+          [class.text-muted]="isResendDisabled"
+          [style.pointer-events]="isResendDisabled ? 'none' : 'auto'">
+          {{ 'auth_otp-resend' | translate }}
+          <span *ngIf="isResendDisabled">({{ countdown }}s)</span>
+        </a>
+      </p>
+      <!-- Nút quay lại -->
+      <p class="mt-2">
+        <a (click)="goBack()" class="text-primary cursor-pointer">
+          <em class="mdi mdi-arrow-left"></em> Quay lại
         </a>
       </p>
     </div>
