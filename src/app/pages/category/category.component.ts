@@ -1,8 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { CategoryMenuModel } from './shared/models/category.model';
-import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import {
+  PerfectScrollbarComponent,
+  PerfectScrollbarConfigInterface,
+} from 'ngx-perfect-scrollbar';
 import { MainService } from '@app/core/services/main/main.service';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { ApiReturnModel } from '@app/shared/models/global.model';
@@ -24,6 +27,8 @@ import { environment } from '@env/environment';
 })
 export class CategoryComponent implements OnInit {
   //#region Input, Output
+
+  @ViewChild('perfectScroll') perfectScroll: PerfectScrollbarComponent;
 
   //#endregion
 
@@ -57,16 +62,16 @@ export class CategoryComponent implements OnInit {
     const result = this.activeUrl.includes(this._PARENT_MENU + 'shared')
       ? FuncModuleCode.FMCCA
       : this.activeUrl.includes(this._PARENT_MENU + 'industry-and-trade')
-      ? FuncModuleCode.FMITCA
-      : '';
+        ? FuncModuleCode.FMITCA
+        : '';
     return result;
   }
   get categoryPathName(): string {
     const result = this.activeUrl.includes(this._PARENT_MENU + 'shared')
       ? this._PARENT_MENU + 'shared/dyn'
       : this.activeUrl.includes(this._PARENT_MENU + 'industry-and-trade')
-      ? this._PARENT_MENU + 'industry-and-trade/dyn'
-      : '';
+        ? this._PARENT_MENU + 'industry-and-trade/dyn'
+        : '';
     return result;
   }
   dynamicMenu: CategoryMenuModel[] = [];
@@ -114,6 +119,17 @@ export class CategoryComponent implements OnInit {
       // this._loadListObjClassByOtherGroup();
     }
     this.breadcrumb();
+  }
+
+  ngAfterViewInit() {
+    setTimeout(() => {
+      const activeItem = document.querySelector('.abc .nav-link.active');
+      this.perfectScroll.directiveRef.scrollToElement(
+        activeItem as HTMLElement,
+        0,
+        500
+      );
+    }, 300);
   }
 
   ngOnDestroy() {
@@ -242,9 +258,9 @@ export class CategoryComponent implements OnInit {
   }
   handleExportExcel($event) {
     if (this.isSharedCategoryPage) {
-      this._exportExcel("CommonCats", environment.CAT_API_URL, "", "");
+      this._exportExcel('CommonCats', environment.CAT_API_URL, '', '');
     } else {
-      this._exportExcel("IndTradeCats", environment.CAT_API_URL, "", "");
+      this._exportExcel('IndTradeCats', environment.CAT_API_URL, '', '');
     }
   }
   breadcrumb() {
@@ -1022,15 +1038,22 @@ export class CategoryComponent implements OnInit {
     }
   }
 
-  private _exportExcel(objClassCode: string, moduleUrl: string, searchKey: string, code: string) {
-    this._exportService.exportExcel(objClassCode,moduleUrl,searchKey,code).subscribe(
-      (rs) => {
-        Basic.exportExcel(rs, objClassCode);
-      },
-      (error) => {
-        this._toastrService.error(error.message);
-      }
-    );
+  private _exportExcel(
+    objClassCode: string,
+    moduleUrl: string,
+    searchKey: string,
+    code: string
+  ) {
+    this._exportService
+      .exportExcel(objClassCode, moduleUrl, searchKey, code)
+      .subscribe(
+        (rs) => {
+          Basic.exportExcel(rs, objClassCode);
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
   }
 
   //#endregion
