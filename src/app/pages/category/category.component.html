@@ -1,6 +1,9 @@
 <div class="content-wrapper">
+
   <div class="page-header">
+
     <div class="d-flex align-items-center flex-wrap">
+
       <h3 class="page-title text-uppercase m-0 d-flex align-items-center">
         <span class="page-title-icon bg-primary text-white mr-2">
           <em class="mdi mdi-format-list-bulleted mdi-18px"></em>
@@ -25,6 +28,7 @@
         <em class="mdi mdi-file-excel mr-2"></em>
         {{ 'global_export_excel_category-iat' | translate }}
       </button>
+
     </div>
     
     <nav class="breadcrumb-nav" aria-label="breadcrumb">
@@ -75,55 +79,78 @@
         </li>
       </ol>
     </nav>
+
   </div>
+
   <div class="row">
     <div class="col-xl-3 col-lg-4 col-md-5 col-xs-6 col-12 stretch-card pl-2">
-      <perfect-scrollbar
-        class="abc"
-        style="height: calc(100vh - 90px)"
-        [config]="scrollbarConfig"
-      >
-        <div class="card full-height">
-          <div class="card-body">
-            <collapse-list
-              *ngIf="isSharedCategoryPage"
-              [id]="'sharedCategoryId'"
-              [listName]="'category-shared_category_title'"
-              [isCollapse]="isCollapseSharedCategory"
-              [listData]="sharedCategoryMenu"
-            ></collapse-list>
-            <collapse-list
-              *ngIf="!isSharedCategoryPage"
-              [id]="'iatCategoryId'"
-              [listName]="'category-iat_category_title'"
-              [isCollapse]="isCollapseIatCategory"
-              [listData]="iatCategoryMenu"
-            ></collapse-list>
+      <!-- <perfect-scrollbar class="abc" style="height: calc(100vh - 90px)" [config]="scrollbarConfig"> -->
+        <!-- <div class="card full-height"> -->
+          <!-- <div class="card-body"> -->
 
-            <hr *ngIf="groupMenu()?.length > 0" />
+            <div class="cls-menu">
 
-            <collapse-list
-              [id]="'dynamicMenuId'"
-              [listName]="'category-shared_category_title'"
-              [isCollapse]="isCollapseSharedCategory"
-              [listData]="groupMenu()"
-            ></collapse-list>
-          </div>
-        </div>
-      </perfect-scrollbar>
+              <collapse-list
+                [hidden]="!isSharedCategoryPage"
+                [id]="'sharedCategoryId'"
+                [listName]="'category-shared_category_title'"
+                [isCollapse]="isCollapseSharedCategory"
+                [listData]="sharedCategoryMenu"
+              ></collapse-list>
+
+              <collapse-list
+                [hidden]="isSharedCategoryPage"
+                [id]="'iatCategoryId'"
+                [listName]="'category-iat_category_title'"
+                [isCollapse]="isCollapseIatCategory"
+                [listData]="iatCategoryMenu"
+              ></collapse-list>     
+
+              <!-- <collapse-list
+                *ngIf="isSharedCategoryPage"
+                [id]="'sharedCategoryId'"
+                [listName]="'category-shared_category_title'"
+                [isCollapse]="isCollapseSharedCategory"
+                [listData]="sharedCategoryMenu"
+              ></collapse-list>
+
+              <collapse-list
+                *ngIf="!isSharedCategoryPage"
+                [id]="'iatCategoryId'"
+                [listName]="'category-iat_category_title'"
+                [isCollapse]="isCollapseIatCategory"
+                [listData]="iatCategoryMenu"
+              ></collapse-list>
+
+              <hr *ngIf="groupMenu()?.length > 0" />
+
+              <collapse-list
+                [id]="'dynamicMenuId'"
+                [listName]="'category-shared_category_title'"
+                [isCollapse]="isCollapseSharedCategory"
+                [listData]="groupMenu()"
+              ></collapse-list> -->
+
+            </div>
+
+          <!-- </div> -->
+        <!-- </div> -->
+      <!-- </perfect-scrollbar> -->
     </div>
 
     <div class="col-xl-9 col-lg-8 col-md-7 col-xs-6 col-12 stretch-card pl-2">
-      <div class="card">
-        <perfect-scrollbar
-          style="height: calc(100vh - 90px)"
-          [config]="scrollbarConfig"
-        >
-          <div class="card-body">
+      <!-- <div class="card">
+        <perfect-scrollbar style="height: calc(100vh - 90px)" [config]="scrollbarConfig">
+          <div class="card-body"> -->
             <router-outlet></router-outlet>
-          </div>
+          <!-- </div>
         </perfect-scrollbar>
-      </div>
+      </div> -->
     </div>
   </div>
+
+</div>
+
+<div>
+
 </div>

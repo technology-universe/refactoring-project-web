@@ -22,11 +22,30 @@ import { ProcessTimeComponent } from './shared-category/process-time/process-tim
 import { AttachedFileTypeComponent } from './shared-category/attached-file-type/attached-file-type.component';
 import { FileStatusComponent } from './shared-category/file-status/file-status.component';
 import { CategoryReusedModule } from './reused/category-reused.module';
+import { RouterModule } from '@angular/router';
+import { CollapseListComponent } from '@app/reused/collapse-list/collapse-list.component';
 
 @NgModule({
-  declarations: [CategoryComponent, SharedCategoryComponent, IatCategoryComponent, EthnicComponent, ReligionComponent, GenderComponent, NationalityComponent, StateAgencyComponent, DocumentTypeComponent, LegalDocumentTypeComponent, AdministrativeDocumentTypeComponent, ProcessTimeComponent, AttachedFileTypeComponent, FileStatusComponent],
+  declarations: [
+    CategoryComponent, 
+    SharedCategoryComponent, 
+    IatCategoryComponent, 
+    EthnicComponent, 
+    ReligionComponent, 
+    GenderComponent, 
+    NationalityComponent, 
+    StateAgencyComponent, 
+    DocumentTypeComponent, 
+    LegalDocumentTypeComponent, 
+    AdministrativeDocumentTypeComponent, 
+    ProcessTimeComponent, 
+    AttachedFileTypeComponent, 
+    FileStatusComponent,
+    //CollapseListComponent
+  ],
   imports: [
     CommonModule,
+    RouterModule,
     CategoryRoutingModule,
     SharedModule,
     ReusedModule,
@@ -35,6 +54,7 @@ import { CategoryReusedModule } from './reused/category-reused.module';
     TreeTableModule,
     TableModule,
     CategoryReusedModule
-  ]
+  ],
+  //exports: [CollapseListComponent]
 })
 export class CategoryModule { }

@@ -1,10 +1,17 @@
-<div class="custom-nav">
+<!-- <div class="custom-nav">
     <ul class="nav">
         <li class="nav-item">
             <div class="collapse" id="{{id}}" [ngbCollapse]="isCollapse">
                 <ul class="nav flex-column sub-menu" *ngFor="let child of listData">
                     <li class="nav-item"> 
                         <div class="row">
+
+                            <a class="nav-link"
+                            [routerLink]="[child.url, child.id]"
+                            routerLinkActive="active"
+                            [routerLinkActiveOptions]="{ exact: false }">   
+
+                            <a class="nav-link" title="{{child.name}}" (click)="routingToURL(child)" [class.active]="activeMenuId === child.id">
                             <a class="nav-link" title="{{child.name}}" (click)="routingToURL(child)" [ngClass]="{'active': checkActive(child)}">
                                 
                                 <img *ngIf="child.iconUrl" src="{{child.iconUrl}}" class="avatar-title img-fluid layerlist-img" alt="">
@@ -20,4 +27,116 @@
             </div>
         </li>
     </ul>
+</div> -->
+
+<!-- <div class="custom-nav">
+  <ul class="nav">
+    <li class="nav-item">
+      <div class="collapse" [ngbCollapse]="isCollapse">
+
+        <ul class="nav flex-column sub-menu">
+          <li
+            class="nav-item"
+            *ngFor="let child of listData; trackBy: trackById">
+
+            <div class="row">
+              <a
+                class="nav-link"
+                title="{{child.name}}"
+                (click)="routingToURL(child)"
+                [class.active]="activeMenuId === child.id">
+
+                <img *ngIf="child.iconUrl"
+                     [src]="child.iconUrl"
+                     class="avatar-title img-fluid layerlist-img">
+
+                <span *ngIf="!child.iconUrl" class="avatar-title bg-light">
+                  <em class="mdi mdi-file-document text-success mdi-24px"></em>
+                </span>
+
+                <span class="text-overflow pl-2">
+                  {{ child.name | translate }}
+                </span>
+              </a>
+            </div>
+
+          </li>
+        </ul>
+
+      </div>
+    </li>
+  </ul>
+</div> -->
+
+<!-- <div class="custom-nav">
+  <ul class="nav">
+    <li class="nav-item">
+      <div class="collapse" [ngbCollapse]="isCollapse">
+
+        <ul class="nav flex-column sub-menu">
+          <li
+            class="nav-item"
+            *ngFor="let child of listData; trackBy: trackById">
+
+            <div class="row">
+              <a
+                class="nav-link"
+                [routerLink]="['/' + child.url, child.id]"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: false }"
+                title="{{ child.name }}">
+
+                <img *ngIf="child.iconUrl"
+                     [src]="child.iconUrl"
+                     class="avatar-title img-fluid layerlist-img">
+
+                <span *ngIf="!child.iconUrl" class="avatar-title bg-light">
+                  <em class="mdi mdi-file-document text-success mdi-24px"></em>
+                </span>
+
+                <span class="text-overflow pl-2">
+                  {{ child.name | translate }}
+                </span>
+
+              </a>
+            </div>
+
+          </li>
+        </ul>
+
+      </div>
+    </li>
+  </ul>
+</div> -->
+
+<div class="custom-nav">
+  <ul class="nav">
+    <li class="nav-item">
+      <div class="collapse" [class.show]="!isCollapse">
+
+        <ul class="nav flex-column sub-menu">
+          <li
+            class="nav-item"
+            *ngFor="let child of listData; trackBy: trackById">
+
+            <a
+              class="nav-link"
+              [routerLink]="['/' + child.url, child.id]"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: false }">
+
+              <img *ngIf="child.iconUrl" [src]="child.iconUrl" class="avatar-title img-fluid layerlist-img">
+              <span *ngIf="!child.iconUrl" class="avatar-title bg-light">
+                <em class="mdi mdi-file-document text-success mdi-24px"></em>
+              </span>
+              <span class="text-overflow pl-2">{{ child.name | translate }}</span>
+
+            </a>
+          </li>
+        </ul>
+
+      </div>
+    </li>
+  </ul>
 </div>
+
