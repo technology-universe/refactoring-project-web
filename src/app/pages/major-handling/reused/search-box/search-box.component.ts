@@ -402,6 +402,7 @@ export class SearchBoxDocumentComponent implements OnInit {
 
   handleKeydown(event: KeyboardEvent) {
     if (event.key === 'Enter') {
+      event.preventDefault();
       this.clickLink();
     }
   }
