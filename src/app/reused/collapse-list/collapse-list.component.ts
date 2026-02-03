@@ -57,15 +57,14 @@ export class CollapseListComponent implements OnInit {
   routingToURL(child: any) {
     this.activeMenuId = child.id;
     this.routerService.navigate([child.url, child.id]);
-    console.log("child 6666666666666666 ",child)
   }
 
-  // checkActive(data: any){
-  //   const currentUrl = data?.url?.startsWith('/') ? data.url : ('/' + data.url);
-  //   const url = currentUrl + "/" + data.id
-  //   const result = this.activeUrl === url || this.activeUrl.includes(url + '/') || this.activeUrl.includes(url + '?');
-  //   return result;
-  // }
+  checkActive(data: any){
+    const currentUrl = data?.url?.startsWith('/') ? data.url : ('/' + data.url);
+    const url = currentUrl + "/" + data.id
+    const result = this.activeUrl === url || this.activeUrl.includes(url + '/') || this.activeUrl.includes(url + '?');
+    return result;
+  }
 
 
 }
