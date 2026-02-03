@@ -485,7 +485,9 @@ export class FuncModulePermissionComponent implements OnInit {
       Object.assign(item, this._DEFAULT_PERMISSION, permission);
       item.permissionId = item.id;
       item.id = objClassId;
+      item.isDisable = this.isDisabled(item, PermissionType.AllowView);
     });
+    this.treeTable.filter(false, 'isDisable', 'equals');
     this.treeTable.sort({ field: 'allowView', order: -1 });
   }
 
