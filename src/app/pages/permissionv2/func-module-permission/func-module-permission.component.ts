@@ -621,6 +621,7 @@ export class FuncModulePermissionComponent implements OnInit {
       item.disableApprove =
         !permission?.[PermissionType.AllowApprove] && groupType === 0;
     });
+    this.treeTable.filter(false, 'disableView', 'equals');
     this.treeTable.sort({ field: 'allowView', order: -1 });
   }
 
