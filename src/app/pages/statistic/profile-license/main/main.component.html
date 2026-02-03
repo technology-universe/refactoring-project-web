@@ -40,7 +40,7 @@
             <h4>{{ 'statistic-infor' | translate }}</h4>
             <div class="line mt-3"></div>
             <ng-container *ngIf="!isBNH">
-              <div class="ml-2 mt-3">
+              <div class="ml-2 mt-3" *ngIf="typeLicense === TYPE.HS">
                 <h5>{{ 'statistic-source' | translate }}</h5>
                 <div>
                   <select
@@ -143,7 +143,7 @@
                           class="form-control custom-date-select padInput"
                           [(ngModel)]="selectionFromDate"
                           type="date"
-                          onkeydown="return false"
+                          onkeydown="return false;"
                           ngbDatepicker
                           (ngModelChange)="onModelChangeForm($event)"
                           #d="ngbDatepicker"
@@ -173,7 +173,7 @@
                           [(ngModel)]="selectionToDate"
                           placeholder="dd/mm/yyyy"
                           type="date"
-                          onkeydown="return false"
+                          onkeydown="return false;"
                           ngbDatepicker
                           (ngModelChange)="onModelChangeTo($event)"
                           #d="ngbDatepicker"
@@ -430,7 +430,7 @@
                             class="form-control custom-date-select padInput"
                             [(ngModel)]="selectionFromDate"
                             type="date"
-                            onkeydown="return false"
+                            onkeydown="return false;"
                             ngbDatepicker
                             (ngModelChange)="onModelChangeForm($event)"
                             #d="ngbDatepicker"
@@ -460,7 +460,7 @@
                             [(ngModel)]="selectionToDate"
                             placeholder="dd/mm/yyyy"
                             type="date"
-                            onkeydown="return false"
+                            onkeydown="return false;"
                             ngbDatepicker
                             (ngModelChange)="onModelChangeTo($event)"
                             #d="ngbDatepicker"
@@ -784,7 +784,7 @@
                           class="form-control custom-date-select padInput"
                           [(ngModel)]="selectionFromDate"
                           type="date"
-                          onkeydown="return false"
+                          onkeydown="return false;"
                           ngbDatepicker
                           (ngModelChange)="onModelChangeForm($event)"
                           #d="ngbDatepicker"
@@ -814,7 +814,7 @@
                           [(ngModel)]="selectionToDate"
                           placeholder="dd/mm/yyyy"
                           type="date"
-                          onkeydown="return false"
+                          onkeydown="return false;"
                           ngbDatepicker
                           (ngModelChange)="onModelChangeTo($event)"
                           #d="ngbDatepicker"

@@ -10,7 +10,7 @@
         </span>
         {{ 'sidebar-menu-category' | translate }}
       </h3>
-    
+      <!-- 
       <button
         *ngIf="isSharedCategoryPage"
         class="btn btn-primary px-4 py-2 fw-bold d-flex align-items-center ml-responsive export-btn"
@@ -19,7 +19,7 @@
         <em class="mdi mdi-file-excel mr-2"></em>
         {{ 'global_export_excel_category-shared' | translate }}
       </button>
-    
+
       <button
         *ngIf="!isSharedCategoryPage"
         class="btn btn-primary px-4 py-2 fw-bold d-flex align-items-center ml-responsive export-btn"
@@ -28,9 +28,9 @@
         <em class="mdi mdi-file-excel mr-2"></em>
         {{ 'global_export_excel_category-iat' | translate }}
       </button>
-
+       -->
     </div>
-    
+
     <nav class="breadcrumb-nav" aria-label="breadcrumb">
       <ol class="breadcrumb">
         <li class="breadcrumb-item">
@@ -84,58 +84,41 @@
 
   <div class="row">
     <div class="col-xl-3 col-lg-4 col-md-5 col-xs-6 col-12 stretch-card pl-2">
-      <!-- <perfect-scrollbar class="abc" style="height: calc(100vh - 90px)" [config]="scrollbarConfig"> -->
-        <!-- <div class="card full-height"> -->
-          <!-- <div class="card-body"> -->
+      <perfect-scrollbar
+        #perfectScroll
+        class="abc"
+        style="height: calc(100vh - 90px)"
+        scrollHeight="flex"
+        [config]="scrollbarConfig"
+      >
+        <div class="card full-height">
+          <div class="card-body">
+            <collapse-list
+              *ngIf="isSharedCategoryPage"
+              [id]="'sharedCategoryId'"
+              [listName]="'category-shared_category_title'"
+              [isCollapse]="isCollapseSharedCategory"
+              [listData]="sharedCategoryMenu"
+            ></collapse-list>
+            <collapse-list
+              *ngIf="!isSharedCategoryPage"
+              [id]="'iatCategoryId'"
+              [listName]="'category-iat_category_title'"
+              [isCollapse]="isCollapseIatCategory"
+              [listData]="iatCategoryMenu"
+            ></collapse-list>
 
-            <div class="cls-menu">
+            <hr *ngIf="groupMenu()?.length > 0" />
 
-              <collapse-list
-                [hidden]="!isSharedCategoryPage"
-                [id]="'sharedCategoryId'"
-                [listName]="'category-shared_category_title'"
-                [isCollapse]="isCollapseSharedCategory"
-                [listData]="sharedCategoryMenu"
-              ></collapse-list>
-
-              <collapse-list
-                [hidden]="isSharedCategoryPage"
-                [id]="'iatCategoryId'"
-                [listName]="'category-iat_category_title'"
-                [isCollapse]="isCollapseIatCategory"
-                [listData]="iatCategoryMenu"
-              ></collapse-list>     
-
-              <!-- <collapse-list
-                *ngIf="isSharedCategoryPage"
-                [id]="'sharedCategoryId'"
-                [listName]="'category-shared_category_title'"
-                [isCollapse]="isCollapseSharedCategory"
-                [listData]="sharedCategoryMenu"
-              ></collapse-list>
-
-              <collapse-list
-                *ngIf="!isSharedCategoryPage"
-                [id]="'iatCategoryId'"
-                [listName]="'category-iat_category_title'"
-                [isCollapse]="isCollapseIatCategory"
-                [listData]="iatCategoryMenu"
-              ></collapse-list>
-
-              <hr *ngIf="groupMenu()?.length > 0" />
-
-              <collapse-list
-                [id]="'dynamicMenuId'"
-                [listName]="'category-shared_category_title'"
-                [isCollapse]="isCollapseSharedCategory"
-                [listData]="groupMenu()"
-              ></collapse-list> -->
-
-            </div>
-
-          <!-- </div> -->
-        <!-- </div> -->
-      <!-- </perfect-scrollbar> -->
+            <collapse-list
+              [id]="'dynamicMenuId'"
+              [listName]="'category-shared_category_title'"
+              [isCollapse]="isCollapseSharedCategory"
+              [listData]="groupMenu()"
+            ></collapse-list>
+          </div>
+        </div>
+      </perfect-scrollbar>
     </div>
 
     <div class="col-xl-9 col-lg-8 col-md-7 col-xs-6 col-12 stretch-card pl-2">

@@ -190,13 +190,13 @@ export class MapService {
         type: BasemapType.Map,
         layer: new Tile({
           source:
-            this.mapType === 'openstreetmap'
-              ? new OSM({
-                  cacheSize: 320,
-                })
-              : new XYZ({
-                  url: `https://mts3.google.com/vt/lyrs=${BasemapType.Map}&x={x}&y={y}&z={z}`,
+            this.mapType === 'google'
+              ? new XYZ({
+                  url: `https://mt1.google.com/vt/lyrs=${BasemapType.Map}&x={x}&y={y}&z={z}`,
                   crossOrigin: 'anonymous',
+                })
+              : new OSM({
+                  cacheSize: 320,
                 }),
           visible: true,
         }),
@@ -205,7 +205,7 @@ export class MapService {
         type: BasemapType.Satellite,
         layer: new Tile({
           source: new XYZ({
-            url: `https://mts3.google.com/vt/lyrs=${BasemapType.Satellite}&x={x}&y={y}&z={z}`,
+            url: `https://mt1.google.com/vt/lyrs=${BasemapType.Satellite}&x={x}&y={y}&z={z}`,
             crossOrigin: 'anonymous',
           }),
           visible: false,
@@ -250,16 +250,21 @@ export class MapService {
   //#region View
 
   public initDefaultView(): View {
+    const extent = this.bbox?.split(',')?.map(Number) ?? null;
     const view = new View({
       projection: this.PROJCS_NAME,
       center: fromLonLat(this.center, this.PROJCS_NAME),
-      zoom: this.defaultZoom,
+      // zoom: this.defaultZoom,
       // minZoom: this.MIN_ZOOM,
       // maxZoom: this.MAX_ZOOM,
       constrainResolution: true,
-      zoomFactor: 4,
-      minZoom: this.minZoom,
+      // zoomFactor: 4,
+      // minZoom: this.minZoom,
+      extent: extent,
     });
+    const resolution = view.getResolutionForExtent(extent);
+    const zoom = view.getZoomForResolution(resolution);
+    view.setZoom(zoom);
 
     return view;
   }
