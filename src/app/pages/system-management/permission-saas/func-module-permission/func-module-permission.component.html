@@ -83,7 +83,7 @@
     let-columns="columns"
     let-rowIndex="rowIndex"
   >
-    <tr *ngIf="!isDisabled(rowNode.node?.data, 'allowView')">
+    <tr>
       <ng-container *ngFor="let col of columns; let i = index">
         <td [ngClass]="{ 'text-center': i > 0 }" [colSpan]="i === 0 ? 2 : 1">
           <ng-container *ngIf="i === 0">
