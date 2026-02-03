@@ -515,7 +515,7 @@ export class FuncModulePermissionComponent implements OnInit {
   calculateTotalRecords(tt: TreeTable) {
     const listNodes = tt.filteredNodes ?? tt.value;
     const sumWithInitial = listNodes
-      ?.map((node) => node.children?.length)
+      ?.map((node) => node.children?.length ?? 0)
       .reduce(
         (accumulator, currentValue) => accumulator + currentValue,
         listNodes.length
