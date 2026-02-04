@@ -157,7 +157,11 @@ export class PopupDataComponent implements OnInit {
     private _router: Router,
     private popupService: PopupService,
     private _dynamicByAreaService: DynamicByAreaService
-  ) {}
+  ) {
+    this.subscription = this.popupService.popupStates$.subscribe((states) => {
+      this.isHiddenPopup ??= !states['popup-data'];
+    });
+  }
 
   //#endregion
 
@@ -170,10 +174,8 @@ export class PopupDataComponent implements OnInit {
 
     if (!PopupConfig.position.includes(this.position))
       this.position = 'top-left';
-    this.subscription = this.popupService.popupStates$.subscribe((states) => {
-      this.isHiddenPopup = !states['popup-data'];
-    });
   }
+
   ngOnDestroy() {
     this.subscription.unsubscribe();
   }
