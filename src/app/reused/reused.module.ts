@@ -57,6 +57,7 @@ import { ConfirmPopupModule } from 'primeng/confirmpopup';
 import { ButtonModule } from 'primeng/button';
 import { SyncButtonComponent } from './sync-button/sync-button.component';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
+import { RouterModule } from '@angular/router';
 
 @NgModule({
   declarations: [
@@ -103,6 +104,7 @@ import { ConfirmDialogModule } from 'primeng/confirmdialog';
   ],
   imports: [
     CommonModule,
+    RouterModule,
     SharedModule,
     NgxDocViewerModule,
     FormsModule,
