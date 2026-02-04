@@ -1,6 +1,6 @@
 @import '../../../styles.scss';
 .custom-nav {
-  // min-height: calc(100vh - #{$navbar-height});
+  min-height: calc(100vh - #{$navbar-height});
   background: transparent;
   font-family: $type1-regular;
   padding: 0;
@@ -12,6 +12,7 @@
   -ms-transition: width $action-transition-duration $action-transition-timing-function, background $action-transition-duration $action-transition-timing-function;
   height: 100%;
 
+ 
   .nav {
     overflow: hidden;
     flex-wrap: nowrap;
@@ -228,6 +229,15 @@
       }
     }
   }
+
+  // .nav {
+  //   overflow-y: auto;
+  //   overflow-x: hidden;
+  // }   
+  // .nav {
+  //   overflow: visible;
+  // }
+    
 }
 
 .nav-link {
@@ -253,3 +263,16 @@
     }
   }
 }
+
+// .nav-link.active {
+//   background-color: #eef5ff;
+//   color: #0d6efd;
+// }
+
+// .nav-link {
+//   box-sizing: border-box;
+//   border-left: 4px solid transparent;
+// }
+// .nav-link.active {
+//   border-left-color: #0d6efd;
+// }
