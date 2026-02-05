@@ -222,12 +222,12 @@
                 (click)="onIconSelect(icon.id)"
               >
                 <div class="dropdownTree_img">
-                  <img
+                  <img [noDefault]="true"
                     *ngIf="icon?.path"
                     [src]="icon?.path"
                     alt="{{ icon?.description }}"
                   />
-                  <img
+                  <img [noDefault]="true"
                     *ngIf="!icon?.path"
                     src="{{ apiUrl + folder + icon.id }}"
                     alt="{{ icon.description }}"
