@@ -71,24 +71,24 @@
                                     <td>
                                         <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
 
-                                        <img
+                                        <img [noDefault]="true"
                                           *ngIf="rowData?.iconPath"
                                           class="targetIcon"
                                           [src]="rowData?.iconPath"
                                           alt="{{ rowData?.description }}"
                                         />
-                                        <img
+                                        <img [noDefault]="true"
                                           *ngIf="!rowData?.iconPath && rowData.iconId"
                                           class="targetIcon"
                                           src="{{ apiUrl + folder + rowData?.iconId }}"
                                           alt="{{ rowData?.description }}"
                                         />
-                                        <!-- <img *ngIf="rowData.iconId" class="targetIcon" src="{{apiUrl + folder + rowData.iconId}}" alt="{{rowData.name}}"> -->
-                                        <img *ngIf="!rowData?.iconPath && !rowData.iconId" class="targetIcon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="{{rowData.name}}">
+                                        <!-- <img [noDefault]="true" *ngIf="rowData.iconId" class="targetIcon" src="{{apiUrl + folder + rowData.iconId}}" alt="{{rowData.name}}"> -->
+                                        <img [noDefault]="true" *ngIf="!rowData?.iconPath && !rowData.iconId" class="targetIcon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="{{rowData.name}}">
                                         {{rowData.name}}
 
-                                        <!-- <img *ngIf="rowData.iconId" class="targetIcon" src="{{apiUrl + folder + rowData.iconId}}" alt="{{rowData.name}}">
-                                        <img *ngIf="!rowData.iconId" class="targetIcon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="{{rowData.name}}">
+                                        <!-- <img [noDefault]="true" *ngIf="rowData.iconId" class="targetIcon" src="{{apiUrl + folder + rowData.iconId}}" alt="{{rowData.name}}">
+                                        <img [noDefault]="true" *ngIf="!rowData.iconId" class="targetIcon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="{{rowData.name}}">
                                         {{rowData.name}} -->
                                     </td>
                                     <td class="MainTable_RowData">{{rowData.data1Value}}</td>

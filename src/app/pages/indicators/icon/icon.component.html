@@ -165,12 +165,12 @@
                             <span class="mdi mdi-eye text-success"></span>
                           </td>
                           <td class="text-center">
-                            <img
+                            <img [noDefault]="true"
                               *ngIf="icon?.path"
                               [src]="icon?.path"
                               alt="{{ icon?.description }}"
                             />
-                            <img
+                            <img [noDefault]="true"
                               *ngIf="!icon?.path"
                               src="{{ apiUrl + folder + icon.id }}"
                               alt="{{ icon.description }}"
@@ -245,17 +245,17 @@
                             </button>
                           </td>
                           <td class="text-center">
-                            <!-- <img
+                            <!-- <img [noDefault]="true"
                               *ngIf="report.icon"
                               [src]="report?.icon?.path"
                               alt="{{ report.name }}"
                             /> -->
-                            <img
+                            <img [noDefault]="true"
                               *ngIf="report?.icon?.path"
                               [src]="report?.icon?.path"
                               alt="{{ report?.icon?.description }}"
                             />
-                            <img
+                            <img [noDefault]="true"
                               *ngIf="!report?.icon?.path"
                               src="{{ apiUrl + folder + report?.icon?.id }}"
                               alt="{{ report?.icon?.description }}"
