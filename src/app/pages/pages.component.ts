@@ -131,7 +131,10 @@ export class PagesComponent implements OnInit {
           this.menu?.length &&
           this.menu.every((element) => !event.url.includes(element.routerLink))
         ) {
-          if (!event.url.includes('/sharing/lgsp'))
+          if (
+            !event.url.includes('/sharing/lgsp') &&
+            !event.url.includes('/digitized-records')
+          )
             document.querySelector('.main-panel')?.classList?.add('w-100');
 
           document
