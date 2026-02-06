@@ -1,7 +1,7 @@
 <p-dropdown
   [options]="headerFields?.length > 0 ? showingDataByGroup : showingData"
   [optionValue]="valueField"
-  [(ngModel)]="currentValue"
+  [(ngModel)]="selectedItem"
   [placeholder]="placeholder"
   [virtualScroll]="true"
   [itemSize]="31"
@@ -9,7 +9,7 @@
   [filterBy]="displayFields?.join(',')"
   [styleClass]="'w-100 py-0'"
   [disabled]="disabled"
-  [showClear]="currentValue"
+  [showClear]="selectedItem"
   [appendTo]="'body'"
   [baseZIndex]="100000"
   [group]="headerFields?.length > 0"
