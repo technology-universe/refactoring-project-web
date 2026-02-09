@@ -5,8 +5,11 @@ import {
   ViewChild,
   AfterViewChecked,
 } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
+import { CacheConst } from '@app/core/constant/AnyConstant';
 import { AutoFormProcess } from '@app/core/lib/auto-form-process';
+import { CacheAll } from '@app/core/lib/cache';
+import { Base64 } from '@app/core/lib/encode';
 import { AuthService } from '@app/core/services/auth/auth.service';
 import { BasicService } from '@app/core/services/basic/basic.service';
 import { FieldsService } from '@app/core/services/fields/fields.service';
@@ -79,7 +82,8 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
     public basicService: BasicService,
     public reportFormService: ReportFormService,
     public reportManagementService: ReportManagementService,
-    private _layerListService: LayerListService
+    private _layerListService: LayerListService,
+    private routerService: Router
   ) {
     this.activatedRoute.params.subscribe((params) => {
       this.dataId = params.id;
@@ -107,12 +111,31 @@ export class ExtendedFormComponent implements OnInit, AfterViewChecked {
     }
   }
 
+  getCurrentUser() {
+    const userDetailCookie = CacheAll.getCookie(CacheConst.USER_DETAIL);
+    if (!userDetailCookie) return;
+    return JSON.parse(Base64.decode(userDetailCookie));
+  }
+
+  hasPermission(emails: string): boolean {
+    const listEmail = emails?.split(';')?.filter(Boolean) || [];
+    const baseEntEmail = this.baseEntData?.['email'];
+    const userDetail = this.getCurrentUser();
+    const email = userDetail.email;
+    return email && [...listEmail, baseEntEmail].includes(email);
+  }
+
   getReportAssignmentData() {
     this.reportFormService.getReportAssignmentById(this.dataId).subscribe(
       (rs) => {
         let result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.reportForm = result.data;
+          if (!this.hasPermission(this.reportForm?.emails)) {
+            this.toast.error('Không có quyền truy cập biểu mẫu này');
+            this.routerService.navigate(['error/401'], { queryParams: {} });
+            return;
+          }
           if (this.isEnterprise) {
             // account Enterprise
             if (this.reportForm?.status?.code === '0') {
