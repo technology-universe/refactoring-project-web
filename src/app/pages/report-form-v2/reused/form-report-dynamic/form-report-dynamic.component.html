@@ -1,0 +1,22 @@
+<ng-container *ngFor="let objClass of objClasses">
+  <app-form-type-section
+    *ngIf="objClass?.formType === FORM_TYPE.Form"
+    [disabled]="disabled"
+    [objClass]="objClass"
+    [reportForm]="reportForm"
+    [reportTemplate]="reportTemplate"
+  ></app-form-type-section>
+
+  <app-table-type-section
+    #tableType
+    *ngIf="objClass?.formType === FORM_TYPE.Table"
+    [disabled]="disabled"
+    [objClass]="objClass"
+    [reportForm]="reportForm"
+    [reportTemplate]="reportTemplate"
+    [isView]="isView"
+    (onCreate)="handleCreateTableData($event, objClass, tableType)"
+    (onUpdate)="handleUpdateTableData($event, objClass, tableType)"
+    (onDelete)="handleDeleteTableData($event, objClass, tableType)"
+  ></app-table-type-section>
+</ng-container>

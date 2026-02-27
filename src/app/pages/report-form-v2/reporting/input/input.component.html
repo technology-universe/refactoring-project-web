@@ -1,0 +1,297 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3>
+      <button
+        class="btn btn-exit"
+        title="{{ 'global_back' | translate }}"
+        (click)="handleBack()"
+      >
+        <em class="mdi mdi-keyboard-backspace"></em>
+      </button>
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">
+            {{ 'sidebar-menu-enterprise_report' | translate }}
+          </a>
+        </li>
+        <li class="breadcrumb-item">
+          <a routerLink="/report-form/provision">
+            {{ 'sidebar-menu-business_report_provide_infor' | translate }}
+          </a>
+        </li>
+        <li class="breadcrumb-item active">
+          <a>
+            {{
+              'enterprise-simple-report-management-provide-report' | translate
+            }}
+          </a>
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="card full-height">
+    <div class="card-body">
+      <div class="detail-page">
+        <div>
+          <p-tabView [(activeIndex)]="tabIndex">
+            <p-tabPanel header="Thông tin">
+              <perfect-scrollbar
+                style="height: calc(100vh - 16rem)"
+                [config]="scrollbarConfig"
+              >
+                <div class="row">
+                  <div class="col-md-6 col-12">
+                    <table class="table table-bordered">
+                      <tbody>
+                        <tr>
+                          <th class="table-secondary" colspan="2">
+                            Thông tin mẫu báo cáo
+                          </th>
+                        </tr>
+
+                        <tr>
+                          <th style="width: 180px" class="table-secondary">
+                            Mã
+                          </th>
+                          <td>{{ code }}</td>
+                        </tr>
+
+                        <tr>
+                          <th style="width: 180px" class="table-secondary">
+                            Tên
+                          </th>
+                          <td>{{ name }}</td>
+                        </tr>
+
+                        <tr>
+                          <th style="width: 180px" class="table-secondary">
+                            Mô tả
+                          </th>
+                          <td>{{ description }}</td>
+                        </tr>
+
+                        <tr>
+                          <th style="width: 180px" class="table-secondary">
+                            Hạn báo cáo
+                          </th>
+                          <td>{{ dueDate | date: 'dd/MM/yyyy' }}</td>
+                        </tr>
+
+                        <tr>
+                          <th style="width: 180px" class="table-secondary">
+                            Văn bản đính kèm
+                          </th>
+                          <td>
+                            <p-button
+                              pRipple
+                              (click)="handleOpenUploadFile()"
+                              styleClass="p-button-sm p-button-secondary"
+                              pTooltip="Xem văn bản đính kèm"
+                              tooltipPosition="bottom"
+                              icon="pi pi-file"
+                              label="File"
+                              [badge]="fileUploaded.length"
+                            >
+                            </p-button>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="col-md-6 col-12">
+                    <table class="table table-bordered">
+                      <tbody>
+                        <tr>
+                          <th class="table-secondary" colspan="2">
+                            Thông tin doanh nghiệp
+                          </th>
+                        </tr>
+
+                        <tr>
+                          <th style="width: 180px" class="table-secondary">
+                            Mã
+                          </th>
+                          <td>{{ baseEntData.code }}</td>
+                        </tr>
+
+                        <tr>
+                          <th style="width: 180px" class="table-secondary">
+                            Tên
+                          </th>
+                          <td>{{ baseEntData.name }}</td>
+                        </tr>
+
+                        <tr>
+                          <th style="width: 180px" class="table-secondary">
+                            Loại hình
+                          </th>
+                          <td>{{ baseEntData.objClass?.name }}</td>
+                        </tr>
+
+                        <tr>
+                          <th style="width: 180px" class="table-secondary">
+                            Địa chỉ
+                          </th>
+                          <td>
+                            {{ baseEntData.address }}
+                          </td>
+                        </tr>
+
+                        <tr>
+                          <th style="width: 180px" class="table-secondary">
+                            Trạng thái báo cáo
+                          </th>
+                          <td>
+                            <span
+                              class="badge badge-pill badge-{{
+                                getStatusColor(businessReportData?.status?.code)
+                              }}"
+                            >
+                              {{ businessReportData?.status?.name }}
+                            </span>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </perfect-scrollbar>
+            </p-tabPanel>
+            <p-tabPanel header="Biểu mẫu">
+              <perfect-scrollbar
+                style="height: calc(100vh - 16rem)"
+                [config]="scrollbarConfig"
+              >
+                <div class="row">
+                  <div class="col-12 col-md-9">
+                    <formio [form]="form"></formio>
+                  </div>
+                  <div class="col-12 col-md-3 px-2">
+                    <table class="table table-bordered">
+                      <tbody>
+                        <tr>
+                          <th class="table-secondary" colspan="2">
+                            Hồ sơ đính kèm
+                          </th>
+                        </tr>
+
+                        <tr>
+                          <th class="table-secondary">
+                            {{
+                              'business-report-sign_paper_documents_scan'
+                                | translate
+                            }}
+                          </th>
+                          <td>
+                            <p-button
+                              pRipple
+                              (click)="handleOpenUploadFileScan()"
+                              styleClass="p-button-sm p-button-text p-button-secondary"
+                              pTooltip="Đính kèm văn bản"
+                              tooltipPosition="bottom"
+                              icon="pi pi-paperclip"
+                              label=" "
+                              [badge]="fileScanUploaded.length"
+                            >
+                            </p-button>
+                          </td>
+                        </tr>
+
+                        <tr>
+                          <th class="table-secondary">
+                            {{
+                              'business-report-signed_digital_documents'
+                                | translate
+                            }}
+                          </th>
+                          <td>
+                            <p-button
+                              pRipple
+                              (click)="handleOpenUploadFilePdf()"
+                              styleClass="p-button-sm p-button-text p-button-secondary"
+                              pTooltip="Đính kèm văn bản"
+                              tooltipPosition="bottom"
+                              icon="pi pi-paperclip"
+                              label=" "
+                              [badge]="filePDFUploaded.length"
+                            >
+                            </p-button>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </perfect-scrollbar>
+            </p-tabPanel>
+          </p-tabView>
+        </div>
+      </div>
+    </div>
+    <div class="card-footer text-right" style="height: 4rem">
+      <p-button
+        pRipple
+        styleClass="p-button-sm p-button-success"
+        (click)="handleSend()"
+        icon="pi pi-send"
+        label="{{ 'report_form-submit_form' | translate }}"
+        [loading]="isSubmitting"
+      >
+      </p-button>
+      <p-button
+        pRipple
+        styleClass="p-button-sm p-button-warning"
+        (click)="handleUpdate()"
+        icon="pi pi-check"
+        label="{{ 'global_update' | translate }}"
+        [loading]="isSubmitting"
+      >
+      </p-button>
+      <p-button
+        pRipple
+        styleClass="p-button-sm p-button-secondary"
+        icon="pi pi-times"
+        label="{{ 'global_cancel' | translate }}"
+        (click)="handleBack()"
+      >
+      </p-button>
+    </div>
+  </div>
+</div>
+
+<file-upload-modal
+  #fileInfoChild
+  [files]="fileUpload"
+  [fileData]="fileUploaded"
+  [isViewer]="true"
+  [isShowButton]="false"
+>
+</file-upload-modal>
+
+<file-upload-modal
+  #fileInfoScanChild
+  [isViewer]="isViewerStatus"
+  [fileTypeCode]="reportFileType"
+  [files]="fileScanUpload"
+  [type]="'pdf'"
+  [fileData]="fileScanUploaded"
+  [multiple]="false"
+  (submit)="handleSubmitUpdateScanURL($event)"
+  [isShowButton]="false"
+>
+</file-upload-modal>
+
+<file-upload-modal
+  #fileInfoPdfChild
+  [isViewer]="isViewerStatus"
+  [fileTypeCode]="reportFileType"
+  [files]="filePDFUpload"
+  [type]="'pdf'"
+  [fileData]="filePDFUploaded"
+  [multiple]="false"
+  (submit)="handleSubmitUpdatePdfURL($event)"
+  [isShowButton]="false"
+>
+</file-upload-modal>

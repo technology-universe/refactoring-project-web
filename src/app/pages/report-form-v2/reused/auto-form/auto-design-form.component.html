@@ -1,0 +1,207 @@
+<div class="row {{ isDesign ? 'design' : '' }}" name="formDesignContainer" (dragover)="handleFormDragOver($event)">
+  <ng-container *ngFor="let item of data | keyvalue: orderBySeqNumber;">
+    <ng-container
+      *ngIf="
+        !item?.value?.parentMeasureCmbUI?.isMeasureUnit &&
+        item.value.componentUI
+      "
+    >
+      <div
+        [hidden]="
+          !checkConstraintFieldByAnother(
+            item.value.parentCode,
+            item.value.parentCondition
+          )
+        "
+        class="draggable col-{{ item.value.fieldSize }}"
+        [draggable]="isDesign"
+        (dragstart)="handleControlDragStart($event, item)"
+        (dragend)="handleControlDragEnd($event, item)"
+      >
+        <div
+          class="row popup-row align-items-center"
+        >
+          <div class="col-5 p-1" draggable="false">
+            <span class="popup-content-title font-weight-bold">{{
+              item.value.name
+            }}</span
+            ><span
+              *ngIf="item.value.required == 1 || item.value.required == 3"
+              class="text-danger"
+            >
+              *</span
+            >:
+            <span
+              *ngIf="item.value.componentUI == 'GeoPoint'"
+              class="mdi mdi-map-marker-check text-info geo-point"
+              (click)="onClick()"
+              title="{{ 'global_locate-coord' | translate }}"
+            ></span>
+          </div>
+          <div
+            class="col-7 p-1" draggable="false"
+          >
+            <textarea
+              *ngIf="item.value.componentUI == 'TextArea'"
+              [autofocus]="checkFirstInputKey(item.key)"
+              [(ngModel)]="item.value.value"
+              (ngModelChange)="onChangeInput()"
+              class="form-control mb-2"
+              rows="4"
+            ></textarea>
+            <input
+              *ngIf="item.value.componentUI == 'InputText'"
+              [autofocus]="checkFirstInputKey(item.key)"
+              [(ngModel)]="item.value.value"
+              (ngModelChange)="onChangeInput()"
+              class="form-control mb-2"
+              type="text"
+            />
+            <input
+              *ngIf="item.value.componentUI == 'Calendar(Date)'"
+              [(ngModel)]="item.value.value"
+              (ngModelChange)="onChangeInput()"
+              type="date"
+              class="form-control mb-2 pt-0 pb-0"
+            />
+            <input
+              *ngIf="item.value.componentUI == 'Calendar(DateTime)'"
+              [(ngModel)]="item.value.value"
+              (ngModelChange)="onChangeInput()"
+              type="datetime-local"
+              class="form-control mb-2 pt-0 pb-0"
+            />
+            <input
+              *ngIf="item.value.componentUI == 'Calendar(Time)'"
+              [(ngModel)]="item.value.value"
+              (ngModelChange)="onChangeInput()"
+              type="time"
+              class="form-control mb-2 pt-0 pb-0"
+            />
+            <div
+              *ngIf="item.value.componentUI == 'Combobox(SingleChoice)'"
+              class="mb-2"
+            >
+            <dynamic-selectbox-w-search
+              [data]="!item.value.dataSourceCustom?.length ? getDataSource(item.value.dataSourceApiL1 || item.value.apiUrl, item.value.idFieldParent) : item.value.dataSourceCustom"
+              [searchId]="item.value.code"
+              [title]="item.value.value?.name"
+              [selectedData]="item.value.value"
+              (onSelect)="item.value.value = $event?.data; onChangeSelectbox(item.key)"
+            ></dynamic-selectbox-w-search>
+            </div>
+            <div
+              *ngIf="item.value.componentUI == 'Combobox(MultiChoice)'"
+              class="mb-2"
+            >
+              <dynamic-form-multi-choice
+                [dataSource]="!item.value.dataSourceCustom?.length ? getDataSource(item.value.dataSourceApiL1 || item.value.apiUrl, item.value.idFieldParent) : item.value.dataSourceCustom"
+                [searchId]="'searchForSelectMultiChoice'"
+                [currentValue]="item.value.value"
+                [apiUrl]="''"
+                (onSelect)="item.value.value = $event; onChangeMultiSelectbox($event?.data)"
+              ></dynamic-form-multi-choice>
+            </div>
+            <div
+              *ngIf="item.value.componentUI == 'GeoPoint'"
+              class="mb-2 geo-point-grid"
+            >
+              <span class="popup-content-title font-weight-bold"
+                >{{ "global_longitude" | translate }}:
+              </span>
+              <input
+                [value]="
+                  item?.value?.value?.coordinates?.length
+                    ? item.value.value.coordinates[0]
+                    : ''
+                "
+                type="text"
+                class="form-control mb-2 pt-0 pb-0"
+                disabled="disabled"
+              />
+              <span class="popup-content-title font-weight-bold"
+                >{{ "global_latitude" | translate }}:
+              </span>
+              <input
+                [value]="
+                  item?.value?.value?.coordinates?.length
+                    ? item.value.value.coordinates[1]
+                    : ''
+                "
+                type="text"
+                class="form-control mb-2 pt-0 pb-0"
+                disabled="disabled"
+              />
+            </div>
+            {{ 
+              validateSubmit(
+                item.value,
+                item.value.regex,
+                item.value.value,
+                item.value.maxSize,
+                item.value.minSize,
+                item.value.maxValue,
+                item.value.minValue
+              )
+            }}
+            <div
+              *ngIf="
+                validate(
+                  item.value.regex,
+                  item.value.value,
+                  item.value.maxSize,
+                  item.value.minSize,
+                  item.value.maxValue,
+                  item.value.minValue
+                )
+              "
+              class="error-status"
+            >
+              {{ item.value.name }}
+              {{
+                validate(
+                  item.value.regex,
+                  item.value.value,
+                  item.value.maxSize,
+                  item.value.minSize,
+                  item.value.maxValue,
+                  item.value.minValue
+                )
+              }}
+            </div>
+          </div>
+        </div>
+        <div class="action" *ngIf="isDesign">
+          <button
+            class="btn btn-action"
+            title="{{ 'global_edit' | translate }}"
+            (click)="edit(item)"
+          >
+            <span class="mdi mdi-pencil text-primary"></span>
+          </button>
+          <button
+            class="btn btn-action"
+            title="{{ 'global_delete' | translate }}"
+            (click)="delete(item)"
+          >
+            <span class="mdi mdi-delete text-danger"></span>
+          </button>
+          <button
+            class="btn btn-action"
+            title="{{ 'global_decrease' | translate }}"
+            (click)="handleDecreaseClick($event, item)"
+          >
+            <span class="mdi mdi-chevron-left text-info"></span>
+          </button>
+          <button
+            class="btn btn-action"
+            title="{{ 'global_increase' | translate }}"
+            (click)="handleIncreaseClick($event, item)"
+          >
+            <span class="mdi mdi-chevron-right text-info"></span>
+          </button>
+        </div>
+      </div>
+    </ng-container>
+  </ng-container>
+</div>

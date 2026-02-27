@@ -1,0 +1,229 @@
+<p-table
+  #table
+  [value]="enterprises"
+  [scrollable]="true"
+  scrollHeight="calc(max(250px, 100vh - 400px))"
+  [globalFilterFields]="['code', 'name']"
+  styleClass="p-datatable-sm"
+>
+  <ng-template pTemplate="caption">
+    <div class="d-flex justify-content-between align-items-center">
+      <span class="p-input-icon-left">
+        <i class="pi pi-search"></i>
+        <input
+          pInputText
+          type="text"
+          (input)="table.filterGlobal($event.target.value, 'contains')"
+          placeholder="Nhập từ khóa tìm kiếm"
+          class="p-inputtext-sm"
+        />
+      </span>
+      <div>
+        <button
+          type="button"
+          pButton
+          pRipple
+          icon="pi pi-bars"
+          label="{{ 'business-report-download' | translate }}"
+          (click)="menu.toggle($event)"
+        ></button>
+        <p-menu #menu [popup]="true" [model]="items" appendTo="body"></p-menu>
+      </div>
+    </div>
+  </ng-template>
+  <ng-template pTemplate="header">
+    <tr>
+      <th style="width: 100px">Thao tác</th>
+      <th style="width: 200px">Tên</th>
+      <th style="width: 200px">Mã</th>
+      <th style="width: 150px">Thời gian trình</th>
+      <th>Số lượng</th>
+      <th>Doanh thu</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-enterprise>
+    <tr>
+      <td style="width: 100px">
+        <p-button
+          pRipple
+          (click)="handleOpenDetailModal(enterprise)"
+          styleClass="p-button-sm p-button-success p-button-text"
+          tooltipPosition="bottom"
+          icon="pi pi-eye"
+          pTooltip="Xem chi tiết"
+        >
+        </p-button>
+      </td>
+      <td style="width: 200px">
+        <span
+          class="limited-length"
+          tooltipPosition="bottom"
+          pTooltip="{{ enterprise.name }}"
+        >
+          {{ enterprise.name }}
+        </span>
+      </td>
+      <td style="width: 200px">
+        <span
+          class="limited-length"
+          tooltipPosition="bottom"
+          pTooltip="{{ enterprise.code }}"
+        >
+          {{ enterprise.code }}
+        </span>
+      </td>
+      <td style="width: 150px">{{ enterprise.submitDate }}</td>
+      <td>{{ enterprise.amount }}</td>
+      <td>{{ enterprise.revenue | currency: 'VND' }}</td>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="footer">
+    <tr>
+      <td style="width: 650px" colspan="4" class="p-text-right">
+        Tổng cộng ({{ enterprises.length }}/{{ enterprises.length }} doanh
+        nghiệp đã trình)
+      </td>
+      <td>{{ calculateAmountTotal(table.filteredValue) }}</td>
+      <td>{{ calculateAvenueTotal(table.filteredValue) | currency: 'VND' }}</td>
+    </tr>
+  </ng-template>
+</p-table>
+
+<p-dialog
+  header="Thông tin doanh nghiệp"
+  [(visible)]="displayModal"
+  [modal]="true"
+  [resizable]="true"
+  [style]="{ width: '85vw' }"
+  [baseZIndex]="1"
+  appendTo="body"
+>
+  <p-tabView [(activeIndex)]="tabIndex">
+    <p-tabPanel *ngIf="baseEntData" header="Thông tin">
+      <perfect-scrollbar
+        style="height: calc(100vh - 16.5rem)"
+        [config]="scrollbarConfig"
+      >
+        <table class="table table-bordered">
+          <tbody>
+            <tr>
+              <th style="width: 180px" class="table-secondary">Mã</th>
+              <td>{{ baseEntData.code }}</td>
+            </tr>
+
+            <tr>
+              <th style="width: 180px" class="table-secondary">Tên</th>
+              <td>{{ baseEntData.name }}</td>
+            </tr>
+
+            <tr>
+              <th style="width: 180px" class="table-secondary">Loại hình</th>
+              <td>{{ baseEntData.objClass?.name }}</td>
+            </tr>
+
+            <tr>
+              <th style="width: 180px" class="table-secondary">Địa chỉ</th>
+              <td>
+                {{ baseEntData.address }}
+              </td>
+            </tr>
+
+            <tr>
+              <th style="width: 180px" class="table-secondary">
+                Thời gian trình
+              </th>
+              <td>
+                {{ baseEntData.statusUpdAt }}
+              </td>
+            </tr>
+
+            <tr>
+              <th style="width: 180px" class="table-secondary">
+                Hồ sơ đính kèm
+              </th>
+              <td>
+                <p-button
+                  pRipple
+                  (click)="handleOpenUploadFileScan()"
+                  styleClass="p-button-sm p-button-text p-button-secondary"
+                  pTooltip="{{
+                    'digitized-records-view-file-signature' | translate
+                  }}"
+                  tooltipPosition="bottom"
+                  icon="pi pi-paperclip"
+                  label=" "
+                  [badge]="fileScanUploaded.length"
+                >
+                </p-button>
+                <p-button
+                  pRipple
+                  (click)="handleOpenUploadFilePdf()"
+                  styleClass="p-button-sm p-button-text p-button-secondary"
+                  pTooltip="{{
+                    'digitized-records-view-file-digital-signature' | translate
+                  }}"
+                  tooltipPosition="bottom"
+                  icon="pi pi-paperclip"
+                  label=" "
+                  [badge]="filePDFUploaded.length"
+                >
+                </p-button>
+              </td>
+            </tr>
+
+            <tr>
+              <th style="width: 180px" class="table-secondary">
+                Trạng thái báo cáo
+              </th>
+              <td>
+                <em *ngIf="!businessReportData"> Chưa trình báo cáo </em>
+                <span
+                  *ngIf="businessReportData"
+                  class="badge badge-pill badge-{{
+                    getStatusColor(businessReportData?.status?.code)
+                  }}"
+                >
+                  {{ businessReportData?.status?.name }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </perfect-scrollbar>
+    </p-tabPanel>
+    <p-tabPanel *ngIf="businessReportData" header="Biểu mẫu">
+      <perfect-scrollbar
+        style="height: calc(100vh - 16.5rem)"
+        [config]="scrollbarConfig"
+      >
+        <formio [form]="form"></formio>
+      </perfect-scrollbar>
+    </p-tabPanel>
+  </p-tabView>
+</p-dialog>
+
+<file-upload-modal
+  #fileInfoScanChild
+  [isViewer]="isViewerStatus"
+  [fileTypeCode]="reportFileType"
+  [files]="fileScanUpload"
+  [type]="'pdf'"
+  [fileData]="fileScanUploaded"
+  [multiple]="false"
+  [isShowButton]="false"
+  [isViewer]="true"
+>
+</file-upload-modal>
+
+<file-upload-modal
+  #fileInfoPdfChild
+  [isViewer]="isViewerStatus"
+  [fileTypeCode]="reportFileType"
+  [files]="filePDFUpload"
+  [type]="'pdf'"
+  [fileData]="filePDFUploaded"
+  [multiple]="false"
+  [isShowButton]="false"
+  [isViewer]="true"
+>
+</file-upload-modal>

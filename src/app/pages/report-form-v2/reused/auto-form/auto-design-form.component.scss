@@ -1,0 +1,114 @@
+div.row[name="formDesignContainer"] .popup-content-title {
+  font-size: 0.8rem !important;
+  font-weight: 600;
+}
+
+div.row[name="formDesignContainer"] .popup-row {
+  margin-left: 0.5rem;
+  min-height: 30px;
+}
+
+div.row[name="formDesignContainer"] .div-unit-field {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+}
+
+div.row[name="formDesignContainer"] .div-unit-field .unit-field {
+  display: inline-flex;
+  align-items: stretch;
+}
+
+div.row[name="formDesignContainer"] .div-unit-field .unit-field .col-5.p-1 {
+  text-align: end;
+}
+
+div.row[name="formDesignContainer"] .geo-point-grid {
+  display: grid;
+  grid-template-columns: 2fr 8fr;
+}
+
+div.row[name="formDesignContainer"] .geo-point-grid>span {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 0.5rem !important;
+  justify-content: center;
+}
+
+div.row[name="formDesignContainer"] .geo-point {
+  font-size: 1.8rem !important;
+  cursor: pointer;
+}
+
+div.row[name="formDesignContainer"] {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: 0.4s;
+  display: flex;
+  align-items: flex-start;
+  align-content: flex-start;
+}
+
+div.row[name="formDesignContainer"].design {
+  border: 1px solid #aaa;
+  border-radius: .5rem;
+  margin-left: .5rem !important;
+}
+
+div.row[name="formDesignContainer"].design:before {
+  content: "Kéo thả vào đây";
+  text-align: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, 1.2rem);
+  font-size: 1.2rem;
+}
+
+div.row[name="formDesignContainer"] .draggable.dragging {
+  // position: absolute;
+  width: 100%;
+  /* height: 100%; */
+  text-align: center;
+  border: 3px dashed #aaa;
+  border-radius: .5rem;
+}
+
+div[name="formDesignContainer"] .draggable {
+  position: relative;
+  background-color: white;
+  border-radius: .5rem;
+}
+
+div[name="formDesignContainer"] .draggable .action {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  background-color: #888;
+  border-radius: .5rem;
+  overflow: hidden;
+  width: .5rem;
+  display: flex;
+  transition: .4s;
+}
+
+div[name="formDesignContainer"] .draggable .action span::before {
+  font-size: 1.5rem;
+  padding-right: 1rem;
+  padding-left: 1rem;
+}
+
+div[name="formDesignContainer"] .draggable .action button {
+  margin: 0;
+}
+
+div[name="formDesignContainer"] .draggable .action button:hover {
+  background-color: #ccc;
+  color: white;
+}
+
+div[name="formDesignContainer"] .draggable .action:hover {
+  width: 14.5rem;
+  background-color: #ddd;
+}

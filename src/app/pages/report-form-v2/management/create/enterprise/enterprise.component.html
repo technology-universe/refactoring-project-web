@@ -1,0 +1,377 @@
+<p-table
+  #table
+  [value]="listEnterprises"
+  [(selection)]="selectedEnterprise"
+  selectionMode="multiple"
+  dataKey="code"
+  [paginator]="true"
+  [rows]="10"
+  [showCurrentPageReport]="true"
+  currentPageReportTemplate="{first}-{last}/{totalRecords}"
+  scrollHeight="calc(max(200px, 100vh - 380px))"
+  [scrollable]="true"
+  styleClass="p-datatable-sm"
+  [globalFilterFields]="['code', 'name']"
+  [loading]="loading"
+>
+  <ng-template pTemplate="caption">
+    <div class="d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center" style="gap: 0.5rem">
+        <span class="p-input-icon-left">
+          <i class="pi pi-search"></i>
+          <input
+            pInputText
+            type="text"
+            (input)="table.filterGlobal($event.target.value, 'contains')"
+            placeholder="Nhập từ khóa tìm kiếm"
+            class="p-inputtext-sm"
+          />
+        </span>
+        <p-dropdown
+          id="objClass"
+          styleClass="w-100 p-inputtext-sm"
+          [options]="objClassList"
+          [(ngModel)]="selectedDataLayerId"
+          (ngModelChange)="onSelectDataLayer($event, table)"
+          optionLabel="name"
+          optionValue="id"
+          [filter]="true"
+          placeholder="{{ 'extended-management-data_layer-title' | translate }}"
+          appendTo="body"
+        ></p-dropdown>
+      </div>
+      <div class="d-flex align-items-center" style="gap: 0.5rem">
+        <p-button
+          pRipple
+          (click)="handleOpenUploadFileExcel()"
+          styleClass="p-button-sm p-button-success"
+          tooltipPosition="bottom"
+          icon="pi pi-upload"
+          label="Nhập Email bằng file Excel"
+          [disabled]="!selectedDataLayerId"
+          [pTooltip]="
+            !selectedDataLayerId
+              ? 'Vui lòng chọn loại Doanh nghiệp/Cơ sở'
+              : undefined
+          "
+        >
+        </p-button>
+        <p-button
+          pRipple
+          (click)="downloadSampleFile()"
+          styleClass="p-button-sm p-button-secondary"
+          tooltipPosition="bottom"
+          icon="pi pi-download"
+          label="Tải File mẫu"
+          [disabled]="!selectedDataLayerId"
+          [pTooltip]="
+            !selectedDataLayerId
+              ? 'Vui lòng chọn loại Doanh nghiệp/Cơ sở'
+              : undefined
+          "
+        >
+        </p-button>
+      </div>
+    </div>
+  </ng-template>
+  <ng-template pTemplate="emptymessage" let-columns>
+    <tr>
+      <td [attr.colspan]="columns?.length" class="not-found-content">
+        <em>
+          {{
+            !selectedDataLayer
+              ? 'Vui lòng chọn Loại ' +
+                ('extended-management-data_layer-title' | translate)
+              : 'Không có dữ liệu'
+          }}
+        </em>
+      </td>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="header">
+    <tr>
+      <th style="width: 3rem">
+        <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+      </th>
+      <th style="width: 12rem">
+        {{ 'category-enterprise-code' | translate }}
+      </th>
+      <th style="width: 12rem">
+        {{ 'category-enterprise-name' | translate }}
+      </th>
+      <th>
+        {{ 'business-report-emails' | translate }}
+      </th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-enterprise>
+    <tr>
+      <td style="width: 3rem">
+        <p-tableCheckbox #checkbox [value]="enterprise"></p-tableCheckbox>
+      </td>
+      <td style="width: 12rem">
+        <span
+          class="limited-length"
+          pTooltip="{{ enterprise.code }}"
+          tooltipPosition="bottom"
+        >
+          {{ enterprise.code }}
+        </span>
+      </td>
+      <td style="width: 12rem">
+        <span
+          class="limited-length"
+          pTooltip="{{ enterprise.name }}"
+          tooltipPosition="bottom"
+        >
+          {{ enterprise.name }}
+        </span>
+      </td>
+      <td>
+        <ng-container *ngIf="!checkbox.checked">
+          <span class="not-found-content">
+            <em> Vui lòng chọn doanh nghiệp để nhập email báo cáo </em>
+          </span>
+        </ng-container>
+        <ng-container *ngIf="checkbox.checked">
+          <tags-input-v
+            [removeLastOnBackspace]="true"
+            placeholder="Nhập Email và nhấn Enter để thêm"
+            (onTagsChanged)="onTagsChanged($event)"
+            [canAddTags]="true"
+            [canDeleteTags]="true"
+            [(ngModel)]="emailTagList[getBusinessCode(enterprise)]"
+            [ngModelOptions]="{ standalone: true }"
+            [minLengthBeforeOptions]="5"
+            name="{{ getBusinessCode(enterprise) }}"
+          ></tags-input-v>
+        </ng-container>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
+<!-- <div *ngIf="selectedAddingMode === enterpriseButton.handmade" class="mb-2">
+  <div class="text-note">
+    <div class="row popup-row align-items-center">
+      <div class="col-4 p-1">
+        <span class="popup-content-title font-weight-bold">{{
+          'extended-management-data_layer-title' | translate
+        }}</span
+        ><span class="text-danger"> *</span>:
+      </div>
+      <div class="col-8 p-1">
+        <selectbox-w-search
+          #selectboxObjClassId
+          [data]="objClassList"
+          [title]="'search-widget-selectbox_title'"
+          [searchId]="'selectedFieldsId'"
+          [disabled]="!isEditorStatus()"
+          (onSelect)="onSelectDataLayer($event)"
+        >
+        </selectbox-w-search>
+      </div>
+    </div>
+    <div class="row popup-row align-items-center">
+      <div class="col-4 p-1">
+        <span class="popup-content-title font-weight-bold">{{
+          'extended-management-enterprise-title' | translate
+        }}</span
+        ><span class="text-danger"> *</span>:
+      </div>
+      <div class="col-8 p-1">
+        <selectbox-multi-choice-v1
+          #selectboxEnterpriseId
+          [dropdownData]="listEnterprises"
+          [currentValue]="selectedEnterprise"
+          [searchId]="'searchSelectboxEnterpriseId'"
+          [disabled]="!isEditorStatus()"
+          (onSelect)="onSelectEnterprise($event)"
+        ></selectbox-multi-choice-v1>
+      </div>
+    </div>
+    <div class="row popup-row align-items-center mt-2">
+      <table *ngIf="selectedEnterprise.length > 0" class="table">
+        <thead class="table-light">
+          <tr>
+            <th class="text-center">
+              {{ 'category-enterprise-code' | translate }}
+            </th>
+            <th class="text-center">
+              {{ 'category-enterprise-name' | translate }}
+            </th>
+            <th class="text-center">
+              {{ 'business-report-emails' | translate }}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of selectedEnterprise">
+            <td style="width: 160px" class="text-center">
+              {{ item.code }}
+            </td>
+            <td style="width: 220px" class="text-center">
+              {{ item.name }}
+            </td>
+            <td class="">
+              <ng-container *ngIf="!isEditorStatus()">
+                <ng-container *ngFor="let email of item.emailTags">
+                  <span class="label-primary badge badge-primary">
+                    {{ email }}
+                  </span>
+                </ng-container>
+              </ng-container>
+              <ng-container *ngIf="isEditorStatus()">
+                <tags-input-v
+                  [removeLastOnBackspace]="true"
+                  [placeholder]="
+                    'business-report-emails_placeholder' | translate
+                  "
+                  (onTagsChanged)="onTagsChanged($event)"
+                  [canAddTags]="true"
+                  [canDeleteTags]="true"
+                  [(ngModel)]="emailTagList[getBusinessCode(item)]"
+                  [ngModelOptions]="{ standalone: true }"
+                  [minLengthBeforeOptions]="5"
+                  name="{{ getBusinessCode(item) }}"
+                ></tags-input-v>
+              </ng-container>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mb-2 text-right pt-2">
+      <button
+        [disabled]="!isEditorStatus()"
+        class="btn btn-primary p-2"
+        (click)="submitPublicEnterprise()"
+      >
+        <span class="mdi mdi-content-save"></span>
+        {{ 'global_submit' | translate }}
+      </button>
+    </div>
+  </div>
+</div>
+<div *ngIf="selectedAddingMode === enterpriseButton.importExcel" class="mb-2">
+  <div class="text-note">
+    <p class="mb-2">
+      <em>{{ 'editor-widget-import_infor' | translate }}</em>
+    </p>
+    <div class="mb-2 custom-file">
+      <input
+        type="file"
+        class="form-control mb-2 custom-file-input"
+        id="fileInput"
+        (change)="onFileSelected($event)"
+        accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      />
+      <label class="custom-file-label" for="fileInput">{{
+        'editor-widget-import_choosing_file' | translate
+      }}</label>
+    </div>
+
+    <div class="text-right mb-2">
+      <button
+        class="btn btn-success"
+        [disabled]="isDisabledSubmitImport"
+        (click)="submitImportExcel()"
+        title="{{ 'global_submit' | translate }}"
+      >
+        <em class="mdi mdi-check"></em>
+      </button>
+      <button
+        class="btn btn-info"
+        (click)="downloadSampleFile()"
+        title="{{ 'editor-widget-download_sample_file' | translate }}"
+      >
+        <em class="mdi mdi-file-download"></em>
+      </button>
+      <button
+        class="btn btn-secondary"
+        (click)="cancelAdd()"
+        title="{{ 'editor-widget-cancel_add' | translate }}"
+      >
+        <em class="mdi mdi-close"></em>
+      </button>
+    </div>
+  </div>
+</div>
+<div>
+  <button *ngIf="isCreatePage" class="btn btn-success p-2" (click)="submit('')">
+    <span class="mdi mdi-content-save"></span>
+    {{ 'global_submit' | translate }}
+  </button>
+  <ng-container *ngIf="isEditorStatus()">
+    <button
+      *ngIf="!isCreatePage"
+      [disabled]="isDisabledPublic"
+      class="btn btn-success p-2"
+      (click)="submit('public')"
+    >
+      <span class="mdi mdi-check"></span>{{ 'global_public' | translate }}
+    </button>
+    <button
+      *ngIf="!isCreatePage"
+      class="btn btn-warning p-2"
+      (click)="submit('update')"
+    >
+      <span class="mdi mdi-check"></span>{{ 'global_update' | translate }}
+    </button>
+  </ng-container>
+  <ng-container *ngIf="!isEditorStatus()">
+    <button
+      *ngIf="!isCreatePage"
+      class="btn btn-warning p-2"
+      (click)="submit('update')"
+    >
+      <span class="mdi mdi-check"></span>{{ 'global_update' | translate }}
+    </button>
+  </ng-container>
+</div> -->
+
+<!-- TODO: Bắt đầu làm tính năng Import Excel -->
+<file-upload-modal
+  #importExcelModal
+  [type]="'excel'"
+  [multiple]="false"
+  (submit)="submitImportExcel()"
+  [isShowButton]="false"
+>
+</file-upload-modal>
+<p-dialog
+  header="Nhập Excel"
+  [(visible)]="displayModal"
+  [modal]="true"
+  [style]="{ width: '50vw' }"
+  [baseZIndex]="10000"
+  [draggable]="false"
+  [resizable]="false"
+  (visibleChange)="handleRemove()"
+>
+  <p-fileUpload
+    #fileUpload
+    chooseLabel="Chọn file"
+    uploadLabel="Tải lên"
+    cancelLabel="Hủy bỏ"
+    accept="application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    invalidFileTypeMessageSummary="Không đúng định dạng văn bản yêu cầu"
+    invalidFileTypeMessageDetail="Vui lòng chọn file Excel"
+    [multiple]="false"
+    [auto]="false"
+    (onSelect)="handleSelectFile($event)"
+    (onBeforeUpload)="handleUpload($event)"
+    (onClear)="handleRemove()"
+  >
+    <ng-template pTemplate="toolbar"> </ng-template>
+    <ng-template let-file pTemplate="file"> </ng-template>
+    <ng-template pTemplate="content" let-files>
+      <ul *ngIf="files.length">
+        <li *ngFor="let file of files">
+          <strong>{{ file.name }}</strong> - <em>({{ file.size }} bytes)</em>
+        </li>
+      </ul>
+    </ng-template>
+  </p-fileUpload>
+</p-dialog>
+
+<export-result-modal></export-result-modal>

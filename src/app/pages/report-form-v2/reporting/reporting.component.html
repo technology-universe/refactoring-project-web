@@ -1,0 +1,199 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <span class="page-title-icon bg-primary text-white mr-2"
+        ><em class="mdi mdi-folder-table mdi-18px"></em
+      ></span>
+      {{ 'sidebar-menu-business_report_provide_infor' | translate }}
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">
+            {{ 'sidebar-menu-enterprise_report' | translate }}
+          </a>
+        </li>
+        <li class="breadcrumb-item active">
+          {{ 'sidebar-menu-business_report_provide_infor' | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+  <div class="card full-height">
+    <div class="card-body">
+      <p-table
+        [value]="listProcesses"
+        [lazy]="true"
+        (onLazyLoad)="handleLoadReportForms($event)"
+        [paginator]="true"
+        [rows]="pageSize"
+        [totalRecords]="totalProcesses"
+        [loading]="loading"
+        [scrollable]="true"
+        scrollHeight="calc(max(300px, 100vh - 240px))"
+        styleClass="p-datatable-sm"
+        [showCurrentPageReport]="true"
+        currentPageReportTemplate="{first}-{last}/{totalRecords}"
+        [style]="{ 'min-height': '400px' }"
+      >
+        <ng-template pTemplate="caption">
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="p-input-icon-left">
+              <i class="pi pi-search"></i>
+              <input
+                pInputText
+                type="text"
+                [ngModel]="searchKey"
+                (input)="searchKey$.next($event.target.value)"
+                placeholder="Nhập từ khóa tìm kiếm"
+                class="p-inputtext-sm"
+              />
+            </span>
+          </div>
+        </ng-template>
+        <ng-template pTemplate="header">
+          <tr>
+            <th>
+              {{ 'busi-proc-config-admstr_proced_sector' | translate }}
+            </th>
+            <th>
+              {{ 'enterprise-simple-report-management-code' | translate }}
+            </th>
+            <th>
+              {{ 'enterprise-simple-report-management-name' | translate }}
+            </th>
+            <th>
+              {{
+                'enterprise-simple-report-management-description' | translate
+              }}
+            </th>
+            <th>
+              {{
+                'enterprise-simple-report-management-status-assignment'
+                  | translate
+              }}
+            </th>
+            <th>Ngày hết hạn</th>
+            <th>
+              {{ 'enterprise-simple-report-management-action' | translate }}
+            </th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-proc>
+          <tr>
+            <td>
+              <span
+                class="limited-length"
+                tooltipPosition="bottom"
+                [pTooltip]="proc.objClassITD?.name"
+              >
+                {{ proc.objClassITD?.name }}
+              </span>
+            </td>
+            <td>
+              <span
+                class="limited-length"
+                tooltipPosition="bottom"
+                [pTooltip]="proc.reportTemplate?.code"
+              >
+                {{ proc.reportTemplate?.code }}
+              </span>
+            </td>
+            <td>
+              <span
+                class="limited-length"
+                tooltipPosition="bottom"
+                [pTooltip]="proc.reportTemplate?.name"
+              >
+                {{ proc.reportTemplate?.name }}
+              </span>
+            </td>
+            <td>
+              <span
+                class="limited-length"
+                tooltipPosition="bottom"
+                [pTooltip]="proc.reportTemplate?.description"
+              >
+                {{ proc.reportTemplate?.description }}
+              </span>
+            </td>
+            <td>
+              <span
+                class="badge badge-pill badge-{{
+                  getStatusColor(proc.status?.code)
+                }}"
+              >
+                {{ proc.status?.name }}
+              </span>
+            </td>
+            <td>
+              <span>
+                {{ proc.reportTemplate?.dueDate | date: 'dd/MM/yyyy' }}
+              </span>
+            </td>
+            <td>
+              <ng-container *ngIf="isEnterprise">
+                <button
+                  pButton
+                  pRipple
+                  pTooltip="{{ 'global_view-detail' | translate }}"
+                  tooltipPosition="bottom"
+                  type="button"
+                  icon="pi pi-eye"
+                  class="p-button-rounded p-button-text p-button-sm p-button-success"
+                  *ngIf="proc.status?.code !== '0'"
+                  (click)="handleProvide(proc)"
+                ></button>
+                <button
+                  pButton
+                  pRipple
+                  pTooltip="{{ 'report_form-data_source_custom' | translate }}"
+                  tooltipPosition="bottom"
+                  type="button"
+                  icon="pi pi-pencil"
+                  class="p-button-rounded p-button-text p-button-sm"
+                  *ngIf="proc.status?.code === '0'"
+                  (click)="handleProvide(proc)"
+                ></button>
+                <button
+                  pButton
+                  pRipple
+                  pTooltip="{{ 'report_form-submit_form' | translate }}"
+                  tooltipPosition="bottom"
+                  type="button"
+                  icon="pi pi-send"
+                  class="p-button-rounded p-button-text p-button-sm p-button-success"
+                  *ngIf="proc.status?.code === '0'"
+                  (click)="handleSubmit(proc)"
+                ></button>
+                <button
+                  pButton
+                  pRipple
+                  pTooltip="{{ 'statistic-export-pdf' | translate }}"
+                  tooltipPosition="bottom"
+                  type="button"
+                  icon="pi pi-download"
+                  class="p-button-rounded p-button-text p-button-sm p-button-info"
+                  (click)="handleExportPDF(proc)"
+                ></button>
+              </ng-container>
+              <ng-container *ngIf="!isEnterprise">
+                <button
+                  (click)="handleProvide(proc)"
+                  pButton
+                  pRipple
+                  pTooltip="{{ 'global_view-detail' | translate }}"
+                  tooltipPosition="bottom"
+                  type="button"
+                  icon="pi pi-eye"
+                  class="p-button-rounded p-button-text p-button-sm p-button-success"
+                ></button>
+              </ng-container>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+    <div class="card-footer"></div>
+  </div>
+</div>

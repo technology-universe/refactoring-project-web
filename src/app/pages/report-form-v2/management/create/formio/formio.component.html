@@ -1,0 +1,77 @@
+<div class="row">
+  <div class="col-12 col-md-9">
+    <perfect-scrollbar
+      style="height: calc(100vh - 17rem)"
+      [config]="{ suppressScrollX: false }"
+    >
+      <div class="pr-3 pt-3">
+        <form-builder
+          [form]="form"
+          [options]="formOptions"
+          (change)="handleChange($event)"
+        ></form-builder>
+      </div>
+    </perfect-scrollbar>
+  </div>
+  <div class="col-12 col-md-3 pl-2">
+    <div style="position: sticky; top: 0; z-index: 1; background-color: white">
+      <div class="d-flex justify-content-center mt-2 mb-1" style="gap: 5px">
+        <p-button
+          pRipple
+          label="Áp dụng"
+          styleClass="p-button-sm p-button-primary"
+          (click)="handleChangeJsonSource()"
+        ></p-button>
+        <p-button
+          pRipple
+          label="Tải xuống"
+          styleClass="p-button-sm p-button-secondary"
+          (click)="handleDownloadJsonSource()"
+        ></p-button>
+        <input
+          type="file"
+          #fileInput
+          style="display: none"
+          (change)="handleFileChanged($event)"
+          accept=".json"
+        />
+        <p-button
+          pRipple
+          label="Tải lên"
+          styleClass="p-button-sm p-button-secondary"
+          (click)="fileInput.click()"
+        ></p-button>
+        <p-button
+          pRipple
+          label="Xem trước"
+          styleClass="p-button-sm p-button-secondary"
+          (click)="isPreview = true"
+        ></p-button>
+      </div>
+      <span class="p-float-label mt-4 mr-1 ml-1">
+        <textarea
+          id="source"
+          pInputTextarea
+          type="text"
+          class="form-control"
+          rows="20"
+          [(ngModel)]="source"
+        ></textarea>
+        <label for="description">Mã nguồn JSON</label>
+      </span>
+      <p-messages></p-messages>
+    </div>
+  </div>
+</div>
+
+<p-dialog
+  modal="true"
+  header="Xem trước thiết kế biểu mẫu"
+  appendTo="body"
+  [resizable]="true"
+  [style]="{ width: '85vw' }"
+  [contentStyle]="{ height: '70vh' }"
+  [(visible)]="isPreview"
+>
+  <formio *ngIf="isPreview" [form]="form"></formio>
+</p-dialog>

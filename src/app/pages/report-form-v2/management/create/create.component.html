@@ -1,0 +1,256 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <h3 class="page-title text-uppercase">
+      <button
+        class="btn btn-exit"
+        title="{{ 'global_back' | translate }}"
+        (click)="handleBack()"
+      >
+        <em class="mdi mdi-keyboard-backspace"></em>
+      </button>
+
+      <span *ngIf="isCreatePage">
+        {{ 'report_form_business-create_title' | translate }}
+      </span>
+      <span *ngIf="!isCreatePage">
+        {{ 'report_form_business-update_title' | translate }}
+      </span>
+    </h3>
+    <nav class="breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="javascript:;" class="cursor-disabled">
+            {{ 'sidebar-menu-enterprise_report' | translate }}
+          </a>
+        </li>
+        <li class="breadcrumb-item" aria-current="page">
+          <a routerLink="/report-form/management">
+            {{ 'sidebar-menu-major_simple_report_management' | translate }}
+          </a>
+        </li>
+        <li
+          class="breadcrumb-item active"
+          *ngIf="isCreatePage"
+          aria-current="page"
+        >
+          {{ 'global_create' | translate }}
+        </li>
+        <li
+          class="breadcrumb-item active"
+          *ngIf="!isCreatePage"
+          aria-current="page"
+        >
+          {{ 'global_edit' | translate }}
+        </li>
+      </ol>
+    </nav>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="detail-page">
+        <div>
+          <p-tabView [(activeIndex)]="tabIndex">
+            <p-tabPanel header="Thông tin">
+              <perfect-scrollbar
+                style="height: calc(100vh - 16rem)"
+                [config]="scrollbarConfig"
+              >
+                <div class="container">
+                  <div class="row">
+                    <div class="px-2 col-12 col-md-6">
+                      <label for="code">
+                        Mã
+                        <span style="color: red">* </span>
+                      </label>
+                      <input
+                        id="code"
+                        pInputText
+                        type="text"
+                        class="form-control p-inputtext-sm"
+                        [(ngModel)]="code"
+                        [disabled]="isLock"
+                      />
+                    </div>
+                    <div class="px-2 col-12 col-md-6">
+                      <label for="name">
+                        Tên
+                        <span style="color: red">* </span>
+                      </label>
+                      <input
+                        id="name"
+                        pInputText
+                        type="text"
+                        class="form-control p-inputtext-sm"
+                        [(ngModel)]="name"
+                        [disabled]="isLock"
+                      />
+                    </div>
+                    <div class="px-2 col-12 col-md-12">
+                      <label for="description">Mô tả</label>
+                      <textarea
+                        id="description"
+                        pInputTextarea
+                        type="text"
+                        class="form-control"
+                        [rows]="5"
+                        [cols]="30"
+                        [(ngModel)]="description"
+                        [disabled]="isLock"
+                      ></textarea>
+                    </div>
+                    <div class="px-2 col-12 col-md-4">
+                      <label for="dueDate">Hạn báo cáo</label>
+                      <p-calendar
+                        id="dueDate"
+                        [minDate]="minDate"
+                        [readonlyInput]="true"
+                        inputId="dueDate"
+                        appendTo="body"
+                        showButtonBar="true"
+                        dateFormat="dd/mm/yy"
+                        styleClass="w-100 p-inputtext-sm"
+                        [(ngModel)]="dueDate"
+                        [disabled]="isLock"
+                      ></p-calendar>
+                    </div>
+                    <div class="px-2 col-12 col-md-4">
+                      <label for="status">Trạng thái</label>
+                      <p-dropdown
+                        id="status"
+                        styleClass="w-100"
+                        [options]="listStatus"
+                        [(ngModel)]="selectedStatus"
+                        [disabled]="isLock"
+                        optionLabel="name"
+                        optionValue="id"
+                      ></p-dropdown>
+                    </div>
+                    <div class="px-2 col-12 col-md-4">
+                      <label for="file">Tệp tin đính kèm</label>
+                      <div>
+                        <p-button
+                          pRipple
+                          (click)="handleOpenUploadFileExcel()"
+                          styleClass="p-button-sm p-button-success"
+                          pTooltip="{{ isLock ? 'Xem' : 'Tải lên' }} tệp Excel"
+                          tooltipPosition="bottom"
+                          icon="pi pi-file-excel"
+                          label="Excel"
+                          [badge]="fileExcelUploaded.length"
+                        >
+                        </p-button>
+                        <p-button
+                          pRipple
+                          (click)="handleOpenUploadFileWord()"
+                          styleClass="p-button-sm"
+                          pTooltip="{{ isLock ? 'Xem' : 'Tải lên' }} tệp Word"
+                          tooltipPosition="bottom"
+                          icon="pi pi-file"
+                          label="Word"
+                          [badge]="fileWordUploaded.length"
+                        >
+                        </p-button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </perfect-scrollbar>
+            </p-tabPanel>
+            <p-tabPanel header="Biểu mẫu">
+              <perfect-scrollbar
+                style="height: calc(100vh - 16rem)"
+                [config]="scrollbarConfig"
+              >
+                <div class="container-fluid">
+                  <app-formio
+                    (onChangeForm)="handleChangeForm($event)"
+                  ></app-formio>
+                </div>
+              </perfect-scrollbar>
+            </p-tabPanel>
+            <p-tabPanel header="Đối tượng báo cáo">
+              <perfect-scrollbar
+                style="height: calc(100vh - 16rem)"
+                [config]="scrollbarConfig"
+              >
+                <div class="container-fluid">
+                  <app-enterprise></app-enterprise>
+                </div>
+              </perfect-scrollbar>
+            </p-tabPanel>
+            <p-tabPanel *ngIf="showingData?.code" header="Tổng hợp số liệu">
+              <perfect-scrollbar
+                style="height: calc(100vh - 16rem)"
+                [config]="scrollbarConfig"
+              >
+                <div class="container-fluid">
+                  <app-summary
+                    [reportFormTemplateId]="showingData.id"
+                    [reportFormTemplateCode]="showingData.code"
+                  ></app-summary>
+                </div>
+              </perfect-scrollbar>
+            </p-tabPanel>
+          </p-tabView>
+        </div>
+      </div>
+    </div>
+    <div class="card-footer text-right" style="height: 4rem">
+      <p-button
+        pRipple
+        *ngIf="isCreatePage"
+        styleClass="p-button-sm p-button-success"
+        (click)="handleSubmit()"
+        icon="pi pi-save"
+        label="{{ 'global_submit' | translate }}"
+        [loading]="isSubmitting"
+      >
+      </p-button>
+      <p-button
+        pRipple
+        *ngIf="!isCreatePage && !isLock"
+        styleClass="p-button-sm p-button-warning"
+        icon="pi pi-check"
+        label="{{ 'global_update' | translate }}"
+        (click)="handleSubmit()"
+        [loading]="isSubmitting"
+      >
+      </p-button>
+      <p-button
+        pRipple
+        styleClass="p-button-sm p-button-secondary"
+        icon="pi pi-times"
+        label="{{ 'global_cancel' | translate }}"
+        (click)="handleBack()"
+      >
+      </p-button>
+    </div>
+  </div>
+</div>
+
+<file-upload-modal
+  #fileInfoExcelChild
+  [fileTypeCode]="reportFileType"
+  [type]="'excel'"
+  [files]="fileExcelUpload"
+  [fileData]="fileExcelUploaded"
+  [multiple]="false"
+  (submit)="handleUpdateExcelFile($event)"
+  [isShowButton]="false"
+  [isViewer]="isLock"
+>
+</file-upload-modal>
+
+<file-upload-modal
+  #fileInfoWordChild
+  [fileTypeCode]="reportFileType"
+  [type]="'word'"
+  [files]="fileWordUpload"
+  [fileData]="fileWordUploaded"
+  [multiple]="false"
+  (submit)="handleUpdateWordFile($event)"
+  [isShowButton]="false"
+  [isViewer]="isLock"
+>
+</file-upload-modal>

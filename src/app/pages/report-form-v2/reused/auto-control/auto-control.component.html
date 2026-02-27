@@ -1,0 +1,10 @@
+<ng-container *ngFor="let item of data">
+  <div 
+    class="draggable {{ item.classIcon }}"
+    draggable="{{ item.draggable }}"
+    (dragstart)="handleControlDragStart($event, item)"
+    (dragend)="handleControlDragEnd($event, item)"
+  >
+    <span>{{ item.name | translate }}</span>
+  </div>
+</ng-container>
