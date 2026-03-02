@@ -102,12 +102,11 @@ export class ReportingComponent implements OnInit {
   }
 
   handleProvide($event) {
-    let id = $event.id;
-    let businessCode = $event?.businessCode;
-    let reportFormTemplateCode = $event?.reportTemplate?.code;
-    let reportFormTemplateId = $event?.reportTemplate?.id;
+    const businessCode = $event?.businessCode;
+    const reportFormTemplateCode = $event?.reportTemplate?.code;
+    const reportFormTemplateId = $event?.reportTemplate?.id;
     this.routerService.navigate(
-      ['report-form/provision/provide', reportFormTemplateId],
+      ['report-form-v2/provision/provide', reportFormTemplateId],
       {
         queryParams: {
           reportFormTemplateCode: reportFormTemplateCode,
@@ -119,15 +118,15 @@ export class ReportingComponent implements OnInit {
 
   handleSubmit($event) {
     // code: 1. xác nhận.  code: 2. từ chối.
-    let id = $event.id;
-    let bodyData = {
+    const id = $event.id;
+    const bodyData = {
       status: {
         code: '1',
       },
     };
     this.reportFormService.updateReportAssignment(id, bodyData).subscribe(
       (rs) => {
-        let result = rs as ApiReturnModel;
+        const result = rs as ApiReturnModel;
         if (result.code == 0) {
           this.toast.success(
             this.translate.instant('business-report-successful_submission')
@@ -189,9 +188,9 @@ export class ReportingComponent implements OnInit {
       .subscribe(
         (rs) => {
           this.loading = false;
-          let result = rs as ApiReturnModel;
+          const result = rs as ApiReturnModel;
           if (result.code == 0) {
-            let data = result.data.content;
+            const data = result.data.content;
             this.changeUrl();
             this.listProcesses = data;
             this.totalProcesses = data.length;
@@ -212,7 +211,7 @@ export class ReportingComponent implements OnInit {
   //#region Operators
 
   getAccountRole() {
-    let role = this.authService.getCurrentRole();
+    const role = this.authService.getCurrentRole();
     if (role !== 'ENTERPRISE') {
       this.isEnterprise = false;
     } else {

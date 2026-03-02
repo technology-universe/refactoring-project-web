@@ -87,11 +87,11 @@ export class ManagementComponent implements OnInit {
   }
 
   handleGoToCreatePage() {
-    this._routerService.navigate(['report-form/management/create']);
+    this._routerService.navigate(['report-form-v2/management/create']);
   }
 
   handleGoToUpdatePage(id: string) {
-    this._routerService.navigate(['report-form/management/update', id]);
+    this._routerService.navigate(['report-form-v2/management/update', id]);
   }
 
   handleOpenDeletePopup(id: string, name: string) {

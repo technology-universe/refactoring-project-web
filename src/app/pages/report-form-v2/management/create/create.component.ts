@@ -107,7 +107,7 @@ export class CreateComponent implements OnInit {
   //#region Events
 
   handleBack() {
-    this._basicService.backToPreviousPage(`report-form/management`);
+    this._basicService.backToPreviousPage(`report-form-v2/management`);
   }
 
   handleOpenUploadFileExcel() {
