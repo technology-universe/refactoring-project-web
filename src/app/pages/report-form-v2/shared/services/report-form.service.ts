@@ -29,6 +29,19 @@ export class ReportFormService {
     return this.http.post(url, data);
   }
 
+  createReportFormSubmission(data) {
+    const url = this.mainApiUrl.concat(BusiProcConstant.CRUD_REPORT_FORM_SUBMISSION);
+    return this.http.post(url, data);
+  }
+
+  getReportFormSubmission(reportTemplateCode: string, reportAssignmentId: string) {
+    const url = this.mainApiUrl
+    .concat(BusiProcConstant.CRUD_REPORT_FORM_SUBMISSION)
+    .concat('?reportTemplateCode=' + reportTemplateCode)
+    .concat('&reportAssignmentId=' + reportAssignmentId);
+    return this.http.get(url);
+  }
+
   getReportForm(reportTemplateCode: string) {
     const url = this.mainApiUrl.concat(BusiProcConstant.GET_REPORT_FORM).replace("{reportTemplateCode}", reportTemplateCode);
     return this.http.get(url);

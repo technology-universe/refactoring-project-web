@@ -1,18 +1,8 @@
-import {
-  Component,
-  ElementRef,
-  EventEmitter,
-  OnInit,
-  Output,
-  ViewChild,
-} from '@angular/core';
-import { FormioForm } from '@formio/angular';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { FormBuilderComponent, FormioForm } from '@formio/angular';
 import { MessageService } from 'primeng/api';
-import { Formio } from 'formiojs';
-import bootstrap4 from '@formio/bootstrap/dist/bootstrap4';
-
-// Ép Form.io sử dụng template Bootstrap 4
-// Formio.use(bootstrap4);
+import { DiffEditorModel } from 'ngx-monaco-editor';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-formio',
@@ -23,7 +13,16 @@ import bootstrap4 from '@formio/bootstrap/dist/bootstrap4';
 export class FormIOComponent implements OnInit {
   //#region Binding
 
-  @Output() onChangeForm = new EventEmitter<string>();
+  @ViewChild(FormBuilderComponent) formBuilderComponent: FormBuilderComponent;
+
+  @Input() set formioSchema(value: Object) {
+    try {
+      this.form = value ?? this.form;
+      this.source = JSON.stringify(this.form, null, 2);
+      this.backupSource = this.source;
+      this.formBuilderComponent?.rebuildForm(this.form, this.formOptions);
+    } catch (error) {}
+  }
 
   //#endregion
 
@@ -50,20 +49,37 @@ export class FormIOComponent implements OnInit {
   form: FormioForm = {
     components: [],
   };
+  backupSource: string;
   source: string;
+  importSource: string;
   isPreview = false;
+  isCompare = false;
+
+  options = {
+    theme: 'vs-light',
+    language: 'json',
+    fontSize: 14,
+    minimap: { enabled: false },
+    automaticLayout: true,
+    disableMonospaceOptimizations: true,
+  };
+  originalModel: DiffEditorModel = {
+    code: '',
+    language: 'json',
+  };
+  modifiedModel: DiffEditorModel = {
+    code: '',
+    language: 'json',
+  };
 
   //#endregion
 
   //#region Constructor
 
-  constructor(private _messageService: MessageService) {
-    try {
-      const formTemplate = localStorage.getItem('formTemplate');
-      this.form = formTemplate ? JSON.parse(formTemplate) : this.form;
-    } catch (error) {}
-    this.source = JSON.stringify(this.form, null, 4);
-  }
+  constructor(
+    private _messageService: MessageService,
+    private _toastrService: ToastrService
+  ) {}
 
   //#endregion
 
@@ -78,17 +94,36 @@ export class FormIOComponent implements OnInit {
   handleChange(event) {
     this.source = !event?.form?.components
       ? this.source
-      : JSON.stringify(event.form, null, 4);
-    this.onChangeForm.emit(JSON.stringify(event.form));
+      : JSON.stringify(event.form, null, 2);
   }
 
   handleChangeJsonSource() {
     this._messageService.clear();
     try {
-      this.form = JSON.parse(this.source);
+      const form = JSON.parse(this.importSource);
+      this.formBuilderComponent?.rebuildForm(form, this.formOptions);
+      this.source = this.importSource;
+      this.isPreview = false;
+      this._toastrService.success(
+        'Áp dụng thành công thay đổi mới vào biểu mẫu hiện tại'
+      );
     } catch (error) {
-      this.showErrorMessage();
+      this._toastrService.error('Mã nguồn JSON không hợp lệ');
     }
+  }
+
+  handleCompareSource() {
+    this.isCompare = !this.isCompare;
+  }
+
+  handleResetForm() {
+    this._messageService.clear();
+    try {
+      const form = JSON.parse(this.backupSource);
+      this.formBuilderComponent?.rebuildForm(form, this.formOptions);
+      this.source = this.backupSource;
+      this._toastrService.success('Đặt lại thành công');
+    } catch (error) {}
   }
 
   handleDownloadJsonSource(): void {
@@ -98,13 +133,10 @@ export class FormIOComponent implements OnInit {
 
     const a = document.createElement('a');
     a.href = url;
-    a.download = filename; // Set the desired filename
-
-    // Append anchor to body, click it, and remove it
+    a.download = filename;
     document.body.appendChild(a);
     a.click();
 
-    // Clean up by revoking the object URL and removing the anchor
     URL.revokeObjectURL(url);
     document.body.removeChild(a);
   }
@@ -117,21 +149,29 @@ export class FormIOComponent implements OnInit {
       reader.onload = (e: any) => {
         this._messageService.clear();
         try {
-          // Parse the JSON data from the file content
           const jsonData = JSON.parse(e.target.result);
-          this.source = JSON.stringify(jsonData, null, 4);
-          // You can now use this.jsonData in your application
+          // this.source = JSON.stringify(jsonData, null, 2);
+          this.importSource = JSON.stringify(jsonData, null, 2);
+          this.isPreview = true;
         } catch (error) {
-          this.showErrorMessage('Mã nguồn JSON của tệp tin không hợp lệ');
+          this._toastrService.error('Mã nguồn JSON của tệp tin không hợp lệ');
+        } finally {
+          event.target.value = null;
         }
       };
 
-      // Read the file content as text
       reader.readAsText(file);
     } else {
-      this.showErrorMessage('Tệp tin không đúng định dạng .json');
+      this._toastrService.error('Tệp tin không đúng định dạng .json');
       event.target.value = null;
     }
+  }
+
+  handleSourceChange($event) {
+    try {
+      const form = JSON.parse($event);
+      this.formBuilderComponent?.rebuildForm(form);
+    } catch (error) {}
   }
 
   //#endregion
@@ -141,13 +181,6 @@ export class FormIOComponent implements OnInit {
   //#endregion
 
   //#region Operators
-
-  showErrorMessage(errorMessage: string = 'Mã nguồn JSON không hợp lệ'): void {
-    this._messageService.add({
-      severity: 'error',
-      detail: errorMessage,
-    });
-  }
 
   //#endregion
 }

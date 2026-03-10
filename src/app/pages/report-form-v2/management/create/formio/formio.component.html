@@ -15,17 +15,17 @@
   </div>
   <div class="col-12 col-md-3 pl-2">
     <div style="position: sticky; top: 0; z-index: 1; background-color: white">
-      <div class="d-flex justify-content-center mt-2 mb-1" style="gap: 5px">
+      <div
+        class="d-flex justify-content-center align-items-center mt-2 mb-1"
+        style="gap: 5px"
+      >
+        <span>Mã nguồn JSON</span>
         <p-button
           pRipple
-          label="Áp dụng"
-          styleClass="p-button-sm p-button-primary"
-          (click)="handleChangeJsonSource()"
-        ></p-button>
-        <p-button
-          pRipple
-          label="Tải xuống"
-          styleClass="p-button-sm p-button-secondary"
+          icon="pi pi-download"
+          pTooltip="Tải xuống"
+          tooltipPosition="top"
+          styleClass="p-button-sm p-button-text p-button-secondary"
           (click)="handleDownloadJsonSource()"
         ></p-button>
         <input
@@ -37,28 +37,28 @@
         />
         <p-button
           pRipple
-          label="Tải lên"
-          styleClass="p-button-sm p-button-secondary"
+          icon="pi pi-upload"
+          pTooltip="Tải lên"
+          tooltipPosition="top"
+          styleClass="p-button-sm p-button-text p-button-secondary"
           (click)="fileInput.click()"
         ></p-button>
         <p-button
           pRipple
-          label="Xem trước"
-          styleClass="p-button-sm p-button-secondary"
-          (click)="isPreview = true"
+          icon="pi pi-refresh"
+          pTooltip="Đặt lại"
+          tooltipPosition="top"
+          styleClass="p-button-sm p-button-text p-button-secondary"
+          (click)="handleResetForm()"
         ></p-button>
       </div>
-      <span class="p-float-label mt-4 mr-1 ml-1">
-        <textarea
-          id="source"
-          pInputTextarea
-          type="text"
-          class="form-control"
-          rows="20"
+      <div>
+        <ngx-monaco-editor
+          [options]="options"
           [(ngModel)]="source"
-        ></textarea>
-        <label for="description">Mã nguồn JSON</label>
-      </span>
+          (ngModelChange)="handleSourceChange($event)"
+        ></ngx-monaco-editor>
+      </div>
       <p-messages></p-messages>
     </div>
   </div>
@@ -66,12 +66,40 @@
 
 <p-dialog
   modal="true"
-  header="Xem trước thiết kế biểu mẫu"
+  header="Import thiết kế biểu mẫu"
   appendTo="body"
   [resizable]="true"
   [style]="{ width: '85vw' }"
-  [contentStyle]="{ height: '70vh' }"
+  [contentStyle]="{ height: '85vh' }"
   [(visible)]="isPreview"
 >
-  <formio *ngIf="isPreview" [form]="form"></formio>
+  <ng-container *ngIf="isPreview">
+    <app-formio-import *ngIf="!isCompare" [formTemplate]="importSource">
+    </app-formio-import>
+    <app-formio-compare
+      *ngIf="isCompare"
+      [originalFormTemplate]="source"
+      [modifiedFormTemplate]="importSource"
+    ></app-formio-compare>
+  </ng-container>
+  <ng-template pTemplate="footer">
+    <p-button
+      pRipple
+      label="Áp dụng"
+      styleClass="p-button-sm p-button-primary"
+      (click)="handleChangeJsonSource()"
+    ></p-button>
+    <p-button
+      pRipple
+      label="{{ isCompare ? 'Xem trước' : 'So sánh' }}"
+      styleClass="p-button-sm p-button-secondary"
+      (click)="handleCompareSource()"
+    ></p-button>
+    <p-button
+      pRipple
+      label="Hủy"
+      styleClass="p-button-sm p-button-secondary"
+      (click)="isPreview = false"
+    ></p-button>
+  </ng-template>
 </p-dialog>

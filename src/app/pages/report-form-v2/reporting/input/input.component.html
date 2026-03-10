@@ -101,7 +101,7 @@
                     </table>
                   </div>
                   <div class="col-md-6 col-12">
-                    <table class="table table-bordered">
+                    <table class="table table-bordered" *ngIf="baseEntData">
                       <tbody>
                         <tr>
                           <th class="table-secondary" colspan="2">
@@ -166,7 +166,13 @@
               >
                 <div class="row">
                   <div class="col-12 col-md-9">
-                    <formio [form]="form"></formio>
+                    <formio
+                      #formIO
+                      [submission]="formSubmissionData"
+                      [form]="form"
+                      (submit)="handleSubmit($event)"
+                      [(error)]="error"
+                    ></formio>
                   </div>
                   <div class="col-12 col-md-3 px-2">
                     <table class="table table-bordered">
@@ -234,7 +240,7 @@
       <p-button
         pRipple
         styleClass="p-button-sm p-button-success"
-        (click)="handleSend()"
+        (click)="handleSend(formIO)"
         icon="pi pi-send"
         label="{{ 'report_form-submit_form' | translate }}"
         [loading]="isSubmitting"
@@ -243,7 +249,7 @@
       <p-button
         pRipple
         styleClass="p-button-sm p-button-warning"
-        (click)="handleUpdate()"
+        (click)="handleUpdate(formIO)"
         icon="pi pi-check"
         label="{{ 'global_update' | translate }}"
         [loading]="isSubmitting"

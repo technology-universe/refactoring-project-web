@@ -164,7 +164,8 @@
               >
                 <div class="container-fluid">
                   <app-formio
-                    (onChangeForm)="handleChangeForm($event)"
+                    #formIOComponent
+                    [formioSchema]="formioSchema"
                   ></app-formio>
                 </div>
               </perfect-scrollbar>
@@ -175,7 +176,11 @@
                 [config]="scrollbarConfig"
               >
                 <div class="container-fluid">
-                  <app-enterprise></app-enterprise>
+                  <app-enterprise
+                    [enterprises]="enterprises"
+                    [selectedDataLayer]="selectedDataLayer"
+                    [publicEnterpriseData]="publicEnterpriseData"
+                  ></app-enterprise>
                 </div>
               </perfect-scrollbar>
             </p-tabPanel>
@@ -186,6 +191,7 @@
               >
                 <div class="container-fluid">
                   <app-summary
+                    [enterprises]="publicEnterprises"
                     [reportFormTemplateId]="showingData.id"
                     [reportFormTemplateCode]="showingData.code"
                   ></app-summary>

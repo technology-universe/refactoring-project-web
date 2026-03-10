@@ -43,7 +43,7 @@ export class ManagementComponent implements OnInit {
   page: number;
   searchKey: string = '';
   sort: string = 'asc';
-  sortBy: string = 'code';
+  sortBy: string = 'name';
 
   //#endregion
 
@@ -63,7 +63,7 @@ export class ManagementComponent implements OnInit {
       this.page = data.page ? parseInt(data.page) : 1;
       this.searchKey = data.searchKey ? data.searchKey : '';
       this.sort = data.sort ? data.sort : 'asc';
-      this.sortBy = data.sortBy ? data.sortBy : 'code';
+      this.sortBy = data.sortBy ? data.sortBy : 'name';
     });
 
     this.searchKey$.pipe(debounceTime(300)).subscribe((searchKey) => {

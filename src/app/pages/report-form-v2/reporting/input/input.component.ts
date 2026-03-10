@@ -11,7 +11,7 @@ import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upl
 import { ReportManagementService } from '../../shared/services/report-management.service';
 import { tap } from 'rxjs/operators';
 import { DatePipe } from '@angular/common';
-import { FormioForm } from '@formio/angular';
+import { FormioComponent, FormioForm } from '@formio/angular';
 import { ReportFormService } from '../../shared/services/report-form.service';
 
 @Component({
@@ -47,6 +47,14 @@ export class InputComponent implements OnInit {
 
   objClassCode: string = 'ESRReportTemplate';
   subCode: string = '';
+  set error(value: any) {
+    if (value) this.tabIndex = 1;
+    this._error = value;
+  }
+  get error() {
+    return this._error;
+  }
+  _error: any;
 
   isSubmitting: boolean = false;
   scrollbarConfig: PerfectScrollbarConfigInterface = { suppressScrollX: false };
@@ -59,7 +67,7 @@ export class InputComponent implements OnInit {
   dueDate: Date;
   selectedStatus: string = '';
   showingData: any;
-  formTemplate: string;
+  formSubmissionData: any;
   fileUpload: File[] = [];
   fileUploaded: FilesUploadModelV2[] = [];
 
@@ -81,6 +89,7 @@ export class InputComponent implements OnInit {
   isNewFileScan: boolean = false;
   isNewFilePDF: boolean = false;
   isViewerStatus: boolean = false;
+  isSend: boolean = false;
 
   //#endregion
 
@@ -114,11 +123,6 @@ export class InputComponent implements OnInit {
         this._loadAttachFile();
       }
     });
-
-    try {
-      const formTemplate = localStorage.getItem('formTemplate');
-      this.form = formTemplate ? JSON.parse(formTemplate) : this.form;
-    } catch (error) {}
   }
 
   //#endregion
@@ -143,7 +147,7 @@ export class InputComponent implements OnInit {
   }
 
   handleChangeForm($event) {
-    this.formTemplate = $event;
+    this.form = $event;
   }
 
   handleOpenUploadFileScan() {
@@ -182,97 +186,105 @@ export class InputComponent implements OnInit {
     this.filePDFUploaded = [...$event.fileUploaded];
   }
 
-  handleUpdate() {
-    const apis = [
-      this._createFormData(),
-      this._uploadFile(
-        this.fileScanUpload,
-        this.fileScanUploaded,
-        this.REPORT_FILE_SCAN
-      ),
-      this._uploadFile(
-        this.filePDFUpload,
-        this.filePDFUploaded,
-        this.REPORT_FILE_PDF
-      ),
-    ];
+  handleSubmit(submission: any) {
+    if (!this.isSend) {
+      const apis = [
+        // this._createFormData(),
+        this._submitFormData(submission),
+        this._uploadFile(
+          this.fileScanUpload,
+          this.fileScanUploaded,
+          this.REPORT_FILE_SCAN
+        ),
+        this._uploadFile(
+          this.filePDFUpload,
+          this.filePDFUploaded,
+          this.REPORT_FILE_PDF
+        ),
+      ];
 
-    this.isSubmitting = true;
+      this.isSubmitting = true;
 
-    Promise.all(apis).then(
-      (response) => {
-        this.isSubmitting = false;
-        let successAll = true;
-        for (const rs of response) {
-          if (!rs) continue;
-          const result = rs as ApiReturnModel;
-          if (result?.code == 0) {
-            // this.toast.success(result.message);
-          } else {
-            successAll = false;
-            if (!this._authService.checkInvalidResponse(result))
-              this._toastrService.error(result.message);
+      Promise.all(apis).then(
+        (response) => {
+          this.isSubmitting = false;
+          let successAll = true;
+          for (const rs of response) {
+            if (!rs) continue;
+            const result = rs as ApiReturnModel;
+            if (result?.code !== 0) {
+              successAll = false;
+              if (!this._authService.checkInvalidResponse(result))
+                this._toastrService.error(result.message);
+            }
           }
+          if (successAll) {
+            this._toastrService.success(
+              this._translateService.instant('global_edit_success')
+            );
+            this.handleBack();
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
         }
-        if (successAll) {
-          this._toastrService.success(
-            this._translateService.instant('global_edit_success')
-          );
-          this.handleBack();
+      );
+    } else {
+      const apis = [
+        // this._createFormData(),
+        this._submitFormData(submission),
+        this._uploadFile(
+          this.fileScanUpload,
+          this.fileScanUploaded,
+          this.REPORT_FILE_SCAN
+        ),
+        this._uploadFile(
+          this.filePDFUpload,
+          this.filePDFUploaded,
+          this.REPORT_FILE_PDF
+        ),
+        this._updateReportAssignment('1'),
+      ];
+
+      this.isSubmitting = true;
+
+      Promise.all(apis).then(
+        (response) => {
+          this.isSubmitting = false;
+          let successAll = true;
+          for (const rs of response) {
+            if (!rs) continue;
+            const result = rs as ApiReturnModel;
+            if (result?.code !== 0) {
+              successAll = false;
+              if (!this._authService.checkInvalidResponse(result))
+                this._toastrService.error(result.message);
+            }
+          }
+          if (successAll) {
+            this._toastrService.success(
+              this._translateService.instant(
+                'business-report-successful_submission'
+              )
+            );
+            this.handleBack();
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
         }
-      },
-      (error) => {
-        this._toastrService.error(error.message);
-      }
-    );
+      );
+    }
   }
 
-  handleSend() {
-    const apis = [
-      this._createFormData(),
-      this._uploadFile(
-        this.fileScanUpload,
-        this.fileScanUploaded,
-        this.REPORT_FILE_SCAN
-      ),
-      this._uploadFile(
-        this.filePDFUpload,
-        this.filePDFUploaded,
-        this.REPORT_FILE_PDF
-      ),
-      this._updateReportAssignment('1'),
-    ];
+  handleUpdate(formIO: FormioComponent) {
+    this.isSend = false;
+    formIO.formio?.submit();
+  }
 
-    this.isSubmitting = true;
-
-    Promise.all(apis).then(
-      (response) => {
-        this.isSubmitting = false;
-        let successAll = true;
-        for (let rs of response) {
-          if (!rs) continue;
-          let result = rs as ApiReturnModel;
-          if (result?.code == 0) {
-            // this._toastrService.success(result.message);
-          } else {
-            successAll = false;
-            if (!this._authService.checkInvalidResponse(result))
-              this._toastrService.error(result.message);
-          }
-        }
-        if (successAll) {
-          this._toastrService.success(
-            this._translateService.instant(
-              'business-report-successful_submission'
-            )
-          );
-          this.handleBack();
-        }
-      },
-      (error) => {
-        this._toastrService.error(error.message);
-      }
-    );
+  handleSend(formIO: FormioComponent) {
+    this.isSend = true;
+    formIO.formio?.submit();
   }
 
   //#endregion
@@ -287,6 +299,7 @@ export class InputComponent implements OnInit {
           const result = rs as ApiReturnModel;
           if (result.code === 0) {
             this.baseEntData = result.data;
+            this._loadFormSubmissionData();
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -309,6 +322,27 @@ export class InputComponent implements OnInit {
           const result = rs as ApiReturnModel;
           if (result.code === 0) {
             this.businessReportData = result.data?.[0];
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+  }
+
+  private _loadFormSubmissionData() {
+    this._reportFormService
+      .getReportFormSubmission(this.reportFormTemplateCode, this.baseEntData.id)
+      .subscribe(
+        (rs) => {
+          const result = rs as ApiReturnModel;
+          if (result.code === 0 && result.data?.[0]?.formData) {
+            this.formSubmissionData = {
+              data: result.data?.[0]?.formData,
+            };
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -356,6 +390,7 @@ export class InputComponent implements OnInit {
           this.code = this.showingData.code;
           this.name = this.showingData.name;
           this.description = this.showingData.description;
+          this.form = this.showingData.formioSchema;
           this.dueDate = this.showingData.dueDate
             ? new Date(this.showingData.dueDate)
             : undefined;
@@ -377,10 +412,8 @@ export class InputComponent implements OnInit {
         this._reportFormService.deleteReportAttachFile(item.id).subscribe(
           (rs) => {
             const result = rs as ApiReturnModel;
-            if (result.code == 0) {
+            if (result.code === 0) {
               callbackSuccess(result);
-              // this._toastrService.success(result.message);
-              // this.back();
             } else {
               if (!this._authService.checkInvalidResponse(result))
                 this._toastrService.error(result.message);
@@ -421,24 +454,37 @@ export class InputComponent implements OnInit {
     } as ApiReturnModel;
   }
 
-  private _createFormData() {
-    const postData = {
-      objClassITDCode: this.baseEntData.objClass.code,
-      businessCode: this.baseEntData.businessCode,
-      reportTemplateCode: this.reportFormTemplateCode,
-      ESRReportDatas: [
-        {
-          objClassITDCode: this.baseEntData.objClass.code,
-          businessCode: this.baseEntData.businessCode,
-          reportTemplateCode: this.reportFormTemplateCode,
-          reportDesignCode: 'applyFields',
-        },
-      ],
-      formTemplateData: undefined,
+  private _submitFormData(submission: any) {
+    const data = submission.data;
+    const payload = {
+      reportTemplate: { code: this.reportFormTemplateCode, id: this.dataId },
+      reportAssignment: { id: this.baseEntData.id },
+      formData: data,
     };
 
-    return this._reportFormService.createReportFormData(postData).toPromise();
+    return this._reportFormService
+      .createReportFormSubmission(payload)
+      .toPromise();
   }
+
+  // private _createFormData() {
+  //   const postData = {
+  //     objClassITDCode: this.baseEntData.objClass.code,
+  //     businessCode: this.baseEntData.businessCode,
+  //     reportTemplateCode: this.reportFormTemplateCode,
+  //     ESRReportDatas: [
+  //       {
+  //         objClassITDCode: this.baseEntData.objClass.code,
+  //         businessCode: this.baseEntData.businessCode,
+  //         reportTemplateCode: this.reportFormTemplateCode,
+  //         reportDesignCode: 'applyFields',
+  //       },
+  //     ],
+  //     formTemplateData: undefined,
+  //   };
+
+  //   return this._reportFormService.createReportFormData(postData).toPromise();
+  // }
 
   private _uploadAttachFile(fileTypeCode) {
     let bodyData = {
@@ -491,7 +537,7 @@ export class InputComponent implements OnInit {
 
   private _updateReportAssignment(code: string) {
     // code: 1. xác nhận.  code: 2. từ chối.
-    let bodyData = {
+    const bodyData = {
       status: {
         code: code,
       },
@@ -506,9 +552,9 @@ export class InputComponent implements OnInit {
       .getReportAttachFile(this.reportFormTemplateCode, this.businessCode)
       .subscribe(
         (rs) => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            let getFileValue = (item) => {
+          const result = rs as ApiReturnModel;
+          if (result.code === 0) {
+            const getFileValue = (item) => {
               return {
                 id: item.id,
                 downloadFileURI: item.fileURL,
@@ -519,8 +565,8 @@ export class InputComponent implements OnInit {
                 name: item.name,
               };
             };
-            for (let item of result.data) {
-              let fileInfo = getFileValue(item);
+            for (const item of result.data) {
+              const fileInfo = getFileValue(item);
               if (item.type.code === this.REPORT_FILE_SCAN) {
                 this.fileScanUploaded.push(fileInfo);
               }
@@ -544,20 +590,15 @@ export class InputComponent implements OnInit {
   //#region Operators
 
   summaryData() {
-    localStorage.setItem('formTemplate', this.formTemplate);
     const data = {
       code: this.code,
       name: this.name,
       description: this.description,
-      formTemplate: this.formTemplate,
+      formioSchema: this.form,
       dueDate: !this.dueDate
         ? undefined
         : this._datePipe.transform(this.dueDate, 'yyyy-MM-dd'),
-      // excelTemplateURL:
-      //   this.fileUploaded.length > 0 ? this.fileUploaded[0].fileURL : '',
-      // wordTemplateURL:
-      //   this.fileUploaded.length > 0 ? this.fileUploaded[0].fileURL : '',
-      applyFields: ['description', 'dueDate', 'formTemplate'],
+      applyFields: ['description', 'dueDate', 'formioSchema'],
     };
     return data;
   }

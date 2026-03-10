@@ -33,17 +33,16 @@
   </ng-template>
   <ng-template pTemplate="header">
     <tr>
-      <th style="width: 100px">Thao tác</th>
-      <th style="width: 200px">Tên</th>
-      <th style="width: 200px">Mã</th>
-      <th style="width: 150px">Thời gian trình</th>
-      <th>Số lượng</th>
-      <th>Doanh thu</th>
+      <th>Thao tác</th>
+      <th>Tên</th>
+      <th>Mã</th>
+      <th>Trạng thái</th>
+      <th>Thời gian trình</th>
     </tr>
   </ng-template>
   <ng-template pTemplate="body" let-enterprise>
     <tr>
-      <td style="width: 100px">
+      <td>
         <p-button
           pRipple
           (click)="handleOpenDetailModal(enterprise)"
@@ -54,7 +53,7 @@
         >
         </p-button>
       </td>
-      <td style="width: 200px">
+      <td>
         <span
           class="limited-length"
           tooltipPosition="bottom"
@@ -63,7 +62,7 @@
           {{ enterprise.name }}
         </span>
       </td>
-      <td style="width: 200px">
+      <td>
         <span
           class="limited-length"
           tooltipPosition="bottom"
@@ -72,19 +71,28 @@
           {{ enterprise.code }}
         </span>
       </td>
-      <td style="width: 150px">{{ enterprise.submitDate }}</td>
-      <td>{{ enterprise.amount }}</td>
-      <td>{{ enterprise.revenue | currency: 'VND' }}</td>
+      <td>
+        <em *ngIf="enterprise.status?.code === '0'"> Chưa trình báo cáo </em>
+        <span
+          *ngIf="enterprise.status?.code === '1'"
+          class="badge badge-pill badge-{{
+            getStatusColor(enterprise.status?.code)
+          }}"
+        >
+          {{ enterprise.status?.name }}
+        </span>
+      </td>
+      <td>{{ enterprise.statusUpdAt | date: 'dd/MM/yyyy HH:mm:ss' }}</td>
     </tr>
   </ng-template>
   <ng-template pTemplate="footer">
     <tr>
-      <td style="width: 650px" colspan="4" class="p-text-right">
-        Tổng cộng ({{ enterprises.length }}/{{ enterprises.length }} doanh
-        nghiệp đã trình)
+      <td style="width: 650px" class="p-text-right">
+        Tổng cộng ({{ getSubmittedEnterprise().length }}/{{
+          enterprises.length
+        }}
+        doanh nghiệp đã trình)
       </td>
-      <td>{{ calculateAmountTotal(table.filteredValue) }}</td>
-      <td>{{ calculateAvenueTotal(table.filteredValue) | currency: 'VND' }}</td>
     </tr>
   </ng-template>
 </p-table>

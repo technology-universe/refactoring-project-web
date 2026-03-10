@@ -16,6 +16,9 @@ import { tap } from 'rxjs/operators';
 import { DatePipe } from '@angular/common';
 import { ReportPublicationService } from '../../shared/services/report-publication.service';
 import { EnterpriseComponent } from './enterprise/enterprise.component';
+import { FormIOComponent } from './formio/formio.component';
+import { LayerListModel } from '@app/shared/models/layerlist.model';
+import { ExtendedManagementService } from '@app/pages/maps/extended/shared/services/extended-management.service';
 
 @Component({
   selector: 'app-create',
@@ -25,6 +28,7 @@ import { EnterpriseComponent } from './enterprise/enterprise.component';
 export class CreateComponent implements OnInit {
   //#region Binding
 
+  @ViewChild(FormIOComponent) _formIOComponent: FormIOComponent;
   @ViewChild(EnterpriseComponent) _enterpriseComponent: EnterpriseComponent;
   @ViewChild('fileInfoExcelChild') _uploadFileExcel: FileUploadModalComponent;
   @ViewChild('fileInfoWordChild') _uploadFileWord: FileUploadModalComponent;
@@ -60,10 +64,10 @@ export class CreateComponent implements OnInit {
   name: string;
   code: string;
   description: string;
+  formioSchema: string;
   dueDate: Date;
   selectedStatus: string = '';
   showingData: any;
-  formTemplate: string;
   fileExcelUpload: File[] = [];
   fileExcelUploaded: FilesUploadModelV2[] = [];
   fileWordUpload: File[] = [];
@@ -71,6 +75,11 @@ export class CreateComponent implements OnInit {
 
   tabIndex = 0;
   isLock = false;
+
+  selectedDataLayer?: LayerListModel;
+  publicEnterpriseData: any[] = [];
+  enterprises: any[] = [];
+  publicEnterprises: any[] = [];
 
   //#endregion
 
@@ -86,7 +95,8 @@ export class CreateComponent implements OnInit {
     private _translateService: TranslateService,
     private _reportManagementService: ReportManagementService,
     private _reportPublicationService: ReportPublicationService,
-    private _datePipe: DatePipe
+    private _datePipe: DatePipe,
+    private _extendedManagementService: ExtendedManagementService
   ) {
     this._activatedRoute.params.subscribe((params) => {
       this.dataId = params.id;
@@ -141,17 +151,48 @@ export class CreateComponent implements OnInit {
       return;
     }
 
+    let formioSchema;
+    try {
+      formioSchema = JSON.parse(this._formIOComponent.source);
+    } catch (error) {
+      this._toastrService.error('Mã nguồn JSON không hợp lệ');
+      this.tabIndex = 1;
+      return;
+    }
+
+    const data = {
+      code: this.code,
+      name: this.name,
+      description: this.description,
+      formioSchema: formioSchema,
+      dueDate: !this.dueDate
+        ? undefined
+        : this._datePipe.transform(this.dueDate, 'yyyy-MM-dd'),
+      status: this.listStatus?.find(
+        (status) => status.id === this.selectedStatus
+      ),
+      excelTemplateURL:
+        this.fileExcelUploaded.length > 0
+          ? this.fileExcelUploaded?.[0]?.fileURL
+          : '',
+      wordTemplateURL:
+        this.fileWordUploaded.length > 0
+          ? this.fileWordUploaded?.[0]?.fileURL
+          : '',
+      applyFields: [
+        'description',
+        'dueDate',
+        'excelTemplateURL',
+        'wordTemplateURL',
+        'formTemplate',
+      ],
+    };
+
     this.isSubmitting = true;
     if (this.fileExcelUpload.length > 0) await this._uploadExcel();
     if (this.fileWordUpload.length > 0) await this._uploadWord();
-
-    const data = this.summaryData();
     if (this.isCreatePage) this._create(data);
     else this._update(this.dataId, data);
-  }
-
-  handleChangeForm($event) {
-    this.formTemplate = $event;
   }
 
   handleUpdateEnterprise(data) {
@@ -231,10 +272,12 @@ export class CreateComponent implements OnInit {
           this.code = this.showingData.code;
           this.name = this.showingData.name;
           this.description = this.showingData.description;
+          this.formioSchema = this.showingData.formioSchema;
           this.dueDate = this.showingData.dueDate
             ? new Date(this.showingData.dueDate)
             : undefined;
           // this.isLock = this.showingData.status.code === '1';
+          if (this.code) this._loadDataPublicEnterprise(this.code);
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
@@ -258,7 +301,7 @@ export class CreateComponent implements OnInit {
           const publicEnterprise =
             this._enterpriseComponent?.getPublicEnterprise(result.data);
           if (publicEnterprise) this._createEnterprisePublic(publicEnterprise);
-          this.handleBack();
+          else this.handleBack();
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
@@ -284,7 +327,7 @@ export class CreateComponent implements OnInit {
           const publicEnterprise =
             this._enterpriseComponent?.getPublicEnterprise(result.data);
           if (publicEnterprise) this._createEnterprisePublic(publicEnterprise);
-          this.handleBack();
+          else this.handleBack();
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
@@ -354,6 +397,7 @@ export class CreateComponent implements OnInit {
           this._toastrService.success(
             this._translateService.instant('global_confirm_success')
           );
+          this.handleBack();
         } else {
           if (!this._authService.checkInvalidResponse(result))
             this._toastrService.error(result.message);
@@ -363,6 +407,66 @@ export class CreateComponent implements OnInit {
         this._toastrService.error(error.message);
       }
     );
+  }
+
+  private _loadDataPublicEnterprise(reportTemplateCode: string) {
+    this._reportPublicationService
+      .getReportAssignment(reportTemplateCode)
+      .subscribe(
+        (rs) => {
+          const result = rs as ApiReturnModel;
+          if (result.code === 0) {
+            this.publicEnterpriseData = result.data;
+            this.selectedDataLayer =
+              this.publicEnterpriseData?.[0]?.objClassITD;
+
+            this._loadListEnterprises(
+              this.selectedDataLayer.code,
+              this.selectedDataLayer.subCode
+            );
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
+  }
+
+  private _loadListEnterprises(layerCode: string, layerSubCode: string) {
+    this.enterprises = [];
+    if (!layerCode) return;
+
+    this._extendedManagementService
+      .getListBaseEnt(layerCode, layerSubCode)
+      .subscribe(
+        (rs) => {
+          const result = rs as ApiReturnModel;
+          if (result.code === 0) {
+            this.enterprises = result.data;
+            this.publicEnterprises = this.enterprises
+              ?.filter((item) =>
+                this.publicEnterpriseData.some(
+                  (enterprise) => enterprise.businessCode === item.code
+                )
+              )
+              ?.map((item) => {
+                const enterpriseData = this.publicEnterpriseData.find(
+                  (enterprise) => enterprise.businessCode === item.code
+                );
+                return { ...enterpriseData, ...item };
+              });
+          } else {
+            if (!this._authService.checkInvalidResponse(result))
+              this._toastrService.error(result.message);
+          }
+        },
+        (error) => {
+          this._toastrService.error(error.message);
+        }
+      );
   }
 
   //#endregion
@@ -376,38 +480,6 @@ export class CreateComponent implements OnInit {
       this.isCreatePage = true;
     }
     this._loadObjFields();
-  }
-
-  summaryData() {
-    localStorage.setItem('formTemplate', this.formTemplate);
-    const data = {
-      code: this.code,
-      name: this.name,
-      description: this.description,
-      formTemplate: this.formTemplate,
-      dueDate: !this.dueDate
-        ? undefined
-        : this._datePipe.transform(this.dueDate, 'yyyy-MM-dd'),
-      status: this.listStatus?.find(
-        (status) => status.id === this.selectedStatus
-      ),
-      excelTemplateURL:
-        this.fileExcelUploaded.length > 0
-          ? this.fileExcelUploaded[0].fileURL
-          : '',
-      wordTemplateURL:
-        this.fileWordUploaded.length > 0
-          ? this.fileWordUploaded[0].fileURL
-          : '',
-      applyFields: [
-        'description',
-        'dueDate',
-        'excelTemplateURL',
-        'wordTemplateURL',
-        'formTemplate',
-      ],
-    };
-    return data;
   }
 
   //#endregion

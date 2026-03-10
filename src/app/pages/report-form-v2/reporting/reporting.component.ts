@@ -46,7 +46,7 @@ export class ReportingComponent implements OnInit {
   searchKey: string = '';
   searchKey$ = new Subject<string>();
   sort: string = 'asc';
-  sortBy: string = 'code';
+  sortBy: string = 'name';
 
   isEnterprise: boolean = true;
 
@@ -69,7 +69,7 @@ export class ReportingComponent implements OnInit {
       this.page = data.page ? parseInt(data.page) : 1;
       this.searchKey = data.searchKey ? data.searchKey : '';
       this.sort = data.sort ? data.sort : 'asc';
-      this.sortBy = data.sortBy ? data.sortBy : 'code';
+      this.sortBy = data.sortBy ? data.sortBy : 'name';
     });
 
     this.searchKey$.pipe(debounceTime(300)).subscribe((searchKey) => {

@@ -31,12 +31,17 @@ import { EnterpriseComponent } from './create/enterprise/enterprise.component';
 import { FileUploadModule } from 'primeng/fileupload';
 import { MenuModule } from 'primeng/menu';
 import { SummaryComponent } from './create/summary/summary.component';
+import { MonacoEditorModule } from 'ngx-monaco-editor';
+import { FormIOCompareComponent } from './create/formio/formio-compare/formio-compare.component';
+import { FormIOImportComponent } from './create/formio/formio-import/formio-import.component';
 
 @NgModule({
   declarations: [
     ManagementComponent,
     CreateComponent,
     FormIOComponent,
+    FormIOCompareComponent,
+    FormIOImportComponent,
     EnterpriseComponent,
     SummaryComponent,
   ],
@@ -67,6 +72,7 @@ import { SummaryComponent } from './create/summary/summary.component';
     MenuModule,
     FormioModule,
     FileUploadModule,
+    MonacoEditorModule,
   ],
 })
 export class ManagementModule {}

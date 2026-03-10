@@ -39,8 +39,8 @@ import { environment } from '../environments/environment';
 import { AngularFireDatabaseModule } from '@angular/fire/database';
 import { AngularFireAuthModule } from '@angular/fire/auth';
 import { MessagingService } from './core/services/firebase/messaging.service';
-
-
+import { MonacoEditorModule, NgxMonacoEditorConfig } from 'ngx-monaco-editor';
+import { FormsModule } from '@angular/forms';
 
 @Injectable()
 export class CustomTranslateLoader implements TranslateLoader {
@@ -61,6 +61,15 @@ const maskConfig: Partial<IConfig> = {
 
 const initializeAppFactory = (primeConfig: PrimeNGConfig) => () => {
     primeConfig.ripple = true;
+};
+
+const monacoConfig: NgxMonacoEditorConfig = {
+    baseUrl: '/assets',   // ✅ Chỉ trỏ đến /assets, KHÔNG phải /assets/monaco
+    defaultOptions: {
+        scrollBeyondLastLine: false,
+        theme: 'vs-light',
+        fontSize: 14,
+    }
 };
 
 @NgModule({
@@ -89,7 +98,8 @@ const initializeAppFactory = (primeConfig: PrimeNGConfig) => () => {
         NgxMaskModule.forRoot(maskConfig),
         // AngularFireModule.initializeApp(environment.firebaseConfig),
         // AngularFireMessagingModule
-
+        MonacoEditorModule.forRoot(monacoConfig),  // Import toàn cục
+        FormsModule,
 
         AngularFireDatabaseModule,
         AngularFireAuthModule,
