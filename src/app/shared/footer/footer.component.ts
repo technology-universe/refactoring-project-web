@@ -50,12 +50,10 @@ export class FooterComponent implements OnInit {
     this._authService
       .getParam(code, catParameterCode, domainId)
       .subscribe((rs: any) => {
-        this.data = rs.data;
-        if (this.data) {
-          this.parsedValue = JSON.parse(this.data.value);
-        } else {
-          this.parsedValue = null;
-        }
+        try {
+          this.parsedValue = JSON.parse(rs?.data?.value);
+        } catch (error) {}
+        this.handleToggle(!!this.parsedValue);
       });
   }
 }
