@@ -7,7 +7,6 @@ import { NgxGraphModule } from '@swimlane/ngx-graph';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { ReportingComponent } from './reporting.component';
 import { TreeTableModule } from 'primeng/treetable';
-import { ReportFormReusedModule } from '../reused/report-form-reused.module';
 import { ReportFormModule } from '../report-form.module';
 import { TableModule } from 'primeng/table';
 import { ButtonModule } from 'primeng/button';
@@ -32,7 +31,6 @@ import { CalendarModule } from 'primeng/calendar';
     NgxChartsModule,
     TreeTableModule,
     TableModule,
-    ReportFormReusedModule,
     ReportFormModule,
     ButtonModule,
     RippleModule,

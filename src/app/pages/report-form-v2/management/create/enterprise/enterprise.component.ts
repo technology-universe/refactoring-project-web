@@ -11,14 +11,12 @@ import { ExtendedManagementService } from '@app/pages/industrial-promotion/share
 import { SelectboxWSearchComponent } from '@app/reused/selectbox-w-search/selectbox-w-search.component';
 import { LayerListModel } from '@app/shared/models/layerlist.model';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { SelectboxMultiChoiceV1Component } from '../../../reused/selectbox-multi-choice-v1/selectbox-multi-choice-v1.component';
-import { ReportManagementService } from '../../../shared/services/report-management.service';
 import * as XLSX from 'xlsx';
-import { ExportResultModalComponent } from '../../../reused/export-result-modal/export-result-modal.component';
 import { Table } from 'primeng/table';
 import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
 import { HttpResponse } from '@angular/common/http';
 import { FileUpload } from 'primeng/fileupload';
+import { ExportResultModalComponent } from '@app/reused/export-result-modal/export-result-modal.component';
 
 interface UploadEvent {
   originalEvent: HttpResponse<any>;
@@ -37,10 +35,6 @@ export class EnterpriseComponent implements OnInit {
   @ViewChild('fileUpload') fileUpload: FileUpload;
   @ViewChild('importExcelModal') _uploadFileModal: FileUploadModalComponent;
 
-  @ViewChild('selectboxObjClassId')
-  _selectboxField: SelectboxWSearchComponent;
-  @ViewChild('selectboxEnterpriseId')
-  _selectboxEnterprise: SelectboxMultiChoiceV1Component;
   @ViewChild(ExportResultModalComponent)
   _resultModal: ExportResultModalComponent;
 
@@ -48,7 +42,6 @@ export class EnterpriseComponent implements OnInit {
   @Input() set selectedDataLayer(value: LayerListModel) {
     this._selectedDataLayer = value;
     this.selectedDataLayerId = value?.id;
-    // if (value) this._loadListEnterprises(value.code, value.subCode);
   }
   get selectedDataLayer() {
     return this._selectedDataLayer;
@@ -218,48 +211,6 @@ export class EnterpriseComponent implements OnInit {
 
   //#region Remote
 
-  // private _loadData(id: string) {
-  //   this._reportManagementService.getReportTemplateById(id).subscribe(
-  //     (rs) => {
-  //       const result = rs as ApiReturnModel;
-  //       if (result.code === 0) {
-  //         this.showingData = result.data;
-  //         this._loadDataPublicEnterprise(this.showingData.code);
-  //       } else {
-  //         if (!this._authService.checkInvalidResponse(result))
-  //           this._toastrService.error(result.message);
-  //       }
-  //     },
-  //     (error) => {
-  //       this._toastrService.error(error.message);
-  //     }
-  //   );
-  // }
-
-  // private _loadDataPublicEnterprise(reportTemplateCode: string) {
-  //   this._reportPublicationService
-  //     .getReportAssignment(reportTemplateCode)
-  //     .subscribe(
-  //       (rs) => {
-  //         const result = rs as ApiReturnModel;
-  //         if (result.code === 0) {
-  //           this.publicEnterpriseData = result.data;
-  //           this.selectedDataLayer =
-  //             this.publicEnterpriseData?.[0]?.objClassITD;
-  //           this.selectedDataLayerId = this.selectedDataLayer?.id;
-  //           const layerCode = this.selectedDataLayer?.code;
-  //           this._loadListEnterprises(layerCode, '');
-  //         } else {
-  //           if (!this._authService.checkInvalidResponse(result))
-  //             this._toastrService.error(result.message);
-  //         }
-  //       },
-  //       (error) => {
-  //         this._toastrService.error(error.message);
-  //       }
-  //     );
-  // }
-
   private _submitImportExcel() {
     this._reportPublicationService
       .importEnterpriseEmailExcel(this.selectedFile.name, this.selectedFile)
@@ -276,7 +227,7 @@ export class EnterpriseComponent implements OnInit {
             this.selectedDataLayer.code,
             this.selectedDataLayer.subCode
           );
-          this._resultModal.open(this.excelFileData, result.data);
+          this._resultModal.openAllColumn(this.excelFileData, result.data);
           this.handleRemove();
           this.isDisabledPublic = false;
           this.displayModal = false;
@@ -316,38 +267,6 @@ export class EnterpriseComponent implements OnInit {
           const result = rs as ApiReturnModel;
           if (result.code === 0) {
             this.getEnterpriseEmails(result.data);
-            // this.enterprises = result.data.map((item) => ({
-            //   ...item,
-            //   objClass: { code: layerCode },
-            // }));
-            // // set value selectbox 02
-            // const enterpriseList = [];
-            // this.publicEnterpriseData.forEach((item) => {
-            //   const enterpriseItem = this.enterprises.filter(
-            //     (el) => el.businessCode === item.businessCode
-            //   )[0];
-            //   if (enterpriseItem) {
-            //     enterpriseItem['emailTags'] = this.convertStrToArrEmails(
-            //       item.emails
-            //     );
-            //     enterpriseList.push(enterpriseItem);
-            //   }
-            // });
-            // this.emailTagList = {};
-            // this.enterprises.forEach((enterprise) => {
-            //   const emails = this.convertStrToArrEmails(enterprise.emails);
-            //   this.emailTagList[this.getBusinessCode(enterprise)] =
-            //     !emails?.length ? [] : [{ displayValue: emails }];
-            // });
-
-            // const listSelectedEnterprise = this.enterprises.filter(
-            //   (enterprise) =>
-            //     this.publicEnterpriseData.some(
-            //       (item) => item.businessCode === enterprise.code
-            //     )
-            // );
-            // if (listSelectedEnterprise?.length > 0)
-            //   this.getEnterprise(listSelectedEnterprise);
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -389,7 +308,8 @@ export class EnterpriseComponent implements OnInit {
 
   getPublicEnterprise(reportTemplateData?: any) {
     const data = {
-      reportTemplate: {
+      // reportTemplate: {
+      report: {
         code: reportTemplateData?.code,
         name: reportTemplateData?.name,
         description: reportTemplateData?.description,
@@ -407,7 +327,8 @@ export class EnterpriseComponent implements OnInit {
         name: this.selectedDataLayer.name,
         nameEn: this.selectedDataLayer.nameEn,
       },
-      eSRReportAssignments: this.getReportAssignments(),
+      eSRReportPublics: this.getReportAssignments(),
+      // eSRReportAssignments: this.getReportAssignments(),
     };
 
     return data;

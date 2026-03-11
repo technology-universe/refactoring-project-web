@@ -339,10 +339,12 @@ export class InputComponent implements OnInit {
       .subscribe(
         (rs) => {
           const result = rs as ApiReturnModel;
-          if (result.code === 0 && result.data?.[0]?.formData) {
-            this.formSubmissionData = {
-              data: result.data?.[0]?.formData,
-            };
+          if (result.code === 0) {
+            this.formSubmissionData = result.data?.[0]?.formData
+              ? {
+                  data: result.data?.[0]?.formData,
+                }
+              : undefined;
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);

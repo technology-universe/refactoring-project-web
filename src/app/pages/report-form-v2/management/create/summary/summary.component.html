@@ -33,7 +33,7 @@
   </ng-template>
   <ng-template pTemplate="header">
     <tr>
-      <th>Thao tác</th>
+      <th style="width: 100px">Thao tác</th>
       <th>Tên</th>
       <th>Mã</th>
       <th>Trạng thái</th>
@@ -42,7 +42,7 @@
   </ng-template>
   <ng-template pTemplate="body" let-enterprise>
     <tr>
-      <td>
+      <td style="width: 100px">
         <p-button
           pRipple
           (click)="handleOpenDetailModal(enterprise)"
@@ -105,6 +105,7 @@
   [style]="{ width: '85vw' }"
   [baseZIndex]="1"
   appendTo="body"
+  (onHide)="handleCloseDialog($event)"
 >
   <p-tabView [(activeIndex)]="tabIndex">
     <p-tabPanel *ngIf="baseEntData" header="Thông tin">
@@ -151,6 +152,7 @@
               </th>
               <td>
                 <p-button
+                  *ngIf="fileScanUploaded.length > 0"
                   pRipple
                   (click)="handleOpenUploadFileScan()"
                   styleClass="p-button-sm p-button-text p-button-secondary"
@@ -164,6 +166,7 @@
                 >
                 </p-button>
                 <p-button
+                  *ngIf="filePDFUploaded.length > 0"
                   pRipple
                   (click)="handleOpenUploadFilePdf()"
                   styleClass="p-button-sm p-button-text p-button-secondary"
@@ -199,12 +202,16 @@
         </table>
       </perfect-scrollbar>
     </p-tabPanel>
-    <p-tabPanel *ngIf="businessReportData" header="Biểu mẫu">
+    <p-tabPanel header="Biểu mẫu">
       <perfect-scrollbar
         style="height: calc(100vh - 16.5rem)"
         [config]="scrollbarConfig"
       >
-        <formio [form]="form"></formio>
+        <formio
+          [submission]="formSubmissionData"
+          [form]="form"
+          [readOnly]="true"
+        ></formio>
       </perfect-scrollbar>
     </p-tabPanel>
   </p-tabView>
@@ -214,7 +221,6 @@
   #fileInfoScanChild
   [isViewer]="isViewerStatus"
   [fileTypeCode]="reportFileType"
-  [files]="fileScanUpload"
   [type]="'pdf'"
   [fileData]="fileScanUploaded"
   [multiple]="false"
@@ -227,7 +233,6 @@
   #fileInfoPdfChild
   [isViewer]="isViewerStatus"
   [fileTypeCode]="reportFileType"
-  [files]="filePDFUpload"
   [type]="'pdf'"
   [fileData]="filePDFUploaded"
   [multiple]="false"

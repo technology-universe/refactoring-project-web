@@ -150,7 +150,6 @@ export class FormIOComponent implements OnInit {
         this._messageService.clear();
         try {
           const jsonData = JSON.parse(e.target.result);
-          // this.source = JSON.stringify(jsonData, null, 2);
           this.importSource = JSON.stringify(jsonData, null, 2);
           this.isPreview = true;
         } catch (error) {

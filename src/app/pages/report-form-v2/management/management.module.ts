@@ -8,7 +8,6 @@ import { NgxChartsModule } from '@swimlane/ngx-charts';
 
 import { ManagementComponent } from './management.component';
 import { TreeTableModule } from 'primeng/treetable';
-import { ReportFormReusedModule } from '../reused/report-form-reused.module';
 import { CreateComponent } from './create/create.component';
 import { AutoFormModule } from '@app/reused/auto-form/auto-form.module';
 import { TableModule } from 'primeng/table';
@@ -53,7 +52,6 @@ import { FormIOImportComponent } from './create/formio/formio-import/formio-impo
     NgxGraphModule,
     NgxChartsModule,
     TreeTableModule,
-    ReportFormReusedModule,
     AutoFormModule,
     TableModule,
     ButtonModule,

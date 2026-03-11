@@ -4,12 +4,11 @@ import { AuthService } from '@app/core/services/auth/auth.service';
 import { FileUploadModalComponent } from '@app/reused/file-upload-modal/file-upload-modal.component';
 import { FilesUploadModelV2 } from '@app/reused/shared/models/reused.model';
 import { ApiReturnModel } from '@app/shared/models/global.model';
-import { FormioForm } from '@formio/angular';
+import { FormioComponent, FormioForm } from '@formio/angular';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { ToastrService } from 'ngx-toastr';
 import { ReportFormService } from '../../../shared/services/report-form.service';
 import { ReportManagementService } from '../../../shared/services/report-management.service';
-import { ReportPublicationService } from '@app/pages/report-form-v2/shared/services/report-publication.service';
 
 @Component({
   selector: 'app-summary',
@@ -21,11 +20,16 @@ export class SummaryComponent implements OnInit {
 
   @ViewChild('fileInfoScanChild') _uploadFileScan: FileUploadModalComponent;
   @ViewChild('fileInfoPdfChild') _uploadFilePdf: FileUploadModalComponent;
+  @ViewChild(FormioComponent) _formioComponent: FormioComponent;
 
   @Input() enterprises: any[];
   @Input() reportFormTemplateId: string;
-  @Input() set reportFormTemplateCode(value: string) {
-    if (value) this._loadFormSubmissionData(value);
+  @Input() reportFormTemplateCode: string;
+
+  @Input() set formioSchema(value: Object) {
+    try {
+      this.form = value ?? this.form;
+    } catch (error) {}
   }
 
   //#endregion
@@ -61,27 +65,21 @@ export class SummaryComponent implements OnInit {
   dueDate: Date;
   selectedStatus: string = '';
   showingData: any;
-  formTemplate: string;
   fileUpload: File[] = [];
   fileUploaded: FilesUploadModelV2[] = [];
 
   tabIndex = 0;
 
-  businessCode: string;
   baseEntData: any;
   businessReportData: any;
   form: FormioForm = {
     components: [],
   };
-  formSubmissionData = [];
+  formSubmissionData;
 
   reportFileType: string = 'ESRReportAttachFile';
-  fileScanUpload: File[] = [];
   fileScanUploaded: FilesUploadModelV2[] = [];
-  filePDFUpload: File[] = [];
   filePDFUploaded: FilesUploadModelV2[] = [];
-  isNewFileScan: boolean = false;
-  isNewFilePDF: boolean = false;
   isViewerStatus: boolean = false;
   displayModal = false;
 
@@ -118,26 +116,11 @@ export class SummaryComponent implements OnInit {
     private _activatedRoute: ActivatedRoute,
     private _toastrService: ToastrService,
     private _reportManagementService: ReportManagementService,
-    private _reportFormService: ReportFormService,
-    private _reportPublicationService: ReportPublicationService
+    private _reportFormService: ReportFormService
   ) {
     this._activatedRoute.params.subscribe((params) => {
       this.dataId = params.id;
       if (this.dataId) this._loadData(this.dataId);
-    });
-
-    this._activatedRoute.queryParams.subscribe((queryParams) => {
-      // this.businessCode = queryParams.businessCode;
-      // this.reportFormTemplateCode = queryParams.reportFormTemplateCode;
-
-      if (this.businessCode) this._loadBusinessData(this.businessCode);
-      if (this.reportFormTemplateCode && this.businessCode) {
-        this._loadBusinessReportData(
-          this.reportFormTemplateCode,
-          this.businessCode
-        );
-        this._loadAttachFile();
-      }
     });
   }
 
@@ -154,18 +137,13 @@ export class SummaryComponent implements OnInit {
   handleOpenDetailModal(enterprise) {
     const enterpriseId = enterprise.id;
     const enterpriseCode = enterprise.code;
-    const objClassCode = enterprise.objClasses?.[0]?.code;
     this.displayModal = true;
 
     this._loadData(this.reportFormTemplateId);
     this._loadBusinessData(enterpriseCode);
-    this._loadBusinessReportData(this.reportFormTemplateCode, objClassCode);
-    this._loadAttachFile();
-
-    try {
-      const formTemplate = localStorage.getItem('formTemplate');
-      this.form = formTemplate ? JSON.parse(formTemplate) : this.form;
-    } catch (error) {}
+    this._loadBusinessReportData(this.reportFormTemplateCode, enterpriseCode);
+    this._loadFormSubmissionData(this.reportFormTemplateCode, enterpriseId);
+    this._loadAttachFile(enterpriseCode);
   }
 
   handleOpenUploadFileScan() {
@@ -182,7 +160,10 @@ export class SummaryComponent implements OnInit {
     this._uploadFilePdf.open(modalTitle, title, subTitle);
   }
 
-  aggregateDownloadFile(type) {}
+  handleCloseDialog($event) {
+    this.fileScanUploaded = [];
+    this.filePDFUploaded = [];
+  }
 
   //#endregion
 
@@ -279,15 +260,15 @@ export class SummaryComponent implements OnInit {
     );
   }
 
-  private _loadAttachFile() {
+  private _loadAttachFile(enterpriseCode: string) {
     this._reportFormService
-      .getReportAttachFile(this.reportFormTemplateCode, this.businessCode)
+      .getReportAttachFile(this.reportFormTemplateCode, enterpriseCode)
       .subscribe(
         (rs) => {
-          let result = rs as ApiReturnModel;
-          if (result.code == 0) {
-            let getFileValue = (item) => {
-              return {
+          const result = rs as ApiReturnModel;
+          if (result.code === 0) {
+            result.data.forEach((item) => {
+              const fileInfo = {
                 id: item.id,
                 downloadFileURI: item.fileURL,
                 fileURL: item.fileURL,
@@ -296,16 +277,13 @@ export class SummaryComponent implements OnInit {
                 fileSize: item.fileSize,
                 name: item.name,
               };
-            };
-            for (let item of result.data) {
-              let fileInfo = getFileValue(item);
               if (item.type.code === this.REPORT_FILE_SCAN) {
                 this.fileScanUploaded.push(fileInfo);
               }
               if (item.type.code === this.REPORT_FILE_PDF) {
                 this.filePDFUploaded.push(fileInfo);
               }
-            }
+            });
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -317,14 +295,20 @@ export class SummaryComponent implements OnInit {
       );
   }
 
-  private _loadFormSubmissionData(reportFormTemplateCode: string) {
+  private _loadFormSubmissionData(
+    reportFormTemplateCode: string,
+    enterpriseId: string
+  ) {
     this._reportFormService
-      .getReportFormSubmission(reportFormTemplateCode, '')
+      .getReportFormSubmission(reportFormTemplateCode, enterpriseId)
       .subscribe(
         (rs) => {
           const result = rs as ApiReturnModel;
           if (result.code === 0) {
-            this.formSubmissionData = result.data;
+            this.formSubmissionData = {
+              data: result.data?.[0]?.formData,
+            };
+            this._formioComponent.onRefresh(this.formSubmissionData);
           } else {
             if (!this._authService.checkInvalidResponse(result))
               this._toastrService.error(result.message);
@@ -360,6 +344,8 @@ export class SummaryComponent implements OnInit {
       []
     );
   }
+
+  aggregateDownloadFile(type) {}
 
   //#endregion
 }
