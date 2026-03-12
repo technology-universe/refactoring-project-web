@@ -46,6 +46,7 @@ export class LoginComponent implements OnInit {
   data: any;
   host: string;
   parsedValue: any;
+  useRegisterButton: boolean = true;
   isRemind: boolean = false;
 
   redirectUrl: string = '';
@@ -108,6 +109,7 @@ export class LoginComponent implements OnInit {
       this.data = rs.data;
       if (this.data) {
         this.parsedValue = JSON.parse(this.data.value);
+        this.useRegisterButton = this.parsedValue.useRegisterButton;
         const systemDomainId = this.data.domainId;
         if (systemDomainId)
           this._cookieService.set(CacheConst.SYSTEM_DOMAIN_ID, systemDomainId);
