@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormioForm } from '@formio/angular';
 import { MessageService } from 'primeng/api';
 
@@ -12,6 +12,8 @@ export class FormIOImportComponent implements OnInit {
   //#region Binding
 
   @Input() formTemplate: string = '';
+
+  @Output() onChangeImportSource = new EventEmitter();
 
   //#endregion
 
@@ -38,7 +40,7 @@ export class FormIOImportComponent implements OnInit {
     fontSize: 14,
     minimap: { enabled: false },
     automaticLayout: true,
-    readOnly: true,
+    // readOnly: true,
   };
   code: string = '';
 
@@ -60,6 +62,13 @@ export class FormIOImportComponent implements OnInit {
   //#endregion
 
   //#region Events
+
+  handleChangeImportSource($event) {
+    try {
+      this.form = JSON.parse($event);
+      this.onChangeImportSource.emit(this.code);
+    } catch (error) {}
+  }
 
   //#endregion
 

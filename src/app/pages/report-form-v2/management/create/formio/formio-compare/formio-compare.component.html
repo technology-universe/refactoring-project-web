@@ -3,6 +3,7 @@
   [options]="options"
   [originalModel]="originalModel"
   [modifiedModel]="modifiedModel"
+  (onInit)="onDiffInit($event)"
 ></ngx-monaco-diff-editor>
 
 <div class="container-fluid px-lg-5">
@@ -20,7 +21,11 @@
       <formio *ngIf="true" [form]="originalForm"></formio>
     </div>
     <div class="col py-3 px-lg-5 border bg-light">
-      <formio *ngIf="true" [form]="modifiedForm"></formio>
+      <formio
+        #modifiedFormComponent
+        *ngIf="true"
+        [form]="modifiedForm"
+      ></formio>
     </div>
   </div>
 </div>

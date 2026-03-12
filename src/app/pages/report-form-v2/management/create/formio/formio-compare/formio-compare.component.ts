@@ -1,5 +1,16 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { FormioForm } from '@formio/angular';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  ViewChild,
+} from '@angular/core';
+import {
+  FormioComponent,
+  FormioForm,
+  FormioRefreshValue,
+} from '@formio/angular';
 import { MessageService } from 'primeng/api';
 import { DiffEditorModel } from 'ngx-monaco-editor';
 
@@ -12,6 +23,8 @@ import { DiffEditorModel } from 'ngx-monaco-editor';
 export class FormIOCompareComponent implements OnInit {
   //#region Binding
 
+  @ViewChild('modifiedFormComponent') modifiedFormComponent: FormioComponent;
+
   @Input() originalFormTemplate: string = '';
   @Input() set modifiedFormTemplate(value: string) {
     try {
@@ -19,6 +32,8 @@ export class FormIOCompareComponent implements OnInit {
       this.modifiedModel.code = JSON.stringify(this.modifiedForm, null, 2);
     } catch (error) {}
   }
+
+  @Output() onChangeImportSource = new EventEmitter();
 
   //#endregion
 
@@ -36,6 +51,8 @@ export class FormIOCompareComponent implements OnInit {
 
   //#region Variables
 
+  diffEditor: any;
+
   originalForm: FormioForm = {
     components: [],
   };
@@ -49,8 +66,8 @@ export class FormIOCompareComponent implements OnInit {
     fontSize: 14,
     minimap: { enabled: false },
     automaticLayout: true,
-    // originalEditable: false,
-    readOnly: true,
+    originalEditable: false,
+    // readOnly: true,
   };
   originalModel: DiffEditorModel = {
     code: '',
@@ -79,6 +96,23 @@ export class FormIOCompareComponent implements OnInit {
   //#endregion
 
   //#region Events
+
+  onDiffInit(editor: any) {
+    this.diffEditor = editor;
+
+    editor.getModifiedEditor().onDidChangeModelContent(() => {
+      const value = editor.getModifiedEditor().getValue();
+
+      try {
+        const form = JSON.parse(value);
+        this.modifiedFormComponent.onRefresh({
+          form: form,
+        });
+        this.modifiedForm = form;
+        this.onChangeImportSource.emit(value);
+      } catch (error) {}
+    });
+  }
 
   //#endregion
 

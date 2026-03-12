@@ -91,6 +91,10 @@ export class FormIOComponent implements OnInit {
 
   //#region Events
 
+  handleChangeImportSource(source: string) {
+    this.importSource = source;
+  }
+
   handleChange(event) {
     this.source = !event?.form?.components
       ? this.source

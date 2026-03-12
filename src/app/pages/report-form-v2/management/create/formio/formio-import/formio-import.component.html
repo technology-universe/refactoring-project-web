@@ -16,6 +16,7 @@
         #editor
         [options]="options"
         [(ngModel)]="code"
+        (ngModelChange)="handleChangeImportSource($event)"
       ></ngx-monaco-editor>
     </div>
   </div>

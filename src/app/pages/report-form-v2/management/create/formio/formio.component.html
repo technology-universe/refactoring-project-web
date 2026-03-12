@@ -74,12 +74,17 @@
   [(visible)]="isPreview"
 >
   <ng-container *ngIf="isPreview">
-    <app-formio-import *ngIf="!isCompare" [formTemplate]="importSource">
+    <app-formio-import
+      *ngIf="!isCompare"
+      [formTemplate]="importSource"
+      (onChangeImportSource)="handleChangeImportSource($event)"
+    >
     </app-formio-import>
     <app-formio-compare
       *ngIf="isCompare"
       [originalFormTemplate]="source"
       [modifiedFormTemplate]="importSource"
+      (onChangeImportSource)="handleChangeImportSource($event)"
     ></app-formio-compare>
   </ng-container>
   <ng-template pTemplate="footer">
