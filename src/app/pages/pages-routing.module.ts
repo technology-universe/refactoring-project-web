@@ -221,6 +221,14 @@ const routes: Routes = [
           ),
       },
       {
+        path: SystemRoutingEnum.INDICATORS,
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./indicators-new/indicators-new.module').then(
+            (m) => m.IndicatorsNewModule     
+          ),
+      },  
+      {
         path: SystemRoutingEnum.DIGITIZED_RECORD,
         canLoad: [AuthGuard],
         loadChildren: () =>
@@ -284,6 +292,14 @@ const routes: Routes = [
         path: SystemRoutingEnum.RPA,
         canLoad: [AuthGuard],
         loadChildren: () => import('./rpa/rpa.module').then((m) => m.RpaModule),
+      },
+      {
+        path: SystemRoutingEnum.REPORT_FORM + '-v2',
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./report-form-v2/report-form.module').then(
+            (m) => m.ReportFormModule
+          ),
       },
       {
         path: SystemRoutingEnum.ERROR,

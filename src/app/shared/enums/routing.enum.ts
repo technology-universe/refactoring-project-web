@@ -22,6 +22,7 @@ export const SystemRoutingEnum = {
   SHARING: 'sharing',
   BUSINESS_PROCESS: 'major-handling',
   INDICATOR: 'indicators',
+  INDICATORS: 'indicators-new', // new
   BUSINESS_REPORT: 'business-report',
   DIGITIZED_RECORD: 'digitized-records',
   DIGITIZED_RECORD_FOR_CLUSTER: 'cluster',
