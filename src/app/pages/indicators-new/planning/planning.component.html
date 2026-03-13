@@ -31,7 +31,7 @@
                 placeholder="Chọn năm"
                 (ngModelChange)="loadData({first: 0,rows: this.pageSize})"
                 styleClass="custom-dropdown width-dropdown-150"
-                [showClear]="true"
+                [showClear]="!!year"
                 ></p-dropdown> 
 
                 <p-dropdown
@@ -43,8 +43,7 @@
                 placeholder="Chọn chỉ tiêu quốc gia"
                 (ngModelChange)="loadData({first: 0,rows: this.pageSize})"
                 styleClass="custom-dropdown width-dropdown-300"
-                style="width: 300px;"
-                [showClear]="true"
+                [showClear]="!!chitieu"
                 ></p-dropdown>  
 
                 <app-tree-select
@@ -52,13 +51,13 @@
                 placeholder="Chọn chỉ tiêu quốc gia"
                 [multiple]="false"
                 [(ngModel)]="indicatorId"
-                ></app-tree-select>                
+                ></app-tree-select>               
                 
 
             </div>
                 
             <div class="actions-header">
-                <button class="btn-primary" [disabled]="!chitieu || !year" (click)="openModal()">
+                <button class="btn-primary" [disabled]="!indicatorId || !year" (click)="openModal()">
                     <em class="mdi mdi-plus"></em> {{ addButtonLabel }}
                 </button>              
             </div>
@@ -377,7 +376,7 @@
                         optionValue="year"
                         placeholder="Chọn năm gốc"
                         styleClass="custom-dropdown width-dropdown-full"   
-                        [showClear]="true" 
+                        [showClear]="!!year" 
                         appendTo="body"
                         formControlName="cboNamgoc"
                         ></p-dropdown>
@@ -394,7 +393,7 @@
                         optionValue="value"
                         placeholder="Chọn trạng thái"
                         styleClass="custom-dropdown width-dropdown-full"
-                        [showClear]="true" 
+                        [showClear]="!!statuses" 
                         appendTo="body"
                         formControlName="cboTThai"
                         ></p-dropdown>                    

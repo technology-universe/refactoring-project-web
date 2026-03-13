@@ -12,24 +12,40 @@ import { PlanModel } from '../models/plan.model';
 export class PlanService {
     
     apiUrl = environment.MAIN_API_URL;
-    token: string
-
-    // Dữ liệu mẫu
+    apiCAT = environment.CAT_API_URL;
+    token: string;
+    private headers = new HttpHeaders({'Content-Type': 'application/json','Authorization': 'Bearer ' + CacheAll.getCookie("token")});     
     plans : PlanModel[] = [];
 
     constructor(private http: HttpClient) {
-        this.token = CacheAll.getCookie("token")
+        this.token = CacheAll.getCookie("token");
     }
 
-    getList() {
-        const headers = new HttpHeaders({
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.token
-        });
-
-        const url = this.apiUrl.concat(Constant.INDICATOR_PLAN_LIST)
-        return this.http.get(url, { headers: headers });
+    getIndicatorList() {
+        // const headers = new HttpHeaders({
+        //   'Content-Type': 'application/json',
+        //   'Authorization': 'Bearer ' + this.token
+        // });        
+        const url = this.apiCAT.concat(Constant.INDICATOR_GET_INDICATOR_LIST)
+        return this.http.get(url, { headers: this.headers });
     }
+
+    // child_map(data: any, prefix: string = ''){
+    //     return data.map((item: any, i: number)=>{
+    //     const stt = prefix ? `${prefix}.${i + 1}` : String(i + 1);
+    //     return {
+    //         stt,
+    //         key : item['id'],
+    //         title: item['name'],
+    //         path: item['path'],
+    //         type: item['allowPerm'],
+    //         status: String(item['active']),
+    //         seq: item['seq'],
+    //         icon_url: item['iConUrl'],
+    //         children: item['children']?.length ? this.child_map(item['children'], stt) : [],
+    //     }            
+    //     }); 
+    // }    
 
     getDetail(id: string) {
         const headers = new HttpHeaders({

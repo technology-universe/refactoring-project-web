@@ -600,6 +600,7 @@ export const Constant = {
     POSITION_GET_SHOW: "Position/show/{userId}?sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}",
 
     //INDICATOR NEW
+    INDICATOR_GET_INDICATOR_LIST: "NationalIndicator/getTrees",
     INDICATOR_GET_PLAN_LIST: "IndicatorPlan/listPaging?pageIndex={pageIndex}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}&searchKey={searchKey}&type={type}&&year={year}&reportId={reportId}",
 
 

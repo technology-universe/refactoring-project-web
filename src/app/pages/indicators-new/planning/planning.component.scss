@@ -433,7 +433,11 @@ body {
                 border-color: #04f33f !important;
                 transform: translateY(-50%) scale(1.1) !important;
             }
-        }
+        }  
+
+// .p-dropdown:has(.p-dropdown-label.p-placeholder) .p-dropdown-clear-icon {
+//     display: none !important;
+// }        
 
         &:hover {
             border-color: #416e4c !important;

@@ -48,7 +48,7 @@ export class PlanningComponent implements OnInit {
 
   modalTitle = '';
   editingPlan: Plan | null = null;
-  formPlan: Plan = this.initForm();  
+  //formPlan: Plan = this.initForm();  
 
   plans: PlanModel[] = [];
   selectedPlan!: Plan;
@@ -68,11 +68,7 @@ export class PlanningComponent implements OnInit {
   chitieu: string = '';
   planToDelete: Plan | null = null; 
     
-  chitieus: IndicatorGovModel[] = [
-    { id: '1', name: 'GRDP'},
-    { id: '2',name: 'IIP toàn ngành CN'},
-    { id: '3',name: 'Tổng mức bán lẻ'}
-  ];
+  chitieus: IndicatorGovModel[] = [];
 
   types = [
     { label: 'Tháng', value: 'Tháng' },
@@ -86,23 +82,8 @@ export class PlanningComponent implements OnInit {
     { label: 'Lưu trữ', value: 'Archived' }
   ]; 
   
-  indicatorTree = [
-  {
-    label: 'Electronics',
-    children: [
-      { label: 'Laptop' },
-      { label: 'Phone' },
-      { label: 'Tablet' }
-    ]
-  },
-  {
-    label: 'Furniture',
-    children: [
-      { label: 'Chair' },
-      { label: 'Table' }
-    ]
-  }
-  ];
+  indicatorTree:  IndicatorGovModel[] = [];
+
   indicatorId: string;
   selectedNode: string;
 
@@ -135,6 +116,7 @@ export class PlanningComponent implements OnInit {
   ngOnInit(): void {
 
     this.loadYear();
+    this.loadIndicator();
 
   }
   
@@ -196,6 +178,29 @@ export class PlanningComponent implements OnInit {
     } catch (error) {
       this.toast.error(error.message);
     }
+  } 
+  
+  convertToTreeNode(data: any[]): any[] {
+    return data.map(item => ({
+      key: String(item.id),
+      label: item.name,
+      children: item.indicators
+        ? this.convertToTreeNode(item.indicators)
+        : []
+    }));
+  }  
+
+  loadIndicator() {
+    this.service.getIndicatorList().subscribe(rs => {
+      let result = rs as ApiReturnModel;
+      if (result.code == 0) {
+        this.indicatorTree = this.convertToTreeNode(result.data);
+      } else {
+        this.toast.error(result.message);
+      }
+    }, error => {
+      this.toast.error(error.message);
+    })
   }  
 
   onPageSizeChange() {
@@ -231,18 +236,18 @@ export class PlanningComponent implements OnInit {
 
   }  
 
-  private initForm(): Plan {
-      return {
-          id: '',
-          name: '',
-          year: this.selectedYear || new Date().getFullYear(),
-          type: 'Tháng',
-          slth: '',
-          growth: '',
-          status: 'Active',
-          vanban: ''
-      };
-  }
+  // private initForm(): Plan {
+  //     return {
+  //         id: '',
+  //         name: '',
+  //         year: this.selectedYear || new Date().getFullYear(),
+  //         type: 'Tháng',
+  //         slth: '',
+  //         growth: '',
+  //         status: 'Active',
+  //         vanban: ''
+  //     };
+  // }
 
   onTabChange(event: any){
     if(event.index === 0){
@@ -258,11 +263,11 @@ export class PlanningComponent implements OnInit {
       if (plan) {
           this.editingPlan = plan;
           this.modalTitle = 'Cập nhật Kế hoạch';
-          this.formPlan = { ...plan };
+          //this.formPlan = { ...plan };
       } else {
           this.editingPlan = null;
           this.modalTitle = 'Thiết lập Kế hoạch Mới';
-          this.formPlan = this.initForm();
+          //this.formPlan = this.initForm();
       }
       this.isModalTongquat = true;
   }  
