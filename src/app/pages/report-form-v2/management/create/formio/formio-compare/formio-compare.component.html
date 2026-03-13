@@ -1,0 +1,31 @@
+<ngx-monaco-diff-editor
+  #editor
+  [options]="options"
+  [originalModel]="originalModel"
+  [modifiedModel]="modifiedModel"
+  (onInit)="onDiffInit($event)"
+></ngx-monaco-diff-editor>
+
+<div class="container-fluid px-lg-5">
+  <div class="row mx-lg-n5 pb-0">
+    <div class="col py-3 px-lg-5 border bg-secondary">
+      <div>Mẫu báo cáo <strong>(Hiện tại)</strong></div>
+    </div>
+    <div class="col py-3 px-lg-5 border bg-secondary">
+      <div>Mẫu báo cáo <strong>(Import)</strong></div>
+    </div>
+  </div>
+
+  <div class="row mx-lg-n5 pt-0">
+    <div class="col py-3 px-lg-5 border bg-light">
+      <formio *ngIf="true" [form]="originalForm"></formio>
+    </div>
+    <div class="col py-3 px-lg-5 border bg-light">
+      <formio
+        #modifiedFormComponent
+        *ngIf="true"
+        [form]="modifiedForm"
+      ></formio>
+    </div>
+  </div>
+</div>

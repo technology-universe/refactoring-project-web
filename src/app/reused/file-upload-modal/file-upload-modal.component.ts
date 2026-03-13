@@ -41,8 +41,8 @@ export class FileUploadModalComponent implements OnInit {
   @Input() files: File[] = [];
   @Input() multiple: boolean = true;
   @Input() isViewer: boolean = false;
-  @Input() objClassCode: string = "";
-  @Input() version: string = ""
+  @Input() objClassCode: string = '';
+  @Input() version: string = '';
   @Input() isShowButton: boolean = true;
   @Input() planId: string = '';
   @Input() planDetail: any;
@@ -75,7 +75,7 @@ export class FileUploadModalComponent implements OnInit {
     private authService: AuthService,
     public fileUploadService: FileUploadService,
     private _exportService: ExportService,
-    private valueTargetService: ValueTargetService,
+    private valueTargetService: ValueTargetService
   ) {
     if (!this.actionType) this.actionType = 'create';
   }
@@ -122,8 +122,9 @@ export class FileUploadModalComponent implements OnInit {
             this.fileType = result.data.find(
               (d) => d?.code?.toLowerCase() == this?.fileTypeCode?.toLowerCase()
             );
-            this.acceptFilesInput =
-              this.fileType?.fileExtensions ?? this.acceptFilesInput;
+            this.acceptFilesInput = !this.type
+              ? this.fileType?.fileExtensions
+              : this.acceptFilesInput;
           } else {
             if (!this.authService.checkInvalidResponse(result))
               this.toast.error(result.message);
@@ -138,6 +139,45 @@ export class FileUploadModalComponent implements OnInit {
     }
   }
 
+  getExtensionName(fileExtesionTypes: string) {
+    const extensions = fileExtesionTypes.split(',');
+    const extensionNames = [];
+    if (
+      this.type.includes('excel') ||
+      extensions.some((extension) => extension.includes('.xls'))
+    )
+      extensionNames.push('Excel');
+    if (
+      this.type.includes('word') ||
+      extensions.some((extension) => extension.includes('.doc'))
+    )
+      extensionNames.push('Word');
+    if (
+      this.type.includes('pdf') ||
+      extensions.some((extension) => extension.includes('.pdf'))
+    )
+      extensionNames.push('PDF');
+    if (
+      this.type.includes('image') ||
+      extensions.some(
+        (extension) =>
+          extension.includes('.jpg') ||
+          extension.includes('.jpeg') ||
+          extension.includes('.png') ||
+          extension.includes('.gif')
+      )
+    )
+      extensionNames.push('Hình ảnh');
+    if (
+      this.type.includes('video') ||
+      extensions.some(
+        (extension) => extension.includes('.mp4') || extension.includes('.webm')
+      )
+    )
+      extensionNames.push('Video');
+    return extensionNames.join(', ');
+  }
+
   clickLink() {
     const data = {
       fileUpload: this.fileUpload,
@@ -150,16 +190,14 @@ export class FileUploadModalComponent implements OnInit {
     this.downloadFile(this.objClassCode);
   }
   downloadFile(objClassCode: string) {
-    this._exportService
-      .downloadFile(objClassCode)
-      .subscribe(
-        (rs) => {
-          Basic.exportExcel(rs, objClassCode);
-        },
-        (error) => {
-          this.toast.error(error.message);
-        }
-      );
+    this._exportService.downloadFile(objClassCode).subscribe(
+      (rs) => {
+        Basic.exportExcel(rs, objClassCode);
+      },
+      (error) => {
+        this.toast.error(error.message);
+      }
+    );
   }
   handleExportExcelTemplateV1($event) {
     this.downloadSampleFile();
@@ -186,7 +224,7 @@ export class FileUploadModalComponent implements OnInit {
       },
       (error) => {
         this.toast.error(error.message);
-  //   }
+        //   }
       }
     );
   }

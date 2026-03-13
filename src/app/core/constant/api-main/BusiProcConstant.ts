@@ -131,6 +131,8 @@ export const BusiProcConstant = {
     GET_REPORT_FORM: 'ESRReportDesign?reportTemplateCode={reportTemplateCode}',
     GET_REPORT_FORM_DATA: 'ESRReportData?reportTemplateCode={reportTemplateCode}&businessCode={businessCode}',
 
+    CRUD_REPORT_FORM_SUBMISSION: 'ESRReportSubmissions',
+
     ESR_REPORT_ATTACH_FILE: 'ESRReportAttachFile?reportTemplateCode={reportTemplateCode}&businessCode={businessCode}',
     ESR_UPLOAD_REPORT_ATTACH_FILE: 'ESRReportAttachFile',
     ESR_CRUD_REPORT_ATTACH_FILE: 'ESRReportAttachFile/{id}',

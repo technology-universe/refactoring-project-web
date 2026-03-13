@@ -151,10 +151,10 @@ export class PopupSmartReaderComponent implements OnInit {
                 field.dataType === 'Date'
                   ? this.parseVietnameseDate(v)
                   : ['int', 'long', 'double', 'float', 'decimal'].includes(
-                      field.dataType
-                    )
-                  ? Number(v.toString().replace(',', '.'))
-                  : v;
+                        field.dataType
+                      )
+                    ? Number(v.toString().replace(',', '.'))
+                    : v;
               if (value) objData[key] = value;
             });
             this.detectedData = objData;

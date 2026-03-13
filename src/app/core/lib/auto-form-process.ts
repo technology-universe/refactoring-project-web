@@ -518,8 +518,9 @@ export class AutoFormProcess {
 
       const type = typeof value.value;
       const val = type === 'string' ? value.value?.trim() : value.value;
+      const required = Number(value.required);
       if (
-        (value.required === 1 || value.required === 3) &&
+        (required === 1 || required === 3) &&
         ((type !== 'number' && !val) || (type === 'number' && val == null))
       ) {
         isValidData = false;

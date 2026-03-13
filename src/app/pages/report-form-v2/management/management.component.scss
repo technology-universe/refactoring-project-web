@@ -1,0 +1,20 @@
+.row-w-100 {
+  width: 100px !important;
+}
+
+.row-w-150 {
+  width: 150px !important;
+}
+
+.title-label {
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.limited-length {
+  display: inline-block;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden !important;
+  text-overflow: ellipsis;
+}

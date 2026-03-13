@@ -1,0 +1,23 @@
+<div class="container-fluid px-lg-5 h-100">
+  <div class="row mx-lg-n5 p-0">
+    <div class="col-md-8 col-12 py-1 px-lg-5 border bg-secondary">
+      <div>Xem trước mẫu báo cáo</div>
+    </div>
+    <div class="col-md-4 col-12 py-1 px-lg-5 border bg-secondary">
+      <div>Mã nguồn JSON</div>
+    </div>
+  </div>
+  <div class="row mx-lg-n5 p-0" style="height: calc(100% - 30px)">
+    <div class="col-md-8 col-12 py-3 px-lg-5 border bg-light">
+      <formio [form]="form"></formio>
+    </div>
+    <div class="col-md-4 col-12 p-0 border bg-light">
+      <ngx-monaco-editor
+        #editor
+        [options]="options"
+        [(ngModel)]="code"
+        (ngModelChange)="handleChangeImportSource($event)"
+      ></ngx-monaco-editor>
+    </div>
+  </div>
+</div>

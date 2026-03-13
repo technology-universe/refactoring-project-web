@@ -1,42 +1,54 @@
 <div class="tags-input">
-    <span class="tags-input__tag label label-primary badge badge-primary" *ngFor="let tag of tags">
-        {{tag[displayField]}}
-        <span *ngIf="isDeleteable(tag)" role="button" class="tags-input__tag-remove-btn" (click)="removeTag(tag)" (touch)="removeTag(tag)">
-            <span aria-hidden="true">&times;</span>
-            <span class="sr-only">Close</span>
-        </span>
+  <span
+    class="tags-input__tag label label-primary badge badge-primary"
+    *ngFor="let tag of tags"
+  >
+    {{ tag[displayField] }}
+    <span
+      *ngIf="isDeleteable(tag)"
+      role="button"
+      class="tags-input__tag-remove-btn"
+      (click)="removeTag(tag)"
+      (touch)="removeTag(tag)"
+    >
+      <span aria-hidden="true">&times;</span>
+      <span class="sr-only">Close</span>
     </span>
+  </span>
+  <input
+    *ngIf="options === null; else withTypeahead"
+    class="tags-input__input-field"
+    type="text"
+    [placeholder]="getPlaceholder()"
+    name="tags"
+    (keyup.enter)="addTag(tagInput)"
+    (keydown.backspace)="removeLastTag(tagInput)"
+    (keyup.tab)="addTag(tagInput)"
+    (focusout)="addTag(tagInput)"
+    [disabled]="!canAddTags || maximumOfTagsReached()"
+    [hidden]="!canAddTags || maximumOfTagsReached()"
+    #tagInput
+  />
+  <ng-template #withTypeahead>
     <input
-        *ngIf="options === null; else withTypeahead" 
-        class="tags-input__input-field" 
-        type="text" 
-        [placeholder]="getPlaceholder()"
-        name="tags"
-        (keyup.enter)="addTag(tagInput)" (keydown.backspace)="removeLastTag(tagInput)"
-        (keyup.tab)="addTag(tagInput)"
-        (focusout)="addTag(tagInput)"
-        [disabled]="!canAddTags || maximumOfTagsReached()"
-        [hidden]="!canAddTags || maximumOfTagsReached()"
-        #tagInput />
-    <ng-template #withTypeahead>
-      <input
-        *ngIf="options !== null" 
-        class="tags-input__input-field" 
-        type="text" 
-        [placeholder]="getPlaceholder()"
-        name="tags"
-        (keydown.backspace)="removeLastTag(tagInput)"
-        [(ngModel)]="selected" 
-        [typeahead]="options"
-        [typeaheadOptionField]="displayField"
-        (typeaheadOnSelect)="typeaheadOnSelect($event)"
-        (typeaheadNoResults)="typeaheadOnNoMatch($event)"
-        [typeaheadMinLength]="minLengthBeforeOptions"
-        [typeaheadScrollable]="scrollableOptions"
-        [typeaheadLatinize]="true"
-        [typeaheadOptionsInScrollableView]="scrollableOptionsInView"
-        [disabled]="!canAddTags || maximumOfTagsReached()"
-        [hidden]="!canAddTags || maximumOfTagsReached()"
-        #tagInput />
-    </ng-template>
+      *ngIf="options !== null"
+      class="tags-input__input-field"
+      type="text"
+      [placeholder]="getPlaceholder()"
+      name="tags"
+      (keydown.backspace)="removeLastTag(tagInput)"
+      [(ngModel)]="selected"
+      [typeahead]="options"
+      [typeaheadOptionField]="displayField"
+      (typeaheadOnSelect)="typeaheadOnSelect($event)"
+      (typeaheadNoResults)="typeaheadOnNoMatch($event)"
+      [typeaheadMinLength]="minLengthBeforeOptions"
+      [typeaheadScrollable]="scrollableOptions"
+      [typeaheadLatinize]="true"
+      [typeaheadOptionsInScrollableView]="scrollableOptionsInView"
+      [disabled]="!canAddTags || maximumOfTagsReached()"
+      [hidden]="!canAddTags || maximumOfTagsReached()"
+      #tagInput
+    />
+  </ng-template>
 </div>

@@ -116,7 +116,8 @@
                 BÁO CÁO CHỈ SỐ SẢN XUẤT CÔNG NGHIỆP
               </h2>
               <h3 style="text-align: center">
-                Tháng {{ this.month }} năm {{ this.year }}
+                <!-- Tháng {{ this.month }} năm {{ this.year }} -->
+                {{ timeDetail.name }}
               </h3>
 
               <h4 style="text-align: right">Đơn vị: %</h4>
@@ -129,11 +130,22 @@
                     Tháng {{ this.month }} so với tháng {{ this.month - 1 }} của
                     năm báo cáo
                   </td>
-                  <td>Tháng {{ this.month }} so với tháng cùng kỳ năm trước</td>
-                  <td>
-                    Lũy kế đến tháng {{ this.month }} so với lũy kế cùng kỳ năm
-                    trước
-                  </td>
+                  <ng-container *ngIf="timeDetail.type === 1">
+                    <td>
+                      Tháng {{ this.month }} so với tháng cùng kỳ năm trước
+                    </td>
+                    <td>
+                      Lũy kế đến tháng {{ this.month }} so với lũy kế cùng kỳ
+                      năm trước
+                    </td>
+                  </ng-container>
+                  <ng-container *ngIf="timeDetail.type !== 1">
+                    <td>{{ timeDetail.name }} so với cùng kỳ năm trước</td>
+                    <td>
+                      Lũy kế {{ timeDetail.name }} so với lũy kế cùng kỳ năm
+                      trước
+                    </td>
+                  </ng-container>
                 </tr>
                 <tr class="MainTable_SubHeader">
                   <td>A</td>

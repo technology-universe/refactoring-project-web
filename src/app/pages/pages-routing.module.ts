@@ -294,6 +294,14 @@ const routes: Routes = [
         loadChildren: () => import('./rpa/rpa.module').then((m) => m.RpaModule),
       },
       {
+        path: SystemRoutingEnum.REPORT_FORM + '-v2',
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./report-form-v2/report-form.module').then(
+            (m) => m.ReportFormModule
+          ),
+      },
+      {
         path: SystemRoutingEnum.ERROR,
         canLoad: [AuthGuard],
         loadChildren: () =>

@@ -65,6 +65,15 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
   //{MainApiURL}/Ward/of?parentCode={parentCode}
   dropdownData: any = [];
   url: string = '';
+  private _selectedItem;
+  set selectedItem(value: any) {
+    this._selectedItem = value;
+  }
+  get selectedItem() {
+    return typeof this._selectedItem === 'object'
+      ? this._selectedItem?.[this.valueField]
+      : this._selectedItem;
+  }
 
   //#endregion
 
@@ -78,13 +87,19 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
     this._subscription =
       this._pubSubService.onSelectSelectboxSubjectEvent.subscribe((data) => {
         this.formData = data;
-        this.url = this.apiUrl;
         if (this.parentCmbUI?.code && this.formData?.[this.parentCmbUI?.code]) {
-          this.url = this.apiUrl.replace(
+          const url = this.apiUrl.replace(
             `{${this.parentCmbUI?.queryParam}}`,
             this.formData[this.parentCmbUI?.code]?.value ?? ''
           );
-          this._loadData();
+          if (this.url !== url) {
+            this.url = url;
+            this.selectedItem = undefined;
+            this.currentValue = undefined;
+            this.dropdownData = [];
+            this.showingData = [];
+            this._loadData();
+          }
         }
       });
   }
@@ -113,6 +128,7 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
         this.formData[this.parentCmbUI?.code]?.value ?? ''
       );
     }
+    this.selectedItem = this.currentValue;
     this._loadData();
   }
 
@@ -228,8 +244,8 @@ export class SelectboxSingleChoiceSearchComponent implements OnInit {
     const maxYear = !maxValue?.length
       ? date.getFullYear()
       : maxValue.indexOf('{CurrentYear}') > -1
-      ? date.getFullYear() + Number(maxValue.replace('{CurrentYear}', ''))
-      : date.getFullYear() + Number(maxValue);
+        ? date.getFullYear() + Number(maxValue.replace('{CurrentYear}', ''))
+        : date.getFullYear() + Number(maxValue);
 
     const yearsList = Array.from(
       { length: maxYear - currentYear + 1 },
