@@ -459,8 +459,8 @@ export class InputComponent implements OnInit {
   private _submitFormData(submission: any) {
     const data = submission.data;
     const payload = {
-      reportTemplate: { code: this.reportFormTemplateCode, id: this.dataId },
-      reportAssignment: { id: this.baseEntData.id },
+      report: { code: this.reportFormTemplateCode, id: this.dataId },
+      reportPublic: { id: this.baseEntData.id },
       formData: data,
     };
 
@@ -545,7 +545,7 @@ export class InputComponent implements OnInit {
       },
     };
     return this._reportFormService
-      .updateReportAssignment(this.dataId, bodyData)
+      .updateReportAssignment(this.businessReportData.id, bodyData)
       .toPromise();
   }
 
@@ -590,6 +590,10 @@ export class InputComponent implements OnInit {
   //#endregion
 
   //#region Operators
+
+  isSubmitted() {
+    return this.businessReportData?.status?.code !== '0';
+  }
 
   summaryData() {
     const data = {

@@ -94,27 +94,27 @@
               <span
                 class="limited-length"
                 tooltipPosition="bottom"
-                [pTooltip]="proc.reportTemplate?.code"
+                [pTooltip]="proc.report?.code"
               >
-                {{ proc.reportTemplate?.code }}
+                {{ proc.report?.code }}
               </span>
             </td>
             <td>
               <span
                 class="limited-length"
                 tooltipPosition="bottom"
-                [pTooltip]="proc.reportTemplate?.name"
+                [pTooltip]="proc.report?.name"
               >
-                {{ proc.reportTemplate?.name }}
+                {{ proc.report?.name }}
               </span>
             </td>
             <td>
               <span
                 class="limited-length"
                 tooltipPosition="bottom"
-                [pTooltip]="proc.reportTemplate?.description"
+                [pTooltip]="proc.report?.description"
               >
-                {{ proc.reportTemplate?.description }}
+                {{ proc.report?.description }}
               </span>
             </td>
             <td>
@@ -128,7 +128,7 @@
             </td>
             <td>
               <span>
-                {{ proc.reportTemplate?.dueDate | date: 'dd/MM/yyyy' }}
+                {{ proc.report?.dueDate | date: 'dd/MM/yyyy' }}
               </span>
             </td>
             <td>

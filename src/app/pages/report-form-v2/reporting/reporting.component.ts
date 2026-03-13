@@ -102,9 +102,12 @@ export class ReportingComponent implements OnInit {
   }
 
   handleProvide($event) {
-    const businessCode = $event?.businessCode;
-    const reportFormTemplateCode = $event?.reportTemplate?.code;
-    const reportFormTemplateId = $event?.reportTemplate?.id;
+    if (!$event)
+      this.toast.error('Dữ liệu không hợp lệ. Vui lòng làm mới lại trang!');
+
+    const businessCode = $event.businessCode;
+    const reportFormTemplateCode = $event.report?.code;
+    const reportFormTemplateId = $event.report?.id;
     this.routerService.navigate(
       ['report-form-v2/provision/provide', reportFormTemplateId],
       {
@@ -150,7 +153,7 @@ export class ReportingComponent implements OnInit {
   }
 
   handleExportPDF($event) {
-    if (!$event.reportTemplate?.code || !$event.businessCode) {
+    if (!$event.report?.code || !$event.businessCode) {
       this.toast.error(this.translate.instant('Dữ liệu không hợp lệ'));
       return;
     }
@@ -159,14 +162,14 @@ export class ReportingComponent implements OnInit {
         '',
         '',
         '',
-        $event.reportTemplate?.code,
+        $event.report?.code,
         'pdf',
         $event.businessCode
       )
       .subscribe((rs) => {
         saveAs(
           rs,
-          `${$event.reportTemplate?.name || 'report' + new Date().getTime()}.pdf`
+          `${$event.report?.name || 'report' + new Date().getTime()}.pdf`
         );
       });
   }
