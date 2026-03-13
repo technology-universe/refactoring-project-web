@@ -46,15 +46,14 @@
                 style="width: 300px;"
                 [showClear]="true"
                 ></p-dropdown>  
+
+                <app-tree-select
+                [nodes]="indicatorTree"
+                placeholder="Chọn chỉ tiêu quốc gia"
+                [multiple]="false"
+                [(ngModel)]="indicatorId"
+                ></app-tree-select>                
                 
-                <!-- <p-treeSelect
-                    [options]="nodes"
-                    [(ngModel)]="selectedNode"
-                    placeholder="Chọn danh mục"
-                    styleClass="custom-tree-dropdown width-dropdown-full"
-                    appendTo="body"
-                    [filter]="true">
-                </p-treeSelect>                 -->
 
             </div>
                 

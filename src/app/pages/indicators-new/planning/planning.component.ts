@@ -86,25 +86,24 @@ export class PlanningComponent implements OnInit {
     { label: 'Lưu trữ', value: 'Archived' }
   ]; 
   
-  nodes = [
-    {
-      label: 'Kế hoạch',
-      key: '0',
-      children: [
-        { label: 'Kế hoạch năm', key: '0-0' },
-        { label: 'Kế hoạch quý', key: '0-1' }
-      ]
-    },
-    {
-      label: 'Dự báo',
-      key: '1',
-      children: [
-        { label: 'Dự báo tháng', key: '1-0' },
-        { label: 'Dự báo năm', key: '1-1' }
-      ]
-    }
+  indicatorTree = [
+  {
+    label: 'Electronics',
+    children: [
+      { label: 'Laptop' },
+      { label: 'Phone' },
+      { label: 'Tablet' }
+    ]
+  },
+  {
+    label: 'Furniture',
+    children: [
+      { label: 'Chair' },
+      { label: 'Table' }
+    ]
+  }
   ];
-
+  indicatorId: string;
   selectedNode: string;
 
   get actionFG() {

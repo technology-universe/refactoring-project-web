@@ -1,0 +1,87 @@
+<!-- <div class="tree-select">
+
+
+  <div
+    class="custom-dropdown p-dropdown width-dropdown-full tree-select-trigger"
+    (click)="op.toggle($event)"
+  >
+
+    <span
+      class="p-dropdown-label"
+      [ngClass]="{'p-placeholder': !displayLabels.length}"
+    >
+
+      <ng-container *ngIf="displayLabels.length; else placeholderTpl">
+
+        <span class="tag" *ngFor="let label of displayLabels">
+          {{ label }}
+        </span>
+
+      </ng-container>
+
+      <ng-template #placeholderTpl>
+        {{ placeholder }}
+      </ng-template>
+
+    </span>
+
+    <div class="p-dropdown-trigger">
+      <i class="pi pi-chevron-down"></i>
+    </div>
+
+  </div>
+
+
+  <p-overlayPanel #op styleClass="tree-select-panel">
+
+
+    <div class="tree-search-wrapper">
+
+      <input
+        pInputText
+        [(ngModel)]="filterText"
+        placeholder="Search..."
+        class="tree-search"
+      />
+
+      <i class="pi pi-search search-icon"></i>
+
+    </div>
+
+
+    <p-tree
+      [value]="nodes"
+      [filter]="true"
+      [filterValue]="filterText"
+      filterMode="lenient"
+      [selectionMode]="multiple ? 'checkbox' : 'single'"
+      (onNodeSelect)="selectNode($event)"
+    ></p-tree>
+
+  </p-overlayPanel>
+
+</div> -->
+
+<p-overlayPanel #op styleClass="tree-select-panel">
+
+  <div class="tree-search-wrapper">
+
+    <input
+      pInputText
+      [(ngModel)]="filterText"
+      (input)="filterTree()"
+      placeholder="Search..."
+      class="tree-search"
+    />
+
+    <i class="pi pi-search search-icon"></i>
+
+  </div>
+
+  <p-tree
+    [value]="filteredNodes"
+    [selectionMode]="multiple ? 'checkbox' : 'single'"
+    (onNodeSelect)="selectNode($event)"
+  ></p-tree>
+
+</p-overlayPanel>
