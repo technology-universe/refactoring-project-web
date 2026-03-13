@@ -1,0 +1,8 @@
+.limited-length {
+  font-size: 1rem;
+  display: inline-block;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden !important;
+  text-overflow: ellipsis;
+}

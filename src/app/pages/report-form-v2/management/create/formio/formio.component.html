@@ -1,0 +1,110 @@
+<div class="row">
+  <div class="col-12 col-md-9">
+    <perfect-scrollbar
+      style="height: calc(100vh - 17rem)"
+      [config]="{ suppressScrollX: false }"
+    >
+      <div class="pr-3 pt-3">
+        <form-builder
+          [form]="form"
+          [options]="formOptions"
+          (change)="handleChange($event)"
+        ></form-builder>
+      </div>
+    </perfect-scrollbar>
+  </div>
+  <div class="col-12 col-md-3 pl-2">
+    <div style="position: sticky; top: 0; z-index: 1; background-color: white">
+      <div
+        class="d-flex justify-content-center align-items-center mt-2 mb-1"
+        style="gap: 5px"
+      >
+        <span>Mã nguồn JSON</span>
+        <p-button
+          pRipple
+          icon="pi pi-download"
+          pTooltip="Tải xuống"
+          tooltipPosition="top"
+          styleClass="p-button-sm p-button-text p-button-secondary"
+          (click)="handleDownloadJsonSource()"
+        ></p-button>
+        <input
+          type="file"
+          #fileInput
+          style="display: none"
+          (change)="handleFileChanged($event)"
+          accept=".json"
+        />
+        <p-button
+          pRipple
+          icon="pi pi-upload"
+          pTooltip="Tải lên"
+          tooltipPosition="top"
+          styleClass="p-button-sm p-button-text p-button-secondary"
+          (click)="fileInput.click()"
+        ></p-button>
+        <p-button
+          pRipple
+          icon="pi pi-refresh"
+          pTooltip="Đặt lại"
+          tooltipPosition="top"
+          styleClass="p-button-sm p-button-text p-button-secondary"
+          (click)="handleResetForm()"
+        ></p-button>
+      </div>
+      <div>
+        <ngx-monaco-editor
+          [options]="options"
+          [(ngModel)]="source"
+          (ngModelChange)="handleSourceChange($event)"
+        ></ngx-monaco-editor>
+      </div>
+      <p-messages></p-messages>
+    </div>
+  </div>
+</div>
+
+<p-dialog
+  modal="true"
+  header="Import thiết kế biểu mẫu"
+  appendTo="body"
+  [resizable]="true"
+  [style]="{ width: '85vw' }"
+  [contentStyle]="{ height: '85vh' }"
+  [(visible)]="isPreview"
+>
+  <ng-container *ngIf="isPreview">
+    <app-formio-import
+      *ngIf="!isCompare"
+      [formTemplate]="importSource"
+      (onChangeImportSource)="handleChangeImportSource($event)"
+    >
+    </app-formio-import>
+    <app-formio-compare
+      *ngIf="isCompare"
+      [originalFormTemplate]="source"
+      [modifiedFormTemplate]="importSource"
+      (onChangeImportSource)="handleChangeImportSource($event)"
+    ></app-formio-compare>
+  </ng-container>
+  <ng-template pTemplate="footer">
+    <p-button
+      pRipple
+      label="Áp dụng"
+      styleClass="p-button-sm p-button-primary"
+      (click)="handleChangeJsonSource()"
+    ></p-button>
+    <p-button
+      pRipple
+      label="{{ isCompare ? 'Xem trước' : 'So sánh' }}"
+      styleClass="p-button-sm p-button-secondary"
+      (click)="handleCompareSource()"
+    ></p-button>
+    <p-button
+      pRipple
+      label="Hủy"
+      styleClass="p-button-sm p-button-secondary"
+      (click)="isPreview = false"
+    ></p-button>
+  </ng-template>
+</p-dialog>
