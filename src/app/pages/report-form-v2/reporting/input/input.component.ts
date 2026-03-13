@@ -25,6 +25,13 @@ export class InputComponent implements OnInit {
   @ViewChild('fileInfoChild') _uploadFileComponent: FileUploadModalComponent;
   @ViewChild('fileInfoScanChild') _uploadFileScan: FileUploadModalComponent;
   @ViewChild('fileInfoPdfChild') _uploadFilePdf: FileUploadModalComponent;
+  @ViewChild(FormioComponent) set formioComponent(value: FormioComponent) {
+    this._formioComponent = value;
+  }
+  get formioComponent() {
+    return this._formioComponent;
+  }
+  _formioComponent: FormioComponent;
 
   //#endregion
 
@@ -90,6 +97,7 @@ export class InputComponent implements OnInit {
   isNewFilePDF: boolean = false;
   isViewerStatus: boolean = false;
   isSend: boolean = false;
+  isLoadingFormData: boolean = false;
 
   //#endregion
 
@@ -277,14 +285,14 @@ export class InputComponent implements OnInit {
     }
   }
 
-  handleUpdate(formIO: FormioComponent) {
+  handleUpdate() {
     this.isSend = false;
-    formIO.formio?.submit();
+    this.formioComponent?.formio?.submit();
   }
 
-  handleSend(formIO: FormioComponent) {
+  handleSend() {
     this.isSend = true;
-    formIO.formio?.submit();
+    this.formioComponent?.formio?.submit();
   }
 
   //#endregion
@@ -315,6 +323,7 @@ export class InputComponent implements OnInit {
     reportTemplateCode: string,
     businessCode: string
   ) {
+    this.isLoadingFormData = true;
     this._reportFormService
       .getReportAssignment(reportTemplateCode, businessCode)
       .subscribe(
@@ -329,6 +338,9 @@ export class InputComponent implements OnInit {
         },
         (error) => {
           this._toastrService.error(error.message);
+        },
+        () => {
+          this.isLoadingFormData = false;
         }
       );
   }
@@ -469,25 +481,6 @@ export class InputComponent implements OnInit {
       .toPromise();
   }
 
-  // private _createFormData() {
-  //   const postData = {
-  //     objClassITDCode: this.baseEntData.objClass.code,
-  //     businessCode: this.baseEntData.businessCode,
-  //     reportTemplateCode: this.reportFormTemplateCode,
-  //     ESRReportDatas: [
-  //       {
-  //         objClassITDCode: this.baseEntData.objClass.code,
-  //         businessCode: this.baseEntData.businessCode,
-  //         reportTemplateCode: this.reportFormTemplateCode,
-  //         reportDesignCode: 'applyFields',
-  //       },
-  //     ],
-  //     formTemplateData: undefined,
-  //   };
-
-  //   return this._reportFormService.createReportFormData(postData).toPromise();
-  // }
-
   private _uploadAttachFile(fileTypeCode) {
     let bodyData = {
       objClassITDCode: this.baseEntData.objClass.code,
@@ -591,8 +584,9 @@ export class InputComponent implements OnInit {
 
   //#region Operators
 
-  isSubmitted() {
-    return this.businessReportData?.status?.code !== '0';
+  hasBeenSubmitted(): boolean {
+    const statusCode = this.businessReportData?.status?.code;
+    return !!statusCode && statusCode !== '0';
   }
 
   summaryData() {

@@ -171,12 +171,12 @@
                     [config]="scrollbarConfig"
                   >
                     <formio
-                      #formIO
+                      *ngIf="!isLoadingFormData"
                       [submission]="formSubmissionData"
                       [form]="form"
                       (submit)="handleSubmit($event)"
                       [(error)]="error"
-                      [readOnly]="isSubmitted()"
+                      [readOnly]="hasBeenSubmitted()"
                     ></formio>
                   </perfect-scrollbar>
                 </div>
@@ -243,20 +243,20 @@
     </div>
     <div class="card-footer text-right" style="height: 4rem">
       <p-button
-        *ngIf="!isSubmitted()"
+        *ngIf="!hasBeenSubmitted()"
         pRipple
         styleClass="p-button-sm p-button-success"
-        (click)="handleSend(formIO)"
+        (click)="handleSend()"
         icon="pi pi-send"
         label="{{ 'report_form-submit_form' | translate }}"
         [loading]="isSubmitting"
       >
       </p-button>
       <p-button
-        *ngIf="!isSubmitted()"
+        *ngIf="!hasBeenSubmitted()"
         pRipple
         styleClass="p-button-sm p-button-warning"
-        (click)="handleUpdate(formIO)"
+        (click)="handleUpdate()"
         icon="pi pi-check"
         label="{{ 'global_update' | translate }}"
         [loading]="isSubmitting"
