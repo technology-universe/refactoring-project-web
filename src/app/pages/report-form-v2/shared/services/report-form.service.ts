@@ -19,7 +19,7 @@ export class ReportFormService {
     const url = this.mainApiUrl
       .concat(BusiProcConstant.CRUD_REPORT_FORM_SUBMISSION)
       .concat('?reportCode=' + reportTemplateCode)
-      .concat('&reportAssignmentId=' + reportAssignmentId);
+      .concat('&reportPublicId=' + reportAssignmentId);
     return this._httpClient.get(url);
   }
 
