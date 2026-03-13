@@ -340,7 +340,7 @@ export class SummaryComponent implements OnInit {
 
   getSubmittedEnterprise() {
     return (
-      this.enterprises.filter((enterprise) => enterprise.status?.code === 1) ??
+      this.enterprises.filter((enterprise) => enterprise.status?.code === '1') ??
       []
     );
   }
