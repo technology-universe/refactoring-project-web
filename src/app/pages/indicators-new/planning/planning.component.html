@@ -1,0 +1,500 @@
+<div class="app-container">
+
+  <main class="main-content">
+
+    <header class="top-bar">
+
+      <div>
+        <h2 id="page-title">{{ title }}</h2>
+        <span id="current-date">{{ currentDate }}</span>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn-header"><i class="mdi mdi-bell-outline"></i></button>      
+        <button class="icon-btn-header"><i class="mdi mdi-magnify"></i></button>
+      </div>
+
+    </header>
+
+    <div class="content-scroll">
+
+        <div class="section-header">
+
+            <div class="filters-header">
+                   
+                <p-dropdown
+                [options]="years"
+                [(ngModel)]="year"
+                [filter]="true"
+                optionLabel="year"
+                optionValue="year"
+                placeholder="Chọn năm"
+                (ngModelChange)="loadData({first: 0,rows: this.pageSize})"
+                styleClass="custom-dropdown width-dropdown-150"
+                [showClear]="!!year"
+                ></p-dropdown> 
+
+                <p-dropdown
+                [options]="chitieus"
+                [(ngModel)]="chitieu"
+                [filter]="true"
+                optionLabel="name"
+                optionValue="id"
+                placeholder="Chọn chỉ tiêu quốc gia"
+                (ngModelChange)="loadData({first: 0,rows: this.pageSize})"
+                styleClass="custom-dropdown width-dropdown-300"
+                [showClear]="!!chitieu"
+                ></p-dropdown>  
+
+                <app-tree-select
+                [nodes]="indicatorTree"
+                placeholder="Chọn chỉ tiêu quốc gia"
+                [multiple]="false"
+                [(ngModel)]="indicatorId"
+                ></app-tree-select>               
+                
+
+            </div>
+                
+            <div class="actions-header">
+                <button class="btn-primary" [disabled]="!indicatorId || !year" (click)="openModal()">
+                    <em class="mdi mdi-plus"></em> {{ addButtonLabel }}
+                </button>              
+            </div>
+
+        </div>
+
+        <div class="glass-panel">
+
+            <div class="table-toolbar">
+
+                <div class="toolbar-left">
+                    <span>Hiển thị :</span>
+                    <select class="page-size-select-mini" [(ngModel)]="pageSize" (ngModelChange)="onPageSizeChange()">
+                        <option [ngValue]="2">2</option>
+                        <option [ngValue]="5">5</option>
+                        <option [ngValue]="10">10</option>
+                        <option [ngValue]="20">20</option>
+                        <option [ngValue]="50">50</option>
+                        <option [ngValue]="100">100</option>
+                    </select>
+
+                    <span>
+                    {{ (pageIndex - 1) * pageSize + 1 }}
+                    -
+                    {{ pageIndex * pageSize > totalRecords ? totalRecords : pageIndex * pageSize }}
+                    / {{ totalRecords }} dòng
+                    </span>   
+
+                </div>
+
+                <div class="toolbar-right">
+                    <div class="search-box">
+                        <i class="mdi mdi-magnify search-icon"></i>
+                        <input type="text" class="search-input-mini" [(ngModel)]="searchKey" (input)="onSearch()" placeholder="Tìm kiếm kế hoạch..." >
+                        <button *ngIf="searchKey" class="clear-btn" (click)="clearSearch()">
+                            <i class="mdi mdi-close"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <p-tabView 
+            [(activeIndex)]="tabIndex"
+            (onChange)="onTabChange($event)"            
+            styleClass="custom-tabview">
+
+                <p-tabPanel header="Danh sách kế hoạch tổng quát">
+                    
+                    <div class="tab-content">
+
+                        <p-table                 
+                        [value]="plans" 
+                        [scrollable]="true"
+                        scrollHeight="calc(85vh - 300px)"
+                        scrollDirection="both"                
+                        [paginator]="true" 
+                        [rows]="pageSize"
+                        [totalRecords]="totalRecords" 
+                        [lazy]="true"
+                        (onLazyLoad)="loadData($event)"                                              
+                        scrollWidth="100%"
+                        [tableStyle]="{'min-width':'1200px'}"               
+                        styleClass="table-dark-custom"
+                        selectionMode="single"
+                        [(selection)]="selectedPlan"                
+                        >
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <th class="sticky-col col-id" style="width:120px">Năm KH</th>
+                                    <th class="sticky-col col-name" style="width:200px">Tên chỉ tiêu</th>
+                                    <th style="width:200px">Số liệu thực hiện</th>
+                                    <!-- <th style="width:200px">Loại</th> -->
+                                    <th style="width:200px">Tăng trưởng</th>
+                                    <th style="width:100px">Năm gốc</th>
+                                    <th style="width:200px" class="text-center">Trạng thái</th>
+                                    <th style="width:300px">Văn bản</th>
+                                    <th class="sticky-right text-center" style="width:120px">Hành động</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-plan>
+                                <tr [pSelectableRow]="plan">
+                                    <td class="sticky-col col-id" style="width:120px">{{ plan.year }}</td>
+                                    <td class="sticky-col col-name" style="width:200px">{{ plan.name }}</td>
+                                    <td style="width:200px">{{ plan.slth }}</td>
+                                    <!-- <td style="width:200px">
+                                        <span class="type-pill"
+                                            [class.type-month]="plan.type === 'Tháng'"
+                                            [class.type-quarter]="plan.type === 'Quý'">
+
+                                            <i class="mdi mdi-calendar-month-outline" *ngIf="plan.type === 'Tháng'"></i>
+                                            <i class="mdi mdi-calendar-multiple" *ngIf="plan.type === 'Quý'"></i>
+
+                                            {{ plan.type }}
+                                        </span>
+                                    </td> -->
+                                    <td style="width:200px">{{ plan.growthRate }}</td>
+                                    <td style="width:100px">{{ plan.year }}</td>
+                                    <td style="width:200px">
+                                        <span class="status-pill"
+                                            [class.status-completed]="plan.status === 'Completed'"
+                                            [class.status-active]="plan.status === 'Active'"
+                                            [class.status-archived]="plan.status === 'Archived'">
+
+                                            <i class="mdi mdi-check-circle" *ngIf="plan.status === 'Completed'"></i>
+                                            <i class="mdi mdi-clock-outline" *ngIf="plan.status === 'Active'"></i>
+                                            <i class="mdi mdi-stop-circle" *ngIf="plan.status === 'Archived'"></i>
+
+                                            {{ plan.status === 'Completed'
+                                                ? 'Hoàn thành'
+                                                : (plan.status === 'Active'
+                                                    ? 'Đang chạy'
+                                                    : 'Lưu trữ') }}
+                                        </span>
+                                    </td>                             
+                                    <td style="width:300px">{{ plan.vanban }}</td>
+                                    <td class="sticky-right" style="width:120px">
+                                        <div class="action-buttons">
+
+                                            <!-- <button pButton class="btn-icon">
+                                            <i class="mdi mdi-history"></i>
+                                            </button> -->
+
+                                            <button pButton (click)="openModal(plan)" class="btn-icon btn-edit">
+                                            <i class="mdi mdi-square-edit-outline"></i>
+                                            </button>
+
+                                            <button pButton class="btn-icon btn-delete" (click)="deletePlan(plan)">
+                                            <i class="mdi mdi-delete"></i>
+                                            </button>   
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-template>
+                        </p-table> 
+
+                    </div>
+
+                </p-tabPanel>
+
+
+                <p-tabPanel header="Danh sách kế hoạch chi tiết">
+                    
+                    <div class="tab-content">
+
+                        <p-table                 
+                        [value]="plans" 
+                        [scrollable]="true"
+                        scrollHeight="calc(85vh - 300px)"
+                        scrollDirection="both"                
+                        [paginator]="true" 
+                        [rows]="10" 
+                        scrollWidth="100%"
+                        [tableStyle]="{'min-width':'1200px'}"               
+                        styleClass="table-dark-custom"
+                        selectionMode="single"
+                        [(selection)]="selectedPlan"                
+                        >
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <th class="sticky-col col-id" style="width:120px">Năm KH</th>
+                                    <th class="sticky-col col-name" style="width:200px">Tên chỉ tiêu</th>
+                                    <th style="width:200px">Số liệu thực hiện</th>
+                                    <!-- <th style="width:200px">Loại</th> -->
+                                    <th style="width:200px">Tăng trưởng</th>
+                                    <th style="width:100px">Năm gốc</th>
+                                    <th style="width:200px" class="text-center">Trạng thái</th>
+                                    <th style="width:300px">Văn bản</th>
+                                    <th class="sticky-right text-center" style="width:120px">Hành động</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-plan>
+                                <tr [pSelectableRow]="plan">
+                                    <td class="sticky-col col-id" style="width:120px">{{ plan.year }}</td>
+                                    <td class="sticky-col col-name" style="width:200px">{{ plan.name }}</td>
+                                    <td style="width:200px">{{ plan.slth }}</td>
+                                    <!-- <td style="width:200px">
+                                        <span class="type-pill"
+                                            [class.type-month]="plan.type === 'Tháng'"
+                                            [class.type-quarter]="plan.type === 'Quý'">
+
+                                            <i class="mdi mdi-calendar-month-outline" *ngIf="plan.type === 'Tháng'"></i>
+                                            <i class="mdi mdi-calendar-multiple" *ngIf="plan.type === 'Quý'"></i>
+
+                                            {{ plan.type }}
+                                        </span>
+                                    </td> -->
+                                    <td style="width:200px">{{ plan.growth }}</td>
+                                    <td style="width:100px">{{ plan.year }}</td>
+                                    <td style="width:200px">
+                                        <span class="status-pill"
+                                            [class.status-completed]="plan.status === 'Completed'"
+                                            [class.status-active]="plan.status === 'Active'"
+                                            [class.status-archived]="plan.status === 'Archived'">
+
+                                            <i class="mdi mdi-check-circle" *ngIf="plan.status === 'Completed'"></i>
+                                            <i class="mdi mdi-clock-outline" *ngIf="plan.status === 'Active'"></i>
+                                            <i class="mdi mdi-stop-circle" *ngIf="plan.status === 'Archived'"></i>
+
+                                            {{ plan.status === 'Completed'
+                                                ? 'Hoàn thành'
+                                                : (plan.status === 'Active'
+                                                    ? 'Đang chạy'
+                                                    : 'Lưu trữ') }}
+                                        </span>
+                                    </td>                             
+                                    <td style="width:300px">{{ plan.vanban }}</td>
+                                    <td class="sticky-right" style="width:120px">
+                                        <div class="action-buttons">
+                                            <button pButton class="btn-icon">
+                                            <i class="mdi mdi-history"></i>
+                                            </button>
+
+                                            <button pButton (click)="openModal(plan)" class="btn-icon btn-edit">
+                                            <i class="mdi mdi-square-edit-outline"></i>
+                                            </button>
+
+                                            <button pButton class="btn-icon btn-delete" (click)="deletePlan(plan)">
+                                            <i class="mdi mdi-delete"></i>
+                                            </button>                                     
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-template>
+                        </p-table>
+
+                    </div>
+
+                </p-tabPanel>
+
+            </p-tabView>            
+
+        </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+<!-- Modal tổng quát -->
+<p-dialog 
+    [(visible)]="isModalTongquat"
+    [modal]="true"
+    [style]="{width:'600px'}"
+    [closable]="true"
+    [draggable]="true"
+    [resizable]="false"
+    header="{{ modalTitle }}"
+>
+    <!-- Body -->
+    <form [formGroup]="formgroupPlan">
+
+        <div class="modal-form">
+
+            <div class="row gx-3">
+
+                <div class="col-6">
+                    <div class="form-group">
+                        <label>Số liệu thực hiện (%) <span class="required">*</span></label>
+                        <div class="input-clear-wrapper">
+                            <input type="number" class="form-control" formControlName="txtThuchien" maxlength="10" placeholder="Nhập số liệu thực hiện"/>
+                            <i *ngIf="formgroupPlan.get('txtThuchien')?.value"
+                            class="mdi mdi-close clear-icon"
+                            (click)="formgroupPlan.get('txtThuchien')?.setValue('')">
+                            </i>
+                            <div *ngIf="actionFG.txtThuchien.invalid && (actionFG.txtThuchien.dirty ||
+                                actionFG.txtThuchien.touched)" class="error-status"
+                            >
+                                <div *ngIf="actionFG.txtThuchien.errors.required">
+                                    {{ 'required-info' | translate }}
+                                </div>
+                                <div *ngIf="!actionFG.txtThuchien.errors.required && actionFG.txtThuchien.invalid">
+                                {{ "validate_invalid" | translate }}
+                                </div>                                
+                            </div>                            
+                        </div>                    
+                    </div>
+                </div>
+
+                <div class="col-6">
+                    <div class="form-group">
+                        <label>Tỷ lệ tăng trưởng (%) <span class="required">*</span></label>
+                        <div class="input-clear-wrapper">
+                            <input type="number" class="form-control" formControlName="txtTangtruong" maxlength="10" placeholder="Nhập tỷ lệ tăng trưởng"/>
+                            <i *ngIf="formgroupPlan.get('txtTangtruong')?.value"
+                            class="mdi mdi-close clear-icon"
+                            (click)="formgroupPlan.get('txtTangtruong')?.setValue('')">
+                            </i>
+                            <div *ngIf="actionFG.txtTangtruong.invalid && (actionFG.txtTangtruong.dirty ||
+                                actionFG.txtTangtruong.touched)" class="error-status"
+                            >
+                                <div *ngIf="actionFG.txtTangtruong.errors.required">
+                                    {{ 'required-info' | translate }}
+                                </div>
+                                <div *ngIf="!actionFG.txtTangtruong.errors.required && actionFG.txtTangtruong.invalid">
+                                {{ "validate_invalid" | translate }}
+                                </div>                                                                
+                            </div>                             
+                        </div>                        
+                    </div>
+                </div>
+
+            </div> 
+
+            <div class="row gx-3">
+
+                <div class="col-6">
+                    <div class="form-group">
+                        <label>Năm gốc tăng trưởng</label>
+                        <p-dropdown
+                        [options]="years"
+                        [filter]="true"
+                        optionLabel="year"
+                        optionValue="year"
+                        placeholder="Chọn năm gốc"
+                        styleClass="custom-dropdown width-dropdown-full"   
+                        [showClear]="!!year" 
+                        appendTo="body"
+                        formControlName="cboNamgoc"
+                        ></p-dropdown>
+                    </div>
+                </div>
+
+                <div class="col-6">
+                    <div class="form-group">
+                        <label>Trạng thái</label>
+                        <p-dropdown
+                        [options]="statuses"
+                        [filter]="true"
+                        optionLabel="label"
+                        optionValue="value"
+                        placeholder="Chọn trạng thái"
+                        styleClass="custom-dropdown width-dropdown-full"
+                        [showClear]="!!statuses" 
+                        appendTo="body"
+                        formControlName="cboTThai"
+                        ></p-dropdown>                    
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row gx-3">
+                <div class="col-12">
+                    <div class="form-group">
+                        <label>Văn bản</label>
+                        <div class="input-clear-wrapper">
+                            <input type="text" class="form-control" formControlName="txtVBInfo" placeholder="Nhập thông tin văn bản"/>
+                            <i *ngIf="formgroupPlan.get('txtVBInfo')?.value"
+                            class="mdi mdi-close clear-icon"
+                            (click)="formgroupPlan.get('txtVBInfo')?.setValue('')">
+                            </i>   
+                            <div *ngIf="actionFG.txtVBInfo.invalid && (actionFG.txtVBInfo.dirty ||
+                                actionFG.txtVBInfo.touched)" class="error-status"
+                            >
+                                <div *ngIf="!actionFG.txtVBInfo.errors.required && actionFG.txtVBInfo.invalid">
+                                    {{'validate-name_invalid' | translate}}
+                                </div>                                
+                            </div>                                                                                  
+                        </div>                        
+                    </div>
+                </div>                
+            </div>
+
+        </div>
+
+    </form>   
+
+    <!-- footer -->
+    <ng-template pTemplate="footer">
+        
+        <div class="modal-footer-custom">
+
+            <button class="btn-save-modal">
+                <em class="mdi mdi-chart-line"></em>Dự báo tựu động
+            </button>
+
+            <button class="btn-save-modal" [disabled]="formgroupPlan.invalid">
+                <em class="mdi mdi-check"></em>Lưu
+            </button>
+
+            <button class="btn-cancel-modal" (click)="isModalTongquat=false">
+                <em class="mdi mdi-close"></em>Thoát
+            </button>                
+
+        </div>
+
+    </ng-template>      
+
+</p-dialog>
+
+<!-- Modal delete confirm -->
+<p-dialog 
+    [(visible)]="isModalConfirm"
+    [modal]="true"
+    [style]="{width:'500px'}"
+    [closable]="true"
+    [draggable]="true"
+    [resizable]="false"
+    header="Thông báo"
+>
+    <!-- Body -->
+    <ng-container>
+        <div class="delete-confirm-content" style="display: flex; gap: 32px; padding: 20px 0; align-items: center;">
+            <!-- <i class="mdi mdi-alert" style="font-size:100px;color:#ff4d4f;flex-shrink:0;"></i> -->
+            <i class="mdi mdi-alert-outline" style="font-size:100px;color:#ff4d4f;flex-shrink:0;"></i>
+            <!-- <i class="mdi mdi-alert-circle-outline" style="font-size:100px;color:#ff4d4f;"></i> -->
+            <div class="delete-text-content">
+                <p style="font-size: 16px; color: rgba(255,255,255,0.85); margin-bottom: 4px; line-height: 1.5;">
+                    Bạn có chắc chắn muốn xóa kế hoạch này ?
+                </p>
+                <p style="font-weight: 600; color: #04f33f; font-size: 18px; margin-bottom: 4px; line-height: 1.4;"
+                    *ngIf="planToDelete"> {{ planToDelete.name }} ({{ planToDelete.id }})
+                </p>
+                <p style="color: rgba(255,255,255,0.45); font-size: 13px; line-height: 1.4;">Thao tác này không thể hoàn
+                    tác.</p>
+            </div>
+        </div>
+    </ng-container>
+
+    <!-- footer -->
+    <ng-template pTemplate="footer">
+        
+        <div class="modal-footer-custom">
+
+            <button class="btn-delete-confirm">
+                <em class="mdi mdi-delete"></em>Xóa
+            </button>
+
+            <button class="btn-cancel-modal" (click)="isModalConfirm=false">
+                <em class="mdi mdi-cancel"></em>Hủy
+            </button>                
+
+        </div>
+
+    </ng-template>     
+
+</p-dialog>

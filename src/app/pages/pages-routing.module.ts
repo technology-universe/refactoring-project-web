@@ -221,6 +221,14 @@ const routes: Routes = [
           ),
       },
       {
+        path: SystemRoutingEnum.INDICATORS,
+        canLoad: [AuthGuard],
+        loadChildren: () =>
+          import('./indicators-new/indicators-new.module').then(
+            (m) => m.IndicatorsNewModule     
+          ),
+      },  
+      {
         path: SystemRoutingEnum.DIGITIZED_RECORD,
         canLoad: [AuthGuard],
         loadChildren: () =>

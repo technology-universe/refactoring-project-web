@@ -4517,5 +4517,6 @@
     "business-baseent-delete-title": "Bạn có chắc chắn xóa Chi nhánh này?",
     "user-province": "Tỉnh/Thành phố",
     "user-select-province": "Chọn Tỉnh/Thành phố",
-    "user-domain-already-assigned": "Người dùng đã được gán khu vực, việc thay đổi khu vực sẽ không có hiệu lực"
+    "user-domain-already-assigned": "Người dùng đã được gán khu vực, việc thay đổi khu vực sẽ không có hiệu lực",
+    "required-info": "Thông tin bắt buộc !"
 }

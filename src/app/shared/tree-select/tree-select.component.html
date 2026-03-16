@@ -1,0 +1,41 @@
+
+<div class="tree-select">
+
+  <!-- COMBOBOX -->
+  <div class="custom-dropdown p-dropdown tree-select-trigger" (click)="op.toggle($event)">
+
+    <span class="p-dropdown-label" [ngClass]="{ 'p-placeholder': !value }">
+      {{ selectedLabel || placeholder }}
+    </span>
+
+    <!-- CLEAR BUTTON -->
+
+    <i *ngIf="value" class="pi pi-times p-dropdown-clear-icon" (click)="clear($event)"></i>    
+    <div class="p-dropdown-trigger">
+      <i class="pi pi-chevron-down"></i>
+    </div>
+
+  </div>
+
+  <!-- PANEL -->
+  <p-overlayPanel #op styleClass="tree-select-panel" [showCloseIcon]="false">
+
+    <!-- SEARCH -->
+    <div class="tree-search-wrapper">
+      <input pInputText [(ngModel)]="filterText" (input)="filterTree()" placeholder="Search..." class="tree-search"/>
+      <i class="pi pi-search search-icon"></i>
+    </div>
+
+    <!-- TREE -->
+    <p-tree
+      [value]="filteredNodes"
+      [(selection)]="selectedNodes"
+      [selectionMode]="multiple ? 'checkbox' : 'single'"
+      (onNodeSelect)="onNodeSelect($event, op)"
+      (onNodeUnselect)="onNodeUnselect($event)"
+    >
+    </p-tree>  
+
+  </p-overlayPanel>
+
+</div>

@@ -1,0 +1,165 @@
+/* Trigger dropdown */
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+:host ::ng-deep{
+
+  .tree-select {
+    width: 100%;
+  }
+
+  // Combobox
+  .tree-select-trigger {
+    width: 300px !important;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  // label 
+  .tree-select-trigger.p-dropdown-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    flex: 1;
+  }
+
+  /* icon */
+  .tree-select-trigger .p-dropdown-trigger {
+    flex-shrink: 0;
+  }   
+
+  .p-dropdown-clear-icon {
+
+    cursor: pointer;
+    margin-right: 0px;
+    font-size: 12px;
+    color: #04f33f;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid rgba(4,243,24,0.4);
+    background: rgba(4,243,24,0.05);
+    transition: all .2s;
+  }
+
+  .p-dropdown-clear-icon:hover {
+    background: rgba(4,243,24,0.2);
+    transform: scale(1.1);
+  }
+
+
+  // tag 
+  .tag {
+
+    background: rgba(4,243,24,0.1);
+    border: 1px solid rgba(4,243,24,0.4);
+
+    color: #04f33f;
+
+    padding: 2px 6px;
+
+    border-radius: 4px;
+
+    font-size: 12px;
+
+  }
+
+  // Search
+  .tree-search-wrapper {
+
+    position: relative;
+
+    margin-bottom: 10px;
+
+  }
+
+  .tree-search {
+
+    width: 100%;
+
+    padding-right: 36px;
+    padding-left: 10px;
+
+    background: rgba(255,255,255,0.05) !important;
+    color: #ffffff !important;
+
+    border: 1px solid rgba(255,255,255,0.1) !important;
+
+  }
+
+  // icon search
+  .search-icon {
+
+    position: absolute;
+
+    right: 10px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    font-size: 16px;
+    color: #94a3b8;
+
+    pointer-events: none;
+
+  }
+
+  // Panel
+  .tree-select-panel {
+
+    background: rgba(30, 41, 59, 0.95) !important;
+    border: 1px solid rgba(255,255,255,0.08) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4) !important;
+    border-radius: 8px;
+    padding: 10px;
+    max-height: 330px;   /* chiều cao tối đa */
+    overflow-y: visible;    
+
+  }
+
+  /* tree scroll bên trong */
+  .tree-select-panel .p-tree {
+    max-height: 240px;
+    overflow-y: auto;
+  }
+
+  // arrow
+  .tree-select-panel:before,
+  .tree-select-panel:after {
+    border-bottom-color: rgba(30, 41, 59, 0.95) !important;
+  }
+
+  // tree
+  .p-tree {
+    background: transparent !important;
+    border: none !important;
+  }
+
+  .p-tree .p-treenode-content {
+    color: #e2e8f0 !important;
+  }
+
+  .p-tree .p-treenode-content:hover {
+    background: rgba(26,236,219,0.15) !important;
+    color: #ffffff !important;
+  }
+
+  .p-tree .p-treenode-content.p-highlight {
+    background: rgba(26,236,219,0.25) !important;
+    color: #1aeedb !important;
+  }  
+
+}

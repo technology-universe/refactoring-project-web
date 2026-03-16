@@ -65,6 +65,7 @@
 
 @import '~bootstrap/scss/mixins';
 
+
 .toast-center-center {
   top: 50% !important;
   left: 50% !important;
@@ -155,4 +156,38 @@
   .form-check-input {
     margin-top: 0rem;
   }
+}
+
+// Custom p-dropdown
+body .p-dropdown-panel {
+
+    background: rgba(30, 41, 59, 0.95) !important;
+    border: 1px solid rgba(255,255,255,0.08) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4) !important;
+
+}
+
+body .p-dropdown-header{
+    background: rgba(65,78,100,0.9) !important;
+}
+
+body .p-dropdown-filter{
+    background: rgba(255,255,255,0.05) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255,255,255,0.1) !important;
+}
+
+body .p-dropdown-item{
+    color: #e2e8f0 !important;
+}
+
+body .p-dropdown-item:hover{
+    background: rgba(26,236,219,0.15) !important;
+    color: #ffffff !important;
+}
+
+body .p-dropdown-item.p-highlight{
+    background: rgba(26,236,219,0.25) !important;
+    color: #1aeedb !important;
 }

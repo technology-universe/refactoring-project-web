@@ -22,6 +22,11 @@ import { DefaultImageOnErrorDirective } from './directives/default-image-on-erro
 import { IsDevDirective } from './directives/is-dev-environment.directive';
 import { ImageTokenDirective } from './directives/image-token.directive';
 import { RadioButtonModule } from 'primeng/radiobutton';
+import { TreeSelectComponent } from './tree-select/tree-select.component';
+
+import {TreeModule} from 'primeng/tree';
+import {OverlayPanelModule} from 'primeng/overlaypanel';
+import {InputTextModule} from 'primeng/inputtext';
 
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
@@ -41,6 +46,7 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     DefaultImageOnErrorDirective,
     IsDevDirective,
     ImageTokenDirective,
+    TreeSelectComponent,
   ],
   imports: [
     CommonModule,
@@ -54,6 +60,9 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     PickListModule,
     NgxSpinnerModule,
     RadioButtonModule,
+    TreeModule,
+    OverlayPanelModule,
+    InputTextModule
   ],
   exports: [
     CommonModule,
@@ -75,6 +84,7 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     DefaultImageOnErrorDirective,
     IsDevDirective,
     ImageTokenDirective,
+    TreeSelectComponent
   ],
   providers: [
     {
